@@ -1010,3 +1010,18 @@ Ticket: "Anything useful to fold in from here?" A launch post for a rebuilt read
   - The book behind the hyphen minimums (Bringhurst) is not in this library; the rule is cited through Matter.
   - Behaviour is as recorded in Matter's own demo videos, not tried in the app.
 - **Descriptions:** none changed, so no routing probes.
+
+## 2026-12-01 — Iva Buzuk, empty-state formula (x.com/ivabuzuk/status/2127387440252117053)
+
+Ticket: "we got this covered in our empty state skills right?" Mostly yes; one fold.
+
+- **Manifest.** Post text (syndication JSON, read in full): "What will appear here + why it matters + one action to get started. 'No data yet' is not an empty state. It's a dead end." Four 1200×1200 images (read): first-use, full-page empty states for integrations, invoices, projects and teammates, each an isometric line drawing, a title, one sentence and one button with an icon. No links, quoted post or replies used.
+- **Density:** LOW. The formula is Hulick's (`user-onboarding` (empty-states) → The Empty State Formula), and "No data to display" is already on the Tone Rules bad list.
+- **Folded:** `user-onboarding` (empty-states → Scoped schools). On a first-use page the title can carry "what will appear" ("Your invoices will live here"), so one sentence is enough for the benefit. This joins Hulick's three parts to Dukkon's title-plus-one-sentence shape. When the first step is setup, the title can be the invitation ("Connect your first tool").
+- **Already covered, not added:** one action, with the button naming the action and the thing ("Create invoice" is Dukkon's own example); the drawn container whose first item's place is empty (`design-craft` (construction-drawings → In an empty state), First use row).
+- **Follow-up, same day (user: "empty states are a great use case for construction drawings"):**
+  - `design-craft` (construction-drawings → In an empty state): new row for first use with a setup step. Both ends exist; the link stops short, with the missing span outlined and named. The relationship follows upstream EMP-03 (interrupted path), not Buzuk's plug.
+  - `design-craft/examples/construction-drawing-empty-state.html`: second drawing (CRM → workspace, "Not connected"), full and compact, in the page and card sizes, plus a don't (a plug icon). Generated from named parameters. Upstream `check.py` (`01df092`) passes on every drawing in the file. Rendered in Chromium at 560 × 440 and 240px, in light and dark themes, and the page at 1200px and 390px, then inspected.
+  - Scoped conflicts → Depth: Buzuk's set is a second isometric example. coverage-gaps: two local drawings, neither accepted in a product yet.
+- **Skipped:** "Invite the people you work with" has six words, past Dukkon's five-word cap. It is one example and not a reason to change the cap. The plug-and-socket drawing itself is the "object as a sign for an idea" fault in this style; the example's don't panel shows it.
+- **Descriptions:** none changed, so no routing probes.
