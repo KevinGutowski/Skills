@@ -20,6 +20,14 @@ Two checks over backticked cross-references in every SKILL.md and reference .md:
   WARN   `cluster (member)` where member is not a known reference name (often
          just prose in parens — advisory only)
 
+A third check covers files that live outside `references/` (for example the
+vendored `motion/animate/react.md`), which the `cluster (member)` form cannot
+name:
+
+  ERROR  a backticked repo path whose first segment is a skill directory and
+         that ends in a file extension, e.g. `motion/animate/react.md`, but
+         does not exist. Catches pointers left behind by a rename.
+
 Reference names are distinctive (oklch-skill, ai-enablement, emil-kowalski, …),
 so matching against them keeps false positives near zero — CSS props, package
 names, and ordinary prose don't collide.
@@ -39,6 +47,8 @@ from pathlib import Path
 BARE = re.compile(r"`([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`")
 # `cluster` (member) — member is a clean single kebab token in parens (backticks optional)
 CLUSTER_MEMBER = re.compile(r"`([a-z][a-z0-9-]+)`\s+\(`?([a-z][a-z0-9-]+)`?\)")
+# `skill/sub/path.ext` — a backticked repo path to a file (optional :line or #anchor)
+REPO_PATH = re.compile(r"`([a-z][a-z0-9-]*/[A-Za-z0-9_./-]*\.(?:md|mjs|js|py|json|sh|html|css))(?:[:#][^`]*)?`")
 
 
 def skill_names() -> set[str]:
@@ -65,6 +75,14 @@ def scanned_files() -> list[Path]:
     files = [Path(p) for p in glob.glob("*/SKILL.md")]
     files += [Path(p) for p in glob.glob("*/references/**/*.md", recursive=True)]
     return sorted(files)
+
+
+def path_scanned_files(skills: set[str]) -> list[Path]:
+    """Every Markdown file inside a skill directory (not docs/ history)."""
+    files = []
+    for skill in skills:
+        files += [Path(p) for p in glob.glob(f"{skill}/**/*.md", recursive=True)]
+    return sorted(set(files))
 
 
 def main() -> int:
@@ -110,6 +128,14 @@ def main() -> int:
                         f"{f}:{i}  bare `{tok}` is a reference of {owners}, not a skill; "
                         f"write `{owners}` ({tok})"
                     )
+
+    for f in path_scanned_files(skills):
+        text = f.read_text(encoding="utf-8", errors="replace")
+        for i, line in enumerate(text.splitlines(), 1):
+            for m in REPO_PATH.finditer(line):
+                target = m.group(1)
+                if target.split("/", 1)[0] in skills and not Path(target).exists():
+                    errors.append(f"{f}:{i}  `{target}` — no such file in this repo")
 
     for w in warns:
         print(f"WARN  {w}")

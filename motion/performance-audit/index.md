@@ -8,6 +8,15 @@
 - Library-specific notes
 
 
+> **Current route (library note, 2026-12, not part of the upstream kit):** this file is a frozen mid-2026 copy of the MotionScore methodology, kept for reference. Motion now serves the maintained methodology, and the Performance Doctor report card with a Fix button per finding, to Motion+ members only (kit 8.0.0, 2026-11-28).
+>
+> - **Which method to follow** is decided in the skill's router: [../SKILL.md](../SKILL.md) → "How these files relate to Motion's MCP server". In short, the served methodology when it can be read, this file otherwise, labeled as a mid-2026 copy.
+> - **Setup for the served methodology** is in the same file → "MCP servers and Motion+". It connects the hosted Motion+ server directly rather than through `npx motion-ai`, which would delete this folder.
+> - **With the served methodology,** report through `open-performance-report` and `update-performance-report` when those tools are listed.
+> - **Runtime audits** are `npx motionscore <url> --agent` either way; local runs need no account (`motionscore` 0.2.2 README; only uploading results needs a token).
+>
+> Free performance guidance without grades: `web-design` (web-animation-design → animation-performance). This file's tier tables carry the library's own Motion 14.2 version gate (below).
+
 Use the procedure in this skill to find & fix animation performance issues either by analysing code or, if requested, runtime profiling.
 
 1. Audit: Classify every animation by its render-pipeline cost. Identify fixes and upgrade paths.

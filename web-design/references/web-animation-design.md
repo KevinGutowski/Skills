@@ -102,7 +102,11 @@ Review posture: a transition that runs but feels sluggish, lands from the wrong 
 - Animated layout properties; a parent CSS variable written per frame to drive child transforms
 - Movement with no `prefers-reduced-motion` handling; ungated `:hover` motion
 - Identical enter/exit timing on a press-and-release or hold interaction
-- A group entrance that staggers uniformly, or staggers at all on high-frequency UI (see [choreography.md](web-animation-design/choreography.md))
+- A group entrance that staggers uniformly, or staggers at all on high-frequency UI (see [choreography.md](web-animation-design/choreography.md)); a parent entrance that also staggers its children
+- A hover lift on the hovered element itself (the lift moves it out from under the pointer and flickers; lift a child)
+- A presence wrapper inside the conditional, or a swap that changes content under one `key` (its exit never plays); index or unstable keys on presence children (the wrong item leaves, or every item exits and re-enters on each render). A lone conditional child without a key still exits. See [motion-react.md](web-animation-design/motion-react.md)
+
+**Do not flag** the items in the "Not findings" list of [motion-audit.md](web-animation-design/motion-audit.md); it applies to reviews as well as audits.
 
 **Fix order — prefer the earlier move:**
 
@@ -123,7 +127,7 @@ Most agent reviews start at step 8. Start at step 1.
 - **Block** — any feel-breaking regression; everyday animation on a keyboard or high-frequency action (a requested effect there is not a Block; check it against the `ui-fx` floor); `scale(0)` or `ease-in` on UI; a layout-property animation with an easy compositor swap.
 - **Approve** — none of the above, nothing that obviously should be deleted, durations and easing in bounds, interruptibility handled where needed, reduced motion respected.
 
-When feel cannot be judged from code, say so and name what to watch: play it at 2–5× duration or step it in the DevTools Animations panel, test gestures on a real phone, and look again the next day.
+When feel cannot be judged from code, say so and name what to watch: play it at 2–5× duration or step it in the DevTools Animations panel, test gestures on a real phone, and look again the next day. To find the cause of motion that feels wrong, run the symptom → suspect loop in [motion-diagnosis.md](web-animation-design/motion-diagnosis.md).
 
 **Reviewing from captures.** When the motion can be recorded, review frames, not a single settled screenshot and not the code. (Method from Impeccable's motion reviewer, `d41d986`; its capture CLI is tool-specific and not used here.)
 
@@ -247,7 +251,7 @@ Elements that move as one unit must use the same easing and duration. Modal + ov
 
 **Rules:**
 
-- UI animations should stay under 300ms. The stated exceptions are the edge-attached drawer or sheet (up to 500ms on its steep curve) and the toast (400ms) in Build Order; anything else over 300ms needs a reason written down. Kowalski's skills at `64eb3de` now state the exception list as modals, drawers, sheets, and toasts, with modals and drawers both allowed up to 500ms. This theme keeps a centered modal at 200–300ms: it travels almost no distance, and the field corroboration below points faster, not slower. Read upstream's 500ms as a ceiling for large edge-attached surfaces, not a target for dialogs. A curve that arrives early and settles long (Briggs's soft-close set, above) is a reason when that set is the adopted theme: judge its *perceived* duration (time to ~95% of travel) against this table, not its clock duration
+- UI animations should stay under 300ms. The stated exceptions are the edge-attached drawer or sheet (up to 500ms on its steep curve) and the toast (400ms) in Build Order; anything else over 300ms needs a reason written down. Kowalski's skills at `64eb3de` now state the exception list as modals, drawers, sheets, and toasts, with modals and drawers both allowed up to 500ms. This theme keeps a centered modal at 200–300ms: it travels almost no distance, and the field corroboration below points faster, not slower. Read upstream's 500ms as a ceiling for large edge-attached surfaces, not a target for dialogs. The paid animations.dev installer skills (v0.2.3, 2026-12) side with this theme: their review and audit standards keep modals at 200–300ms. A curve that arrives early and settles long (Briggs's soft-close set, above) is a reason when that set is the adopted theme: judge its *perceived* duration (time to ~95% of travel) against this table, not its clock duration
 - Larger elements animate slower than smaller ones
 - Exit animations can be ~20% faster than entrance
 - **Field corroboration (Linear's stylesheet, via performance.dev 2026):** tokens of `0.1s` quick / `0.25s` regular / `0.35s` slow, hover highlight fade-in `0s` and fade-out `0.15s` — popovers and panels "appear instantly when you summon them, then fade out over 150ms when you dismiss them," and list rows get no transitions at all. Defaulting below Material's 200 ms is one of the cheapest ways to make an app feel faster.
@@ -342,7 +346,7 @@ Decide in this order; each step can end the work:
 | Loops, multi-step, or run-once sequences | CSS keyframe animation — restarts from zero when re-triggered, so not for rapid triggers |
 | Programmatic values with compositor performance | Web Animations API (`element.animate()`) |
 | Springs, gestures, shared layout, exit of unmounting components | Motion — only if the project already has it or the user asked |
-| Progress tied to scroll position (reading bar, per-card progress, parallax) | CSS scroll-driven animation: `animation-timeline: scroll()` / `view()` with `linear` easing. Mechanics and traps are in `ui-fx` (platform-techniques → Scroll-driven animation) |
+| Progress tied to scroll position (reading bar, per-card progress, parallax) | CSS scroll-driven animation: `animation-timeline: scroll()` / `view()` with `linear` easing. Mechanics and traps are in `ui-fx` (platform-techniques → Scroll-driven animation); whether and how much: [scroll-animation.md](web-animation-design/scroll-animation.md) |
 
    Scroll-linked work has its own short ladder (from Meng To's `html-to-interaction-prompts`, `3cc9345`; prefer the project's existing stack at every step):
 
@@ -471,10 +475,13 @@ Whenever you add an animation, write its reduced-motion variant in the same chan
 - Show play buttons instead of autoplay videos
 - **Reduce does not mean none** (per the course's accessibility lesson, which is more nuanced than this skill's original "disable all" stance): disable *movement* — anything translating, scaling, or changing layout — but keep non-moving animations (`opacity`, `color`, `blur`) that convey meaning. A modal can still fade; it shouldn't slide or scale. For explanatory motion visuals, jump between keyframe states instead of animating — removing them entirely would reduce understandability.
 - **Why this matters** (Nabors, *Animation at Work*, ch. 5): "as many as 35% of Americans aged 40 years or older have experienced vestibular dysfunction"; WCAG advises "elements flash no more than twice per second"; fades "do not trigger vestibular disorders" — why reduce-motion-to-fades (not to nothing) works. Her 2017 mechanics predate `prefers-reduced-motion` — use the facts, not her plumbing.
-- App-wide safety net in Motion: `<MotionConfig reducedMotion="user">` (not the default — set it yourself); it limits animation to opacity/color when the preference is on.
+- App-wide safety net in Motion: `<MotionConfig reducedMotion="user">` (the default is `"never"`; set it yourself). Run against Motion 14.14.0 in headless Chromium with emulated reduced motion: under the preference it snaps the transform shorthands (`x`, `y`, `scale`, `rotate`, `skew`…), `width`/`height`/`top`/`left`/`right`/`bottom`, and layout animations, while opacity, color, `filter`, `clipPath`, and a `transform` *string* still animate. It cannot see CSS animations, `useSpring`/`useTransform` values bound to `style`, or drag momentum and the constraint bounce, so those need their own branch ([gestures.md](web-animation-design/gestures.md) → Reduced motion). Both it and Motion's `useReducedMotion` read the preference once, when the element or component mounts: an element mounted before the user switches it on keeps moving, re-renders included, and the hook returns `null` during server rendering (14.14.0, run).
+- One reduced-motion flag rarely covers a whole component. Movement can come from a translate, an animated height, and a layout animation at once, and each needs its own branch. A hand-rolled hook starts `false` during server rendering, so branch *values* on it, never whether something mounts.
 - Workflow: build the animation → test with DevTools' emulated `prefers-reduced-motion` → ship two variants.
 
 ### Motion (React) Implementation
+
+Library failure modes (exits that never fire, stale direction, warped layout morphs, auto height, pointer-driven values): [motion-react.md](web-animation-design/motion-react.md).
 
 ```jsx
 import { motion, useReducedMotion } from "motion/react";
@@ -494,7 +501,7 @@ function Component() {
 
 ### Motion Specification for AI Builds
 
-When directing an agent, provide the motion spec as a variable block plus usage rules. "Make it smooth" invites defaults; "entrance = opacity 0->1, translateY 6px->0, blur 2px->0, 280-320ms on the smooth curve" is buildable (the numbers show the level of specificity; take real values from the Duration Guidelines — product UI stays under 300ms). Include reduced-motion behavior in the same prompt: movement and scale collapse; opacity/color/blur can remain when they carry meaning.
+When directing an agent, provide the motion spec as a variable block plus usage rules. "Make it smooth" invites defaults; "entrance = opacity 0->1, translateY 6px->0, blur 2px->0, 280-320ms on the smooth curve" is buildable (the numbers show the level of specificity; take real values from the Duration Guidelines — product UI stays under 300ms). Include reduced-motion behavior in the same prompt: movement and scale collapse; opacity/color/blur can remain when they carry meaning. When the motion itself is undecided, interview for it first: the motion brief in [motion-diagnosis.md](web-animation-design/motion-diagnosis.md).
 
 ### Touch Device Considerations
 
@@ -520,7 +527,7 @@ Quick reference for common scenarios. See [PRACTICAL-TIPS.md](web-animation-desi
 | Element shifts 1px at start/end | Add `will-change: transform` (only once seen)   |
 | Hover causes flicker            | Animate child element, not parent               |
 | Popover scales from wrong point | Set `transform-origin` to trigger location      |
-| SVG part rotates or scales around the wrong point | Transform a wrapping `<g>` with `transform-box: fill-box; transform-origin: center` (Vercel WIG) |
+| SVG part rotates or scales around the wrong point | Transform a wrapping `<g>` with `transform-box: fill-box; transform-origin: center` (Vercel WIG); other pivots and SVG traps → [svg-animation.md](web-animation-design/svg-animation.md) |
 | Sequential tooltips feel slow   | Skip delay/animation after first tooltip        |
 | Small buttons hard to tap       | 44px hit area via pseudo-element (theme target; WCAG 2.2 AA floor is 24×24 CSS px) |
 | Something still feels off       | Add subtle blur (under 20px) to mask it         |
@@ -557,7 +564,11 @@ Visual effects beyond interface motion, subtle or showy (border beams, shader ma
 - [animation-vocabulary.md](web-animation-design/animation-vocabulary.md) - Reverse lookup from a described effect to its precise name
 - [motion-audit.md](web-animation-design/motion-audit.md) - Auditing an app's motion: find opportunities, remove unneeded animation, write handoff plans
 - [gestures.md](web-animation-design/gestures.md) - Drag/swipe/sheet gesture mechanics on the web
+- [scroll-animation.md](web-animation-design/scroll-animation.md) - Scroll reveals, scrubbed animation, parallax, pinned sections: whether, which kind, limits, reduced motion
+- [svg-animation.md](web-animation-design/svg-animation.md) - Animating SVG parts: viewBox units, line drawing, pivots (`transform-box`/origin), shakes, path morphs, idle life, reduced motion
+- [motion-react.md](web-animation-design/motion-react.md) - Motion for React traps: exits that never fire, stale direction, warped morphs, auto height, pointer-driven motion values
+- [motion-diagnosis.md](web-animation-design/motion-diagnosis.md) - One animation: the motion brief interview before building; the symptom → suspect loop when it feels wrong
 
-**Sources**: Emil Kowalski's animations.dev course (primary values and techniques); Rachel Nabors, *Animation at Work* (A Book Apart, 2017) for the perception grounding, pattern taxonomy, and ch. 3/5 craft rules; Derek Briggs (PixelJanitor) via Shape FM for the physical-reference easing school and speed rules; Emil Kowalski's open skills repo (emilkowalski/skills, MIT, 2026-11) for the review method, build order, version-scoped performance rules, and the choreography / performance / vocabulary sub-references. Staleness: the 2017 book's perceptual/taxonomic layer is durable; its tooling and browser-feature mentions are dated. Full bibliography (video IDs, URLs, dates): [references/sources.md](web-animation-design/sources.md).
+**Sources**: Emil Kowalski's animations.dev course (primary values and techniques); Rachel Nabors, *Animation at Work* (A Book Apart, 2017) for the perception grounding, pattern taxonomy, and ch. 3/5 craft rules; Derek Briggs (PixelJanitor) via Shape FM for the physical-reference easing school and speed rules; Emil Kowalski's open skills repo (emilkowalski/skills, MIT, 2026-11) for the review method, build order, version-scoped performance rules, and the choreography / performance / vocabulary sub-references; the paid animations.dev installer skills (`@animationsdev/install` v0.2.3, 2026-12, paraphrased) for the scroll, SVG, Motion-for-React, and diagnosis/brief sub-references. Staleness: the 2017 book's perceptual/taxonomic layer is durable; its tooling and browser-feature mentions are dated. Full bibliography (video IDs, URLs, dates): [references/sources.md](web-animation-design/sources.md).
 
 ---

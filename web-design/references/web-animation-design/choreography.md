@@ -76,7 +76,7 @@ A fifth option is not a timing: **Carry.** When a child's path is out of your co
 | Surface | Step between items | Budget |
 | --- | --- | --- |
 | Product UI | 30–80ms | Whole group done in roughly 300ms: the last staggered item *finishes* by then, so (items − 1) × step + duration ≤ ~300ms |
-| Marketing hero, first-run, personal site | 100–150ms steps on 0.5–0.6s entrances | Seen once per visit; the wave is part of the message |
+| Marketing hero, first-run, personal site | 100–150ms steps on 0.5–0.6s entrances | Seen once per visit; the wave is part of the message. It plays a single time; returning via the Back button does not restart it (animations.dev installer `find-animation-opportunities`, 2026-12) |
 
 - **Long lists:** stagger only the first handful (as many as the budget allows, about six at most; Kowalski's corrected rule caps it at five); the rest share the last delay. Item 20 never waits 20× the step. If the budget leaves under ~30ms per step, fade the group as one.
 - **Order follows importance, not DOM order.** Usually the same; check. Two items can share one beat (title and first paragraph both at step 0).
@@ -152,7 +152,7 @@ Collapse the choreography; do not merely shorten it. Under `prefers-reduced-moti
 | Group that enters/exits with React state | Motion variants with `delayChildren: stagger(...)` on the parent; `stagger` accepts `from` and `ease`, giving non-uniform delays for free (older versions: `staggerChildren`) |
 | Several elements coordinating across several events (hover, click, idle timer) with awaited completion | Motion `useAnimate` — more powerful, much harder to maintain; not for a plain stagger |
 
-API details: `motion` (best-practices, codex).
+API details: `motion/animate/index.md` and `motion/docs/index.md`.
 
 ## Implementation notes
 
@@ -160,7 +160,7 @@ API details: `motion` (best-practices, codex).
 - **Custom-property caution:** changing a variable on a parent recalculates style for every descendant. Fine for a one-shot entrance; never drive per-frame values (a drag) through an inherited variable on a large tree — see [animation-performance.md](animation-performance.md).
 - **One variant per role** (distance, duration); the stagger only sets *when* each starts. `from: "center"` radiates from the middle; a numeric index radiates from the item the user touched.
 - **Imperative orchestration:** target parts with data-attribute selectors inside the scope instead of a ref per element; keep the running animations in a ref and stop them all before each new run.
-- **SVG draw sequences:** `pathLength="100"` on each path makes dash array/offset values round numbers.
+- **SVG draw sequences:** `pathLength="100"` on each path makes dash array/offset values round numbers. Line-drawing mechanics and traps: [svg-animation.md](svg-animation.md).
 
 ## CSS stagger with sibling-index()
 

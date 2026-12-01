@@ -37,3 +37,6 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright
       - run: npx playwright install --with-deps chromium
       - run: node --test faux-ui/scripts/contact-sheet.test.mjs faux-ui/scripts/examples.test.mjs web-design/scripts/offscreen-animations.test.mjs
+      # Reference fixtures: each reads its recipe from the Markdown and fails closed.
+      - run: node web-design/examples/scroll-check/check.mjs
+      - run: node web-design/examples/svg-css-check/check.mjs
