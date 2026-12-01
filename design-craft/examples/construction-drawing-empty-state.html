@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Construction Drawing: Empty State</title>
+  <title>Construction Drawings: Empty States</title>
   <!--
-    Worked example for ../references/construction-drawings.md. One original drawing in the flat
+    Worked example for ../references/construction-drawings.md. Two original drawings in the flat
     construction style (after Pasquale Vitiello's Plotter, https://github.com/pasqualevitiello/plotter),
-    shown full size, as a compact version derived from the same geometry, and placed in an empty state.
+    each shown full size, as a compact version derived from the same geometry, and placed in an empty state.
     No upstream drawings or code are included. Open directly in a browser; follows the system theme.
   -->
   <style>
@@ -58,10 +58,11 @@
 </head>
 <body>
 <main>
-  <h1>Construction drawing for an empty state</h1>
-  <p class="lede">Cause: no data in range. Relationship: records sit on one time axis at a shared pitch, and the selected range covers positions that nothing occupies. The absence is drawn as the gap it leaves in something regular, not as an icon.</p>
+  <h1>Construction drawings for empty states</h1>
+  <p class="lede">Two original drawings, one per cause. Each is finished at 560 × 440, then a compact version is derived from the same geometry and placed in the empty-state component.</p>
 
-  <h2>1. The full drawing, 560 × 440</h2>
+  <h2>1. No data in range · the full drawing, 560 × 440</h2>
+  <p class="lede">Cause: no data in range. Relationship: records sit on one time axis at a shared pitch, and the selected range covers positions that nothing occupies. The absence is drawn as the gap it leaves in something regular, not as an icon.</p>
   <p class="lede">For a first-use page, a 404 or a docs figure. Shown at native size; on a narrow screen the panel scrolls sideways instead of shrinking the labels. One ink (<code>currentColor</code>), 1-unit strokes, transparent forms, one translucent highlight on the named range. Opacity carries the hierarchy: 1 for records and axis, 0.32 for dimensions and absent outlines. The note is in words, not a zero count.</p>
   <div class="panel full" tabindex="0" role="group" aria-label="Full drawing at native size; scrolls horizontally on narrow screens">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" font-family="system-ui, sans-serif" font-weight="400" viewBox="0 0 560 440" role="img" aria-labelledby="rng-t rng-d">
@@ -80,7 +81,7 @@
     </svg>
   </div>
 
-  <h2>2. The compact version, in the component</h2>
+  <h2>2. No data in range · the compact version, in the component</h2>
   <p class="lede">Derived from the same geometry: text, dimensions and ticks removed, the <code>viewBox</code> cropped to the kept forms plus 16 units, <code>vector-effect="non-scaling-stroke"</code> on every stroke, and the absent dash shortened to <code>2 2</code>. Nothing is rescaled or redrawn. The frame (title and range) stays; the card size drops the visual. The action is a static specimen, not a working button.</p>
   <div class="grid">
     <div class="panel">
@@ -138,6 +139,53 @@
         <li>A calendar glyph names “date range” and explains nothing.</li>
         <li>A new small canvas, thick strokes, a dashed line added because it looks technical.</li>
         <li>It no longer shares geometry with the full drawing.</li>
+      </ul>
+    </div>
+  </div>
+  <h2>3. First use with a setup step · full drawing, then the component</h2>
+  <p class="lede">Cause: first use, where the first step is connecting a tool rather than creating content. Relationship: both ends already exist and face each other on one centreline; the link leaves the CRM and stops short of the workspace port. The missing span and the places the records will land are outlined. A dimension names the gap, as in Plotter’s interrupted-path drawing; the relationship is borrowed, not the layout. Mapping: block → system, row → record, port → where a connection attaches, line → the integration. It says nothing about sync timing or which fields come across. Copy after Iva Buzuk’s first-use set (2026): the title is the invitation.</p>
+  <div class="panel full" tabindex="0" role="group" aria-label="Full drawing at native size; scrolls horizontally on narrow screens">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" font-family="system-ui, sans-serif" font-weight="400" viewBox="0 0 560 440" role="img" aria-labelledby="con-t con-d"><title id="con-t">A connection not yet made</title><desc id="con-d">A CRM holding three records and an empty workspace face each other on one centreline. The link leaves the CRM and stops short of the workspace port; the missing span and the three places where records will land are outlined.</desc><rect x="88" y="168" width="104" height="100" rx="6"/><rect x="368" y="168" width="104" height="100" rx="6"/><path d="M192 210H200V226H192 M368 210H360V226H368 M200 218H304"/><rect x="104" y="190" width="72" height="12" rx="3"/><rect x="104" y="212" width="72" height="12" rx="3"/><rect x="104" y="234" width="72" height="12" rx="3"/><g opacity="0.32" stroke-dasharray="3 5"><path d="M304 218H360"/><rect x="384" y="190" width="72" height="12" rx="3"/><rect x="384" y="212" width="72" height="12" rx="3"/><rect x="384" y="234" width="72" height="12" rx="3"/></g><path opacity="0.32" d="M304 174V202 M360 174V202 M304 182H360 M300 186l8-8 M356 186l8-8"/><g fill="currentColor" stroke="none" font-size="11" opacity="0.72"><text x="332" y="164" text-anchor="middle">Not connected</text><text x="88" y="286">CRM</text><text x="368" y="286">Workspace</text></g></svg>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="panel">
+      <p class="label">Page size · compact drawing at 240px</p>
+      <div class="frame"><span>Integrations</span><span>Settings</span></div>
+      <div class="es-host">
+        <div class="es">
+          <div class="es-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" font-family="system-ui, sans-serif" font-weight="400" viewBox="72 152 416 132" aria-hidden="true"><rect x="88" y="168" width="104" height="100" rx="6" vector-effect="non-scaling-stroke"/><rect x="368" y="168" width="104" height="100" rx="6" vector-effect="non-scaling-stroke"/><path d="M192 210H200V226H192 M368 210H360V226H368 M200 218H304" vector-effect="non-scaling-stroke"/><rect x="104" y="190" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="104" y="212" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="104" y="234" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><g opacity="0.32" stroke-dasharray="2 2"><path d="M304 218H360" vector-effect="non-scaling-stroke"/><rect x="384" y="190" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="384" y="212" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="384" y="234" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/></g></svg>
+          </div>
+          <p class="es-title">Connect your first tool</p>
+          <p class="es-line">Records from your CRM land here, so nobody imports them by hand.</p>
+          <span class="es-action">Add integration</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel narrow">
+      <p class="label">Card size · same component, no visual</p>
+      <div class="frame"><span>Integrations</span><span>Settings</span></div>
+      <div class="es-host">
+        <div class="es">
+          <div class="es-visual">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" font-family="system-ui, sans-serif" font-weight="400" viewBox="72 152 416 132" aria-hidden="true"><rect x="88" y="168" width="104" height="100" rx="6" vector-effect="non-scaling-stroke"/><rect x="368" y="168" width="104" height="100" rx="6" vector-effect="non-scaling-stroke"/><path d="M192 210H200V226H192 M368 210H360V226H368 M200 218H304" vector-effect="non-scaling-stroke"/><rect x="104" y="190" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="104" y="212" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="104" y="234" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><g opacity="0.32" stroke-dasharray="2 2"><path d="M304 218H360" vector-effect="non-scaling-stroke"/><rect x="384" y="190" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="384" y="212" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/><rect x="384" y="234" width="72" height="12" rx="3" vector-effect="non-scaling-stroke"/></g></svg>
+          </div>
+          <p class="es-title">Connect your first tool</p>
+          <p class="es-line">Records from your CRM land here, so nobody imports them by hand.</p>
+          <span class="es-action">Add integration</span>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="label bad">Don’t · an object standing in for the idea</p>
+      <div class="icon-redraw">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M14 6v8M24 6v8M10 14h18v8a9 9 0 0 1-18 0z"/><path d="M19 31v5a6 6 0 0 0 6 6h17"/>
+        </svg>
+      </div>
+      <ul class="notes">
+        <li>A plug names “integration” and shows nothing about what gets connected, or to what.</li>
+        <li>In an isometric illustration theme a drawn plug can be the right call; in this style it is the icon fault.</li>
       </ul>
     </div>
   </div>

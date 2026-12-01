@@ -1,6 +1,6 @@
 # Construction drawings (flat line illustration)
 
-A house style for explanatory illustration: flat, monochrome, thin-line drawings in the manner of a technical plan, delivered as editable SVG. Use it when the product's one empty-state style is Illustration or Spot ([component-details.md](component-details.md) → Empty states), and for 404 pages, feature heroes, docs and README figures. The method is Pasquale Vitiello's Plotter (2026), paraphrased; lines marked "ours" are this library's additions. Worked example, full and compact: [`../examples/construction-drawing-empty-state.html`](../examples/construction-drawing-empty-state.html).
+A house style for explanatory illustration: flat, monochrome, thin-line drawings in the manner of a technical plan, delivered as editable SVG. Use it when the product's one empty-state style is Illustration or Spot ([component-details.md](component-details.md) → Empty states), and for 404 pages, feature heroes, docs and README figures. The method is Pasquale Vitiello's Plotter (2026), paraphrased; lines marked "ours" are this library's additions. Worked examples, full and compact, for no data in range and for first use with a setup step: [`../examples/construction-drawing-empty-state.html`](../examples/construction-drawing-empty-state.html).
 
 **Not for:** data charts (`data-viz`), icon sets (`design-systems`), isometric or shaded art, generative sketches (`creative-coding`), interface motion (`web-design` (web-animation-design)), or drawings that must certify real engineering.
 
@@ -99,6 +99,7 @@ Below about 400px wide, 11-unit labels fall under 8px and the full drawing stops
   | No results | A query projected onto an ordered set; the matching position is outlined and unoccupied |
   | All done | A stream of handled items; the next position is open |
   | First use | The container and its module are built; the first item's place is marked |
+  | First use, setup step (connect a tool, invite people) | Both ends exist and face each other; the link between them stops short, and the missing span is outlined and named |
   | No data in range | Calibrated axes or a time field, with a selected range that holds nothing |
   | Not found (404) | A route or structure that stops one unit short, or lacks one member |
   | No permission | A boundary that interrupts a route |
@@ -145,7 +146,7 @@ This reference carries the decisions. The upstream skill (MIT) also bundles what
 ## Scoped conflicts
 
 - **Glyphs.** Dukkon's Icon, Badge and Preview styles swap a glyph per surface ([component-details.md](component-details.md) → What each style looks like). That stands for those styles. The no-pictogram rule here applies once a product chooses a drawn illustration: do not enlarge the icon and call it one. Preview and this style agree on the idea (show the shape that will arrive, with its place open).
-- **Depth.** The illustration in Dukkon's demo is an isometric tray with a soft shadow; this style is flat with no shadow. They are two themes for the same slot. Pick one.
+- **Depth.** The illustration in Dukkon's demo is an isometric tray with a soft shadow, and Iva Buzuk's first-use set (2026) draws isometric objects (an inbox tray, an open box, a plug short of its socket). This style is flat with no shadow, and a plug standing in for "integration" is the icon fault here. They are two themes for the same slot. Pick one.
 - **Grids.** `frontend-design` (anti-slop-catalog) treats hairline grid backgrounds as a tell outside real blueprints and measuring tools. This style agrees from the inside: a grid appears only when the forms sit on its module.
 - **Loop controls.** The source's site runs its loops with no visible controls. WCAG 2.2.2 still applies (ours): motion that starts on its own and sits beside other content must either end within five seconds in total, or come with a way to pause, stop or hide it. Playing once or capping the cycle count is not enough if the total still runs past five seconds. Start on a user action, keep autoplay under five seconds, or add the control (`web-design` (web-animation-design/choreography → Attention loops)).
 - **Labels in the picture vs. the five-word title.** Labels here name parts of the drawing; they are not UI copy and they disappear in the compact version.
@@ -153,4 +154,5 @@ This reference carries the decisions. The upstream skill (MIT) also bundles what
 ## Sources
 
 - Pasquale Vitiello, *Plotter* (2026). https://plotter.pasqualevitiello.com and https://github.com/pasqualevitiello/plotter (MIT), read at commit `01df092` (2026-11-15): the skill's SKILL.md, its drawing, motion, direction, visual-grammar, drafting-standard, approved-references and motion-examples references, the catalogue index, `check.py`, the cold-run eval briefs and the site docs. Paraphrased; no drawings, prompt text or scripts are copied. The example drawing is original and was checked with the upstream `check.py` on 2026-11-18. Ledger: `docs/mining-ledger.md` (2026-11-18, Plotter).
+- Iva Buzuk, empty-state formula post (https://x.com/ivabuzuk/status/2127387440252117053, 2026-11-30; images read 2026-12-01): its two setup cases prompted the setup row in In an empty state (ours). The relationship follows upstream EMP-03 (an interrupted path with its gap named). The second example drawing was checked with upstream `check.py` at `01df092` on 2026-12-01. Ledger: `docs/mining-ledger.md` 2026-12-01.
 - Single source for the style and its numbers. Treat the numbers as one coherent theme to adopt whole.
