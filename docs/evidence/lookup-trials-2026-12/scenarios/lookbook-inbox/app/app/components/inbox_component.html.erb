@@ -1,0 +1,11 @@
+<div class="inbox" data-controller="inbox">
+  <ul class="inbox__list">
+    <% @threads.each do |thread| %>
+      <li class="inbox__row <%= 'is-unread' if thread[:unread] %> <%= 'is-selected' if thread[:id] == @selected_id %>"
+          data-action="click->inbox#select" data-id="<%= thread[:id] %>">
+        <span class="inbox__from"><%= thread[:from] %></span>
+        <span class="inbox__subject"><%= thread[:subject] %></span>
+      </li>
+    <% end %>
+  </ul>
+</div>

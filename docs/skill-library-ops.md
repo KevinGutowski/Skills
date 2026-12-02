@@ -90,6 +90,13 @@ Keep the repo's first-contact path explicit. A real agent trace showed `skill-in
 - When the install shape changes, update all three surfaces in the same PR: `AGENTS.md`, `README.md`, and `docs/agent-quickstart.md`.
 - Prefer examples that match real bundles an agent would install for a task; do not present the whole library as a default install.
 
+A second trace (2026-12-01) showed the lookup failure. Working in an app with Lookbook previews, an agent was asked "Can the Lookbook preview be stateful? Check my skills repo" (as the user later reported it). It cloned this repo, ran `grep -rli lookbook`, read one unrelated hit, and reported "His skills repo has no skill for stateful Lookbook previews". Three skills cover the method. The agent searched for the tool name instead of the need, treated a missing keyword as a missing skill, and never opened `AGENTS.md` or the README routing table. The requests, word for word, are in [find-by-need.md](find-by-need.md).
+
+- Lead `AGENTS.md`, `README.md`, and `docs/agent-quickstart.md` with the same lookup protocol: write the need in plain words, search with `scripts/find_skill.py`, open the top `SKILL.md` files, and return 3-5 concrete things to leverage with file paths. Change all three together.
+- Make the thorough path the cheap one. `find_skill.py` with no argument prints every description in about 5k tokens, the installed router's view; a query ranks skills and reference sections.
+- Bridge vocabulary from observed misses only: each miss adds a row to `docs/find-by-need.md` (its own words as aliases) and the request, word for word, to that file's Observed requests table, which `scripts/check_find_skill.py` replays. The same check holds the search to a floor on the routing probes, so the index cannot stand in for search. The tool names in that table also give a bare grep somewhere to land. If the gap is in a description, fix the description and add routing probes as well.
+- The instruction has to arrive before the repo does. In trials, agents that grep first never opened `AGENTS.md`. One line in the consuming project's instructions ("open its AGENTS.md first … come back with 3-5 concrete things to leverage") moved a held-out case from 0/3 to 3/3: [lookup-trials-2026-12.md](lookup-trials-2026-12.md). Re-run with `scripts/run_lookup_trials.py`. Trial prompts carry the user's words only: a hint or a "research only" constraint changes what is being tested.
+
 ## Encode vs Link Out
 
 When a source has live, agent-readable docs (Apple's HIG and developer docs serve Markdown, framework API references), split the work:
@@ -176,6 +183,7 @@ python3 scripts/check_vercel_routing_probes.py
 python3 scripts/check_routing_probe_fixtures.py
 python3 scripts/check_skill_smoke_tests.py
 python3 scripts/check_application_fixtures.py
+python3 scripts/check_find_skill.py
 scripts/plugin_validate.sh   # optional: `claude plugin validate` on a skills-only copy; skips without the CLI
 git diff --check
 rg -n "old-skill-name|dangling-reference" .
