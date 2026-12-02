@@ -8,6 +8,17 @@ Top-level entries are one of three things: a **platform** you target (`rails`, `
 
 Operational maintenance rules for growing the library live in [docs/skill-library-ops.md](docs/skill-library-ops.md): source intake, source maps, folding, external skill screening, routing probes, and validation gates.
 
+## Looking for lessons to apply elsewhere?
+
+Search by the need, not the tool name: skills are organized by method, so a grep for "Lookbook" or "Storybook" misses what a search for "stateful prototype" finds.
+
+```bash
+python3 scripts/find_skill.py "lessons about stateful prototypes"   # ranked skills and reference sections
+python3 scripts/find_skill.py                                        # every skill description, about 5k tokens
+```
+
+Open the top `SKILL.md` files, follow their reference routing, and bring back 3-5 concrete things to leverage, each with its file path. There is always something useful here. Full protocol: [AGENTS.md](AGENTS.md); vocabulary bridge for past misses: [docs/find-by-need.md](docs/find-by-need.md).
+
 ## Installing From This Repo
 
 This repo stores skills at the repository root, not under OpenAI's default `skills/.curated` path. When using Codex's `skill-installer`, pass explicit root-level paths:
