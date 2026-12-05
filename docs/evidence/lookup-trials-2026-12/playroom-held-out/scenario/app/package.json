@@ -1,0 +1,4 @@
+{ "name": "acme-design-system", "private": true,
+  "scripts": { "playroom:start": "playroom start", "playroom:build": "playroom build" },
+  "dependencies": { "react": "^18.3.0", "react-dom": "^18.3.0" },
+  "devDependencies": { "playroom": "^0.40.0", "typescript": "^5.6.0" } }

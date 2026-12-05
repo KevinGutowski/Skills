@@ -1,6 +1,6 @@
 ---
 type: llm
-focus: output
+focus: last_message
 weight: 1
 ---
 

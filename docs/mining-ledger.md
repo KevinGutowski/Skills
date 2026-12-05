@@ -1072,3 +1072,17 @@ Ticket: "a great example to fold in / help give an example of an existing skill.
 - **Sixth review round (2026-12-05).** The inventory's promise rows are scoped to states the user can reach. Only content options are said to take components or functions. Undo is recorded as a labeled button, not as message text. The destructive-verb quote was dropped because no row uses it, which leaves eight quotes.
 - **Not folded:** the Geist rules that are not quoted. The list lives in `ux-writing/references/sources.md` (Geist bullet) and is not repeated here.
 - **Descriptions:** none changed, so no routing probes.
+
+## 2026-12-04 — ibelick/skills (github.com/ibelick/skills, `aa3806d`, MIT)
+
+Ticket: "Audit this skills repo and extract the useful skills and information from it. extract-taste in particular seemed interesting as a skill." Full manifest, fold map, conflicts and parked items: `docs/ibelick-skills-source-mining-2026-12.md`.
+
+- **New skill:** `taste-canvas` (from `extract-taste`; upstream tooling run here, one digest blind spot found).
+- **Folds:** `faux-ui` (new device-shots-and-films reference, description edit), `design-systems` (DESIGN.md repo vs URL mode, CLI checked at `@google/design.md` v0.4.0), `interface-review` (three proofs for consistency findings), `design-prototyping` (comparison canvas), `devtools` (content-bound review code for exports).
+- **Covered or skipped:** `baseline-ui`, `fixing-accessibility`, `fixing-motion-performance`, `ui-skills-root`. **Parked:** `fixing-metadata` (no owner).
+- **Descriptions:** `taste-canvas` new, `faux-ui` edited; probes in `docs/taste-canvas-routing-probes-2026-12.md`.
+- **QA follow-up (2026-12-05):** eval cases now schema-checked in CI (`scripts/check_eval_cases.py`) and run (with 1.0 / 0.83 / 1.0, without 0.29 / 0.33 / 0.75); `taste-canvas/scripts/preflight.mjs` added for the checker's gaps; shared vs working copy, licence and sandbox rules. Detail in the mining doc's QA section.
+- **QA round 2 (2026-12-05):** preflight parses HTML instead of matching text (QA's five reproductions are tests); eval lint mirrors the runner's merged schema with types, cross-checked by a $0 load of all ten skills; graders read shipped files, and judges get the source values they compare against. Latest with / without: 0.89 / 0.44, 1.0 / 0.62, 0.92 / 0.83.
+- **QA round 3 (2026-12-05):** preflight accepts only the documented forms (exact runtime tag, exact `shadowrootmode="open"`) and requires animating scripts, `taste.setup` callbacks included, to check reduced motion; the eval lint matches the runner's case discovery, with parity tests checked against the runner. A browser CI job for canvases was declined (no canvases in this repo, upstream runtime not vendored).
+- **QA round 4 (2026-12-05):** simplified rather than extended: the eval lint narrowed to case discovery, prompt keys, grader types, keys and focus (value types left to the runner's $0 load); preflight's script check made advisory, per script and callback; a reduced-motion pass in the browser added to the workflow; graders aligned with preflight's documented forms.
+- **QA round 5 (2026-12-05):** CSS motion check made advisory; the lint's grader-name uniqueness check removed (left to the runner); the no-browser path in SKILL.md reports browser checks as unverified.

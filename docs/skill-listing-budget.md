@@ -59,3 +59,7 @@ After adding `faux-ui` and adding one trigger each to `frontend-design`, `workin
 ## 2026-11-23 check
 
 After merging main (which added `ui-fx`, `react`, and `browser-verification`) into the `faux-ui` branch, the library is 47 skills and 19,899 description characters. `/doctor` and `/skill-doctor` were not run.
+
+## 2026-12-04 check
+
+After adding `taste-canvas` (444-character description) and rewording `faux-ui` (446), the library is 48 skills and about 20,330 description characters. `/doctor` and `/skill-doctor` were not run (they need a local Claude Code session).

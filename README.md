@@ -8,6 +8,17 @@ Top-level entries are one of three things: a **platform** you target (`rails`, `
 
 Operational maintenance rules for growing the library live in [docs/skill-library-ops.md](docs/skill-library-ops.md): source intake, source maps, folding, external skill screening, routing probes, and validation gates.
 
+## Looking for lessons to apply elsewhere?
+
+Search by the need, not the tool name: skills are organized by method, so a grep for "Lookbook" or "Storybook" misses what a search for "stateful prototype" finds.
+
+```bash
+python3 scripts/find_skill.py "lessons about stateful prototypes"   # ranked skills and reference sections
+python3 scripts/find_skill.py                                        # every skill description, about 5k tokens
+```
+
+Open the top `SKILL.md` files, follow their reference routing, and bring back 3-5 concrete things to leverage, each with its file path. There is always something useful here. Full protocol: [AGENTS.md](AGENTS.md); vocabulary bridge for past misses: [docs/find-by-need.md](docs/find-by-need.md).
+
 ## Installing From This Repo
 
 This repo stores skills at the repository root, not under OpenAI's default `skills/.curated` path. When using Codex's `skill-installer`, pass explicit root-level paths:
@@ -26,6 +37,7 @@ Common bundles:
 | Extra-creative UI effects | `ui-fx frontend-design web-design` |
 | Admin or developer-tool UI | `devtools design-craft data-viz` |
 | Marketing product shots / bento grids | `faux-ui frontend-design web-design` |
+| Capture a reference's style for agents to build from | `taste-canvas frontend-design working-with-ai` |
 | AI-generated UI repair | `working-with-ai design-prototyping design-craft frontend-design` |
 | Skill authoring / source conversion | `creating-skills research-cataloging x-post-reader` |
 | Personal direction / sustainable goals | `personal-growth` |
@@ -50,7 +62,8 @@ After installing, restart Codex for automatic skill routing. In the same session
 | `design-craft` | The craft skill (merged: former `design-polish`). Body = quality methodology: noticing, range -> depth, facets, live tuning, uncommon care. References = execution values plus Linear product craft: quality rituals, triage, dogfood/unshipping, taste calibration. Use for "feels off", "make it polished", "how far do I push this", or "make this quality practice repeatable". Directional refinement moves (bolder, quieter, distill, delight, polish, harden) live in its refinement-moves reference; stress-testing a component with realistic worst-case data lives in worst-case-data. Measured per-component answers (dropdown menu width and rows, tooltip timing) live in component-details. Alignment passes (draw guides down sidebars, toolbars and panels, list every item off its line, fix the container padding; probe script included) live in alignment-pass. Flat blueprint-style line illustration for empty states, 404s and docs figures (the Plotter method: one relationship per drawing, compact version for small sizes) lives in construction-drawings. The tactile-design reference is an alternate theme for tactile, layered, quiet product UI; the solid-glass reference is an alternate theme for dark, text-dense agent workspaces on shadcn/Tailwind 4 |
 | `interface-review` | Holistic web-interface audits across accessibility, structure, copy, type, color, performance, and polish. Coordinates existing domain skills into one evidence-based quick/full review, deduplicated findings, verification record, and verdict. Optional `scored` overlay: design-specificity verdict, Nielsen 0–4, cognitive load, personas. Behaviour-traps reference: symptom-to-trap table, citable trap IDs, measured probes. Code-pass-checklist reference: source-checkable rules (Vercel's Web Interface Guidelines) grouped by owning skill, for PR and component code passes. |
 | `logo-design` | Brand marks, badges, identity systems — the Peters method (brand nouns → 50 sketches → B/W presentation); app icons → `apple-design` (app-icon-design) |
-| `faux-ui` | Faux product UI for marketing pages — a mocked app screen as a still, feature card, bento grid, or animated cursor demo (distilled from Benji Taylor's Stageshow): the five failure modes, word budget, crop/framing rules and 17 named layouts, loop story and demo motion, bento set planning, look-mapping from a product's tokens, and filmed rehearsal with named faults and a fresh-eye review. Ships two original plain-HTML exemplars to copy from (a still hero and a bento) and a small contact-sheet filming script (Node + Playwright); the kit and its examples stay upstream. The real screen → `frontend-design`; product motion values → `web-design` (web-animation-design) |
+| `faux-ui` | Faux product UI for marketing pages — a mocked app screen as a still, feature card, bento grid, or animated cursor demo (distilled from Benji Taylor's Stageshow): the five failure modes, word budget, crop/framing rules and 17 named layouts, loop story and demo motion, bento set planning, look-mapping from a product's tokens, and filmed rehearsal with named faults and a fresh-eye review. Ships two original plain-HTML exemplars to copy from (a still hero and a bento) and a small contact-sheet filming script (Node + Playwright); the kit and its examples stay upstream. The device-shots-and-films reference covers the real screen on hardware (ibelick): vector device frames, photographic renders with depth of field and a legibility-safe tone curve, and hard-cut product films rendered frame by frame and measured with ffprobe. The real screen → `frontend-design`; product motion values → `web-design` (web-animation-design) |
+| `taste-canvas` | Capturing one reference's taste (a site, image, video, app or object) as an HTML canvas agents build from: measured `:root` values, 3-6 numbered rules (layout as shares, never coordinates), and live pieces — palette, fonts, type scale, a drawn signature, elements with their states, and one Application piece the source never had (distilled from ibelick's `extract-taste`; its measuring script and canvas runtime stay upstream, with the blind spots found running them here). Exact values for your own or licensed work; a third party's canvas is a study, and `working-with-ai` (reference-to-build-prompt) sets what changes before shipping |
 | `make-font` | A custom font family fitted from an open-licence base to measurements of fonts you like; ships OFL with web files and a specimen book. Script-driven (Python + Node); never copies outlines. Choosing/pairing existing fonts → `web-design` (web-typography) |
 | `feature-discoverability` | First launches, tips/TipKit, features users can't find |
 | `user-onboarding` | First-run flows, empty states, onboarding copy (Hulick method) |
