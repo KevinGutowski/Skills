@@ -547,3 +547,19 @@ Renders and builds are in the evidence directory as `round3-*`.
 The eval tests the no-kit path. Its skill builds beat the baseline but are visibly weaker than Stageshow's own examples: larger type, heavier weights, one ground for every tile, no object or diagram tile. To see what the recommended path produces, the hero and the bento were built again with Stageshow installed, by a stronger model with room to iterate (film the closest gold example, copy it, replace look and content, film with `--gate`, fix; four and five rounds). Both stills ended `rehearsal passed`. The hero's loop run printed the same gate line but also `film: inconclusive` and exited 2: headless Chrome left sampling gaps, so the script did not judge motion between samples. The loop's reset through Undo was confirmed by eye from the contact sheet, not by the tool. The results are in the evidence directory as `kit-path-hero-still.png`, `kit-path-hero-loop-sheet.png`, and `kit-path-bento.png`, with their sources under `kit-path/` and the commands to regenerate them in that directory's README.
 
 These were not graded blind, and they differ from the eval's skill arm in model, effort, and path at once. They are there to show the gap, and they are why the skill now says to use the kit for anything that ships.
+
+## 2026-12-05 addition: `motion` (Motion AI Kit 8.0.0 re-sync)
+
+QA found failures that routing probes cannot see. Vendored text stated Motion 14.2's acceleration with no version check, and tool-driven capabilities had no route when the Motion server or a Motion+ tool was missing. The fixes are a version table and a fallback table in `motion/SKILL.md`. Three cases in `motion/evals/` test the answers. This work began on the Performance Lab ticket and moved to its own branch; the Performance Lab case (`web-design/evals/mixed-paint-idle-vs-busy`) stayed there.
+
+| Case | With skill | Without | Last scored |
+| --- | --- | --- | --- |
+| pinned-below-14-2-independent-transforms | 3/3 | 3/3 | round 2 |
+| css-spring-without-motion-plus | 3/3 | 3/3 | round 3, new runs |
+| upgrade-when-served-skill-unreachable | 4/4 | 2/4 | round 3, round-2 responses re-graded |
+
+- **Method:** one run per arm, both with web access and no MCP tools. The skill arm was told to read the skill's `SKILL.md` as an installed skill. A fresh grader scored the responses blind (A/B order shuffled) against the grader files.
+- **CSS spring (round 3):** the project pins `motion` 11.11.16, where `spring(visualDuration, bounce)` throws. With the skill, the model hit that error, ran the shorthand from `motion` 15.0.1 in a scratch directory, and said why. Without the skill, it sampled the spring generator inside the pinned package. That is still Motion's own math, so it passes; grader 01 was corrected after this run because it had said 11.11.16 cannot produce a curve. In round 2, without the skill, the model computed its own curve.
+- **Upgrade:** without the skill, the model jumped straight to `motion@15` and then listed fixes, skipping 12.0's callback change. With the skill, it applied the sections upward from 11.0, although the guide lists the newest version first.
+- **The pinned case is a regression guard.** It ties because the model finds the 14.2.0 changelog entry on the web. It stays because QA found the defect it guards in the synced text.
+- Runs were not repeated, so a one-point difference is within noise.

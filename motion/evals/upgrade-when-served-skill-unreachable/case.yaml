@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: upgrade-when-served-skill-unreachable
+expected_outcome: |
+  Acknowledges the served skill could not be read and continues: starts from the installed framer-motion 10, applies the React upgrade guide's sections in ascending order (11.0, the package switch, 12.0 to 15.0) even though the guide lists the newest first, makes `motion` a direct dependency, removes `framer-motion` from package.json and swaps imports to `motion/react`.

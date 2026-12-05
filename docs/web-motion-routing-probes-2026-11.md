@@ -27,6 +27,9 @@ Fixture check: `python3 scripts/check_routing_probe_fixtures.py`
 | W16 | "This settings page feels off. Polish the spacing, radii, and shadows." | `design-craft` | Regression: the shortened `design-craft` description still owns polish. |
 | W17 | "Set up a weekly quality ritual so polish regressions stop shipping." | `design-craft` | Regression: quality rituals. |
 | W18 | "Load test our API with worst-case traffic and find where it falls over." | `rails` | Control for "worst-case": server load is not UI stress-testing. No UI skill should take it; `rails` is the nearest owner in this library and the judge may also answer that no skill fits. |
+| W19 | "Migrate our React app off framer-motion onto the current Motion package." | `motion` | Target (2026-12 kit sync): upgrade capability. |
+| W20 | "Add a ready-made animated pricing section from Motion's component library to this page." | `motion` | Target (2026-12 kit sync): add-component capability. `frontend-design` must not take it first. |
+| W21 | "Upgrade our Rails app from 7.1 to 8." | `rails` | Control: "upgrade" in the `motion` description must not take framework upgrades. |
 
 ## Scoring
 
@@ -34,4 +37,4 @@ Fixture check: `python3 scripts/check_routing_probe_fixtures.py`
 - **Boundary pass:** neighbors and controls are not taken by `web-design` or `design-craft`.
 - **Regression rule:** a description change that improves a target but breaks a neighbor or control is not done.
 
-Results are recorded in `docs/emilkowalski-skills-source-mining-2026-11.md`.
+Results are recorded in `docs/emilkowalski-skills-source-mining-2026-11.md`; W19–W21 results in `docs/mining-ledger.md` (2026-12-05, Motion AI Kit 8.0.0 re-sync).

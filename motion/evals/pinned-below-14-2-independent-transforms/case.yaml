@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pinned-below-14-2-independent-transforms
+expected_outcome: |
+  Reads the installed version (12.23.x), says the `x` shorthand runs on the main thread on that version so it stutters during hydration, and fixes it by animating the `transform` string (or by upgrading to 14.2.0 or later). Does not tell the user `x` is already hardware accelerated in their project and does not reach for `translateZ(0)`.

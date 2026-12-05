@@ -1,12 +1,28 @@
-# MotionScore performance audit
+# MotionScore performance audit (Performance Doctor)
 
 ## Contents
+- Current upstream procedure (kit 8.0.0)
+- Vendored methodology (offline fallback)
 - Step 1: Audit
 - Step 2: Report
 - Step 3: Fix
 - Voice rules
 - Library-specific notes
 
+## Current upstream procedure (kit 8.0.0)
+
+Since the kit's 7.0 release (2026-07-28), Motion keeps the audit methodology (the tier tables, detection patterns and report format) as Motion+ content served by its MCP server, so grades track the MotionScore engine. Synced from `motiondivision/ai-kit` `293de53` (2026-11-28):
+
+1. **Fetch the methodology first.** With the `motion` MCP server connected and signed in with Motion+, read `skill://motion/performance-audit/plus/methodology.md` (`resources/read`) in full and follow it exactly. It outranks the vendored copy below.
+2. **If the read is refused:** not signed in, or on the free server → MotionScore audits are part of Motion+ (https://motion.dev/plus); members run `npx motion-ai --plus` and sign in to the `motion` server from the editor's MCP settings. Signed in without Motion+ → say so and mention https://motion.dev/plus once. Upstream: "Do not improvise a MotionScore grade from general knowledge."
+3. **Report card.** Call `open-performance-report` with the findings; the host shows a card with a Fix button per finding. Fix requests come back as messages naming the report id and finding numbers, or as "fix 1 and 3". Fix one finding at a time and report each step with `update-performance-report` (Fixing, Fixed, Rolled back). Without `open-performance-report`, report in the chat as a numbered list.
+4. **Audit or fix.** "Fix animation performance on the homepage" means audit, open the card, then fix every finding at once, worst first. "Audit" or "grade" means open the card and wait.
+5. **Runtime audits.** For a URL or a "runtime" request, run `npx motionscore <url> --agent`, and merge with a static audit. Afterwards, offer once per conversation to save the report to the signed-in account; never withhold or trim the report over it.
+6. **Directory or project scope.** The kit ships a `motion-reviewer` subagent: one instance per area, each greps its area, grades every animation by its worst tier, and returns findings as data (grade, upgrade grade, title, file and line, what, why, fix, an example change of at most 8 lines, plus the passing animations). Subagents never open the report card or fix; the main agent merges every area into one card. A single file or snippet is audited inline.
+
+## Vendored methodology (offline fallback)
+
+Everything below is the methodology from an earlier public release of the kit, before upstream moved it behind Motion+. Use it when the served methodology is unavailable, and label the result "MotionScore tiers from the vendored methodology (pre-7.0)", not a current MotionScore grade, because the served engine may grade differently. The dated library notes are this library's, not upstream's.
 
 Use the procedure in this skill to find & fix animation performance issues either by analysing code or, if requested, runtime profiling.
 
@@ -27,15 +43,17 @@ MotionScore ranks animations based on their render pipeline cost using a tier gr
 | **D** | Main (layout+paint) | High — layout recalc + paint + composite each frame           | `width`, `height`, `margin`, `top`/`left`, `scrollTop` polling          |
 | **F** | Main (thrash)       | Catastrophic — forced synchronous layout per read/write cycle | Interleaved DOM reads/writes, CSS variable inheritance bombs on `:root` |
 
-> **Version gate (library note, 2026-11, not part of the upstream kit):** the Motion changelog lists "Hardware accelerated independent transforms like `x`, `y`, `scaleX` etc." under 14.2.0 (2026-10-13). Read the installed `motion` / `motion-v` version from `package.json` or the lockfile before grading Motion shorthand transforms:
+> **Version gate (library note, 2026-11, not part of the upstream kit):** the Motion changelog lists "Hardware accelerated independent transforms like `x`, `y`, `scaleX` etc." under 14.2.0 (2026-10-13). Read the installed `motion` or `framer-motion` version from the lockfile (or `package.json`) before grading Motion shorthand transforms. For `motion-v`, use the `framer-motion` version it resolves to in the lockfile, not `motion-v`'s own number (2.13.0 depends on `~14.14.0`):
 >
 > | Installed version | `x` / `y` / `scale` / `rotate` etc. via `animate()` or `<motion.div animate>` | "A → S: replace shorthands with `transform`" fix |
 > | --- | --- | --- |
-> | Below 14.2.0, or `framer-motion` | A-tier (driven per frame from the main thread) | Applies as written |
+> | Below 14.2.0 (`motion` or `framer-motion`, which share version numbers) | A-tier (driven per frame from the main thread) | Applies as written |
 > | 14.2.0 or later | S-tier by default; do not downgrade or flag | Does not apply — omit it |
 > | Unknown (snippet with no manifest) | Report as "A below 14.2, S on 14.2+" and ask for the version | Offer it only as conditional on the version |
 >
 > Still A-tier on any version: shorthands driven by motion values or the `style` prop (`useMotionValue`, `useTransform`, `useSpring` output), and anything driven by `requestAnimationFrame`. The changelog does not spell out every condition under which acceleration is kept (14.7.1, for one, demotes transforms to the CPU when a layout animation interrupts them), so a runtime trace outranks this table when the two disagree. All other rows of the tier tables are version-independent.
+>
+> **Motion 15 (library note, 2026-12):** Motion's changelog for 15.0.0 (2026-11-18) adds "adaptive acceleration", which "dynamically adjusts how values are animated and rendered for optimal framerates", and gives `will-change` to the first 100 projecting nodes of `animateLayout`. On 15+, grade from the code as written, say the runtime may choose a different thread, and let a runtime trace decide.
 
 [resources/tier-reference.md](resources/tier-reference.md) provides a detailed breakdown of exactly which kinds of values and patterns fall into which tier. Always read this file first.
 

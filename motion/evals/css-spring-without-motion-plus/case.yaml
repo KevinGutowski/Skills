@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: css-spring-without-motion-plus
+expected_outcome: |
+  Says the served skill's tool is not available on the free server, then produces the spring from Motion's own spring code: `spring(visualDuration, bounce)` from motion 11.12.0 or later in a scratch directory (the shorthand throws on the pinned 11.11.16), or the spring generator sampled from the installed package. It writes it into a `transition` for `transform`. Does not change the project's dependencies or present a hand-invented `linear()` curve as Motion's output.
