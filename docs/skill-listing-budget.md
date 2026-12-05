@@ -43,3 +43,23 @@ with full descriptions — their boundary clauses do real routing work.
 ## 2026-11-12 check
 
 After the November description edits the library is 42 skills and 17,552 description characters. `/doctor` and `/skill-doctor` were not run (they need a local Claude Code session); run both and record any shortened or dropped descriptions here.
+
+## 2026-11-17 check
+
+After adding `make-font` and rewording `design-systems` the library is 43 skills and 17,975 description characters. `/doctor` and `/skill-doctor` were not run.
+
+## 2026-11-18 check
+
+Adding `ui-fx` (445-character description after its same-day revisions) to the library as it stood with `make-font` brings it to 44 skills and 18,418 description characters (recounted after merging main on 2026-11-19). No other description changed on this branch. `/doctor` and `/skill-doctor` were not run (they need a local Claude Code session); run both and record any shortened or dropped descriptions here.
+
+## 2026-11-18 check
+
+After adding `faux-ui` and adding one trigger each to `frontend-design`, `working-with-ai`, and `creative-coding`, the library on that branch was 44 skills and 18,478 description characters. `/doctor` and `/skill-doctor` were not run.
+
+## 2026-11-23 check
+
+After merging main (which added `ui-fx`, `react`, and `browser-verification`) into the `faux-ui` branch, the library is 47 skills and 19,899 description characters. `/doctor` and `/skill-doctor` were not run.
+
+## 2026-12-04 check
+
+After adding `taste-canvas` (444-character description) and rewording `faux-ui` (446), the library is 48 skills and about 20,330 description characters. `/doctor` and `/skill-doctor` were not run (they need a local Claude Code session).

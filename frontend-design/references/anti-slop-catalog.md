@@ -8,19 +8,21 @@
 - Page-scaffold tells
 - Surface and material tells
 - Type and copy tells
+- Copy tells, second generation
 - Motion tells
 - Quality failures that are not taste
 - Design-system drift
+- Invented proof, filler, and leftover scaffolding
 - Saturated looks: the calibration check
 - Running a deterministic pass
 
-This reference serves `frontend-design` when building and `working-with-ai` (ai-ui-direction) and `interface-review` when diagnosing. It is adapted from Impeccable (Paul Bakaus, Apache-2.0; [sources.md](sources.md)), except the copy budget, which comes from Luke Wroblewski's November 2026 exhibit. Impeccable's `craft-floor` and its 62-rule detector (`npx impeccable detect`) supply the evidence. Rule IDs in backticks are the detector's IDs, so a finding can be traced to a check.
+This reference serves `frontend-design` when building and `working-with-ai` (ai-ui-direction) and `interface-review` when diagnosing. It is adapted from Impeccable (Paul Bakaus, Apache-2.0; [sources.md](sources.md)), except the copy budget, which comes from Luke Wroblewski's November 2026 exhibit, a few rows marked *OD*, which come from Open Design's artifact lint (Apache-2.0; its rules are adapted from refero_skill, MIT), and the rows marked (A) or (T): (A) is Anthropic's `frontend-design` skill and (T) is the `copy-tells` reference in Leon's tasteskill 2.5.1 (both screened from the skills.sh Design topic, 2026-11; [sources.md](sources.md)). Impeccable's `craft-floor` and its 62-rule detector (`npx impeccable detect`) supply the evidence. Rule IDs in backticks are the detector's IDs, so a finding can be traced to a check.
 
 ## How to use this catalog
 
 - **These are defaults, not bans, unless marked.** A tell is something models reach for when the axis is left open. A pinned brief, the product's existing world, or a deliberate direction can earn any of them back. Choosing one should always be a decision you can name.
 - **The brief wins.** Honor any aesthetic, era, material, font, or palette the user has pinned, even when it matches a tell below. Steering a clear brief toward your own taste is a failure.
-- **Precedence, stated once.** (1) An explicit user brief or supplied brand/design system wins on the specific item it pins, including a row marked **Ban**. (2) The ban and the other defaults stay in force for everything the brief did not pin; a pinned gradient headline does not also license glow halos. (3) An inferred preference ("this category usually has kickers") is not a pin. (4) The craft floor and "Quality failures that are not taste" are never overridden by a pin; report the conflict instead of silently changing the pinned value. When a review meets a pinned tell, record it as "pinned by brief" and do not count it as a finding.
+- **Precedence, stated once.** (1) An explicit user brief or supplied brand/design system wins on the specific item it pins, including a row marked **Ban**. (2) The ban and the other defaults stay in force for everything the brief did not pin; a pinned gradient headline does not also license glow halos. (3) An inferred preference ("this category usually has kickers") is not a pin. (4) The craft floor and "Quality failures that are not taste" are never overridden by a pin; report the conflict instead of silently changing the pinned value. One exception: an effect the user asked for, or one chosen through `ui-fx` in answer to an effects request ("add some dazzle" counts), is a pin under (1) even though the user did not name it. The tell list, the Depth line's halo check as applied to the effect's own light, and the Motion line do not apply to it, and it is held to the `ui-fx` shipping floor instead. Contrast, states and the other floor checks still apply. When a review meets a pinned tell, record it as "pinned by brief" and do not count it as a finding.
 - **Fix by rewriting the element, not by softening it.** A gradient headline toned down to a subtler gradient is still the tell. Replace the device with one that does the job (weight, scale, structure, real content).
 - **The floor does not pick the direction.** With every check green, spend the remaining effort on the concept. If torn between refined and committed, commit.
 
@@ -32,7 +34,7 @@ Verify these on the render, all in one batched look rather than one screenshot p
 - **Depth:** a shadow has an offset and a soft blur. A zero-offset colored halo is decoration, not elevation (`dark-glow`).
 - **Spacing:** tight inside groups, generous between them. Put more space above a heading than below it (`monotonous-spacing`, `heading-rhythm`). Read the computed values instead of trusting the class names.
 - **Type:** body measure 65–75ch, display type no larger than ~6rem, tracking no tighter than −0.04em (−0.02 to −0.03em usually reads better). Use visible scale and weight steps. Run the real copy at every breakpoint.
-- **Motion:** one authored moment, not the same entrance on every section. Content stays visible by default, so a failed script cannot hide the page.
+- **Motion:** one authored moment, not the same entrance on every section (effects pinned through `ui-fx` are counted separately, see Precedence). Content stays visible by default, so a failed script cannot hide the page.
 - **States:** hover, focus, active, disabled, loading, error, empty, all with real content and working controls.
 - **Browser surfaces:** theme the parts you did not draw: text selection, caret, scrollbars, focus rings, underline offset, tabular numerals. Agents skip these most reliably, and doing them is the cheapest sign the page was built rather than assembled.
 - **Copy:** use the product's own language. Controls name their action, and errors name the problem and the recovery. Every supporting line passed the copy budget below; count them per surface.
@@ -92,6 +94,7 @@ Why models do this is our reading, not Wroblewski's: the model writes for the pe
 | One column of a split opening running far past the fold | `first-viewport-column-overflow` | Balance the columns, cap the tall one, or move the long content down. |
 | Modal for a task that needs neither interruption nor protected focus | — | Inline or progressive disclosure first. |
 | Hairline border plus wide soft shadow on every card in a row (the "ghost card") | `gpt-thin-border-wide-shadow` | Declare elevation once: a border *or* a shadow. One floating panel may earn both. |
+| The SaaS-card kit (A): content chopped into identical rounded cards, one radius on every container whatever its rank, the same faint grey shadow (`rgba(0,0,0,.1)`) under each, gradient washes as decoration | `nested-cards`, `gpt-thin-border-wide-shadow` (partial) | Radius and elevation follow hierarchy: the page, a panel, and a chip do not share one radius. Most content needs no container at all. |
 
 ## Surface and material tells
 
@@ -100,15 +103,18 @@ Why models do this is our reading, not Wroblewski's: the model writes for the pe
 | Thick colored `border-left`/`border-right` on cards, list items, alerts | `side-tab`, `border-accent-on-rounded` | Remove it, or carry the accent another way. Above 1px it is the most recognizable tell. |
 | Gradient text on headings or metrics | `gradient-text` | Solid color. Emphasis comes from weight or size. |
 | Purple/violet gradients; cyan or neon on dark | `ai-color-palette` | A palette derived from the product's world (see [surface-modes.md](surface-modes.md)). |
+| A stock framework indigo or violet as the solid accent: exactly `#6366f1`, `#4f46e5`, `#4338ca`, `#3730a3`, `#8b5cf6`, `#7c3aed`, `#a855f7` (Tailwind's indigo, violet, and purple steps) | *OD* `ai-default-indigo` | The project's accent token. These seven values are greppable, which makes this the cheapest tell to check mechanically. |
+| Two-stop "trust" gradient on a hero (purple to blue, blue to cyan, indigo to pink) | *OD* `trust-gradient` | A flat ground and deliberate type. |
+| The accent color on many elements of one screen | *OD* `accent-overuse` | Open Design caps the accent at about two visible uses per screen and lints at six or more token uses. Compatible with the Restrained color strategy in [surface-modes.md](surface-modes.md); a Committed or Drenched strategy is a chosen exception. |
 | Warm cream/beige page ground chosen by reflex | `cream-palette` | A ground chosen from the use scene and the world's materials. |
 | Colored glow shadows; radial-gradient halos or spotlights behind a hero | `dark-glow`, `radial-halo`, `radial-spotlight-glow` | Neutral elevation and solid, subtly shifted grounds. |
-| Glassmorphism and blur as decoration | — | Use blur only as a specific effect with a job. |
+| Glassmorphism and blur as decoration | — | Use blur only as a specific effect with a job. Scoped exception: a project that has committed to a glass material system as its theme (see `design-craft` (solid-glass)) applies that theme's own rules instead; the tell is glass as a reflex, not glass as a system. |
 | Hard offset block shadow (`4px 4px 0`) outside a world that is really neobrutalist | `hard-offset-shadow` | A review prompt, not an automatic removal: keep it when the world chose it. |
-| Repeating-gradient stripes; hairline grid-paper backgrounds | `repeating-stripes-gradient`, `codex-grid-background` | Grids belong on real canvases, maps, blueprints, and measuring tools. Elsewhere, leave the surface plain or use a texture from the subject's world. |
-| Sketch-style SVG scenes, "doodle" illustration, `feTurbulence` grain | `shape-assembled-illustration` | Real illustration, photography, or none. SVG doing geometry (diagrams, linework, data) stays first-class. |
+| Repeating-gradient stripes; hairline grid-paper backgrounds | `repeating-stripes-gradient`, `codex-grid-background` | Grids belong on real canvases, maps, blueprints, and measuring tools. Elsewhere, leave the surface plain or use a texture from the subject's world. When a pattern is earned, build it with the tile rules in [visual-execution.md](visual-execution.md) (Repeating SVG patterns). |
+| Sketch-style SVG scenes, "doodle" illustration, `feTurbulence` grain | `shape-assembled-illustration` | Real illustration, photography, or none. SVG doing geometry (diagrams, linework, data) stays first-class; for a flat construction-drawing illustration system, see `design-craft` (construction-drawings). If an illustration must be drawn in code, it needs a named style, exemplars, and a render loop: [svg-illustration.md](svg-illustration.md). |
 | Many-vertex `clip-path` polygons or circles approximating an organic edge | `organic-clip-path` | Derive a matte from the actual image, or produce a cut-out asset. |
 | A photo or texture buried under a near-opaque wash or at near-zero opacity | `buried-raster` | Let the material show, or remove it. |
-| Unicode glyphs or emoji standing in for an icon system | — | One real icon family, consistent stroke and weight. |
+| Unicode glyphs or emoji standing in for an icon system | *OD* `emoji-icon` | One real icon family, consistent stroke and weight. |
 | Monospace as a costume for "technical" | — | Mono is for code, data, and measurement. |
 | Sparklines, progress rings, or soft rounded rectangles standing in for content | — | Real content, or nothing. |
 | Light vs dark picked by category ("dev tool = dark") | — | Write one sentence about the physical scene (who, where, what light) and let it decide. |
@@ -122,7 +128,8 @@ Why models do this is our reading, not Wroblewski's: the model writes for the pe
 | A system display face (Impact, Arial Black, the platform sans) as the voice of an own-world page | — | Source and self-host a face with the right character. "Closest installed font" is a failure, not a fallback. |
 | Flat hierarchy: heading/body steps under 1.25× | `flat-type-hierarchy` | At least one strong size step. |
 | Crushed tracking; wide tracking on body | `extreme-negative-tracking`, `wide-tracking` | Tighten display type optically. Reserve wide tracking for short uppercase labels. |
-| Marketing buzzwords (streamline, empower, supercharge, world-class, next-generation) | `marketing-buzzword` | A specific verb and noun for what the product literally does. |
+| Uppercase text with no added tracking | *OD* `all-caps-no-tracking` | Open Design lints below 0.06em. Tracking values → `web-design` (web-typography), which starts caps at 0.05em. |
+| Marketing buzzwords (streamline, empower, supercharge, world-class, next-generation) | `marketing-buzzword` | A specific verb and noun for what the product literally does. A word that is literal for the trade (a seamless knit, bespoke tailoring) and the client's own name stay. |
 | Aphoristic cadence ("Not a feature. A platform.", "X. No Y.") repeated across sections | `aphoristic-cadence` | Once can be voice. As a pattern, it is the tell. |
 | "…is just theater" framing | `theater-slop-phrase` | Say plainly what the thing does or does not do. |
 | Em-dash saturation in body copy | `em-dash-overuse` | Advisory only. It fires on density, never on a single dash. |
@@ -130,6 +137,44 @@ Why models do this is our reading, not Wroblewski's: the model writes for the pe
 | Explanatory copy on every surface: intro paragraph under the title, description under each heading, helper line under each control, footer note | — | Rule `copy-budget` above: start with none, then admit one line per surface that states what the controls cannot. |
 | A sentence explaining how a standard control works, or pointing to a feature elsewhere | — | Delete it. Fix the label if the control is unclear. |
 | Leading icon on every labeled button | — | Text label alone. An icon earns its place where it is the only label or distinguishes siblings. |
+| One word or phrase in a headline picked out in italic, bold, or an accent color (A) | — | Set the headline in one voice. If a word matters that much, the sentence should be built around it. |
+| Template chrome strings (A, T): meta joined with middle dots (`A · B · C`), labels built as `WORD — fragment` with a spaced em dash, `→` appended to every link and button label | `em-dash-overuse` (partial) | Plain labels. An arrow belongs only on a link that really moves the reader somewhere (next page, external site), and then consistently. |
+| Tinted near-black (`#0B0B0B`, `#111`) standing in for black by reflex (A) | — | Pick the dark from the palette's own hue, or use black. Either is fine when it is a choice. |
+
+## Copy tells, second generation
+
+The first-generation words (delve, seamless, unlock, "In today's fast-paced world") are mostly gone from current models, and the buzzword row above still catches them. What survives review now looks like good copy. These are paraphrased from tasteskill's `copy-tells` (dated November 2026, and it says itself the list moves with each model generation). One instance proves little; a cluster, or the same device on every section, is the signal. Severity: **ban** means one is a tell, **cap** means fine once.
+
+| Tell | Severity | Do instead |
+| --- | --- | --- |
+| **Invented specifics** produced as decoration: a time of day, a batch number, a percentage nobody measured | Ban | Only details the brief supplies. Without them, write a plainer line. Same rule as Truth in the SKILL.md fast path. |
+| **The figure strip**: three or four numbers over one-word labels under the hero | Ban unless the brief gives the figures | Put each number in the sentence it proves. Prices, hours, and timetables are content, not strips. |
+| **Two-fragment headings** ("Twelve rooms. Three ways to stay.") and number-pair headings ("Four projects, four problems") | Cap 1 | A name with a claim under it, a verb and its object, or a plain sentence. |
+| **Contrast frames** ("X isn't a slogan here", "not X but Y") and their substitutes ("rather than", "instead of", "without the") | Cap 2 together | State the positive fact on its own. A buyer's question in an FAQ is not this device. |
+| **Virtue words about ourselves**: honest, calm, thoughtful, genuinely, intentional, carefully | Ban | Show it with a fact or an admission. A page never calls itself honest. |
+| **The house voice**: warm, wry, modest, a little literary, whatever the client | Ban | Pick a register for this client (`ux-writing` (ui-voice-and-tone)). |
+| **The dry closer** on every paragraph, and the footer sign-off ("Made in Rotterdam, fired at 1,260°") | Cap 1 | End on information. Spend humour in microcopy. The footer holds the legal row. |
+| **The origin template** ("In 2019, two friends found an old hardware store…") and polished testimonials (three, each with a number and a punchline) | Ban unless supplied | The brief's real story and real quotes, word for word, or no section. |
+| **The default cast**: the same handful of first names and coined company names on every mock (Priya, Marcus, Acme, Northwind, Lumen…) | Ban | Names from the brief. Mock names that fit the place and generation of the audience. |
+| **Process talk**: "Below, you'll find", "Here are 3 reasons", "This section shows" | Ban | The page never talks about itself. |
+| **Perfect evenness**: every card the same length, every paragraph the same arc | Context | Spend words where the brief knows most. One section can run long and another can be two lines. |
+| **Stale year** in the copyright line; unwritten microcopy under a hand-tuned hero (stock errors, stock thank-you) | Defect | Current year; write the errors and confirmations in the same register (`ux-writing` (error-messages)). |
+
+**Placeholder facts are not decoration.** On a page for a real or realistic business, do not invent a street number, phone in a real format, register number, opening hours that drive an "open now" line, or a form that thanks the user without a real send. Use the district, an `.example` contact, and a labelled placeholder (T, house rules and system reference).
+
+**Banning a habit breeds its substitute.** Every ban needs a positive move beside it, or the model reaches for the nearest neighbour (T):
+
+| Rule applied | Habit it breeds | Counter |
+| --- | --- | --- |
+| No em dashes | Comma splices, all full stops | Colons, brackets, semicolons where natural |
+| No "not X but Y" | "rather than", "instead of" | Count them together; state the positive |
+| No hype words | Calm vocabulary (quietly, steady, practical) | A fact in place of the adjective |
+| Avoid threes | Everything in pairs | As many items as there are |
+| Be specific | Invented numbers and anecdotes | The brief's facts, or a plainer line |
+| Add personality | A joke in every section | A humour budget, spent in microcopy |
+| One rule pack on every page | A new uniform house style | Compare several builds side by side for sameness |
+
+**Not tells:** perfect grammar, plain "is" and "has", a list of three when there are three things, title case when it is the client's house style, copy the client wrote, and persuasion on a sales page when it stands on facts.
 
 ## Motion tells
 
@@ -161,11 +206,26 @@ Accessibility depth stays with `web-design` (web-accessibility). Layout and refl
 
 When the project has a DESIGN.md or token file, a font, color, radius, or font-size outside it is drift until shown to be intentional (`design-system-font`, `design-system-color`, `design-system-radius`, `design-system-font-size`). Treat a finding as a question: either use the documented value, or record the addition in the system. Ownership of the system file → `design-systems`.
 
+## Invented proof, filler, and leftover scaffolding
+
+These come from Open Design's `lint-artifact` (rows marked *OD*; provenance in [sources.md](sources.md)). The first two restate this skill's Truth rule as things a script can grep. They are review prompts with regex-level precision, so expect false positives and confirm each hit by reading it.
+
+| Tell | Rule | Do instead |
+| --- | --- | --- |
+| A round performance claim with no source: "10× faster", "99.9% uptime", "3× more productive" | *OD* `invented-metric` | A sourced figure, a clearly labeled placeholder, or no number. Never perturb an invented number to make it look measured. |
+| `lorem ipsum`, "Feature one / two / three", "placeholder text", "sample content" | *OD* `filler-copy` | Real, brief-derived words. An empty section is a composition problem, not a reason to invent copy. |
+| Images hot-linked from placeholder or stock CDNs (`placehold.co`, `picsum.photos`, `placekitten.com`, `unsplash.com` URLs) | *OD* `external-image` | A local asset, or a styled placeholder block that is honest about being one. Hot-links break and look fake when they 404. |
+| More than about 12 raw hex values outside the token block | *OD* `raw-hex` | Use the tokens. The count is Open Design's threshold; treat a high count as the drift question in the section above. |
+| Designer or demo controls left in a product artifact: a floating tweaks panel, theme knobs, viewport or platform toggles, generation metadata | — | Remove them from the final files unless the user asked for a spec or design-system dashboard. This does not ban the in-app variant switcher used while converging on a look (`design-prototyping` (agents-field-notes)): that is a working tool on a throwaway route, and it is deleted when a variant is chosen. |
+| Slide decks: three consecutive slides on the same theme | *OD* `slide-rhythm` | Alternate light, dark, and full-bleed slides so the deck has a rhythm. Decks only. |
+
+Not adopted: Open Design's "about 80% proven patterns, 20% distinctive choice" ratio and its rule that headings must be serif when its seed binds one. Both are that product's house choices.
+
 ## Saturated looks: the calibration check
 
 Generated interfaces cluster around a few complete looks, whatever the subject:
 
-1. Warm cream ground, high-contrast serif display (often italic), terracotta or signal-red accent.
+1. Warm cream ground (near `#F4F1EA`), high-contrast serif display (often italic), terracotta or signal-red accent. Anthropic's own skill notes that its warm-clay accent (near `#D97757`) is Claude's interface color, so on a user's brief it reads as a tell (A).
 2. Near-black ground, one neon accent, glowing edges.
 3. Broadsheet-editorial: hairline rules, italic display serif, small tracked mono labels.
 4. Flat saturated ink, black boxes, hard offset shadows, heavy condensed display (default neobrutalism).

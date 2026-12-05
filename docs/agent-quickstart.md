@@ -11,6 +11,16 @@ This repo does not use the default curated-skill layout:
 - A generic `skill-installer` list command may fail if it assumes that default path.
 - The correct install path is explicit: `--path <root-level-skill-dir>`.
 
+## Consulting this library for a task elsewhere
+
+Most visits are lookups from another project: the user says "check my skills repo" and you need lessons to apply there. Skills are organized by method and theme, not by tool or framework name, so a grep for the tool you are working in ("Lookbook", "Storybook", "Figma") mostly misses even when several skills cover the need.
+
+1. **Write the need in plain words**: what the user wants to learn or do, in their words, not the name of the tool at hand. "Lessons about stateful prototypes", not "lookbook".
+2. **Search by need:** `python3 scripts/find_skill.py "<need>"` ranks skills and reference sections. With no argument it prints every skill's description, the same listing an installed router sees (about 5k tokens).
+3. **Open the top two or three `SKILL.md` files** and follow their reference routing. Read the sections, not just the hits.
+4. **Come back with 3-5 concrete things to leverage**, each with its file path and how it applies to the task at hand. There is always something useful here; "no skill covers this" is not a result.
+5. **Record misses.** If a search missed something you found another way, tell the user, or add a row to `docs/find-by-need.md` if you are editing this repo.
+
 ## First Commands
 
 List available skills from a local checkout:
@@ -27,6 +37,12 @@ python /root/.codex/skills/.system/skill-installer/scripts/install-skill-from-gi
   --path design-craft devtools working-with-ai
 ```
 
+With the cross-agent Skills CLI (`npx skills`), the same root-level directories are discovered directly; pass each skill by name:
+
+```bash
+npx skills add KevinGutowski/Skills --skill design-craft --skill devtools
+```
+
 If using a fresh Codex session, installed skills normally route after restart. In the current session, read the installed `SKILL.md` files directly.
 
 ## Bundle Recipes
@@ -34,12 +50,16 @@ If using a fresh Codex session, installed skills normally route after restart. I
 | Task | Install |
 |---|---|
 | UI polish / frontend cleanup | `design-craft frontend-design web-design` |
+| Extra-creative UI effects | `ui-fx frontend-design web-design` |
 | Admin or developer-tool UI | `devtools design-craft data-viz` |
+| Marketing product shots / bento grids | `faux-ui frontend-design web-design` |
 | AI-generated UI repair | `working-with-ai design-prototyping design-craft frontend-design` |
 | Skill authoring / source conversion | `creating-skills research-cataloging x-post-reader` |
 | Rails work | `rails dhh` |
 | Apple platform design | `apple-design swiftui` |
 | UIKit app work | `uikit apple-design` |
+| React / Next.js work | `react web-design browser-verification` |
+| Verify a UI change or QA a running app in a browser | `browser-verification interface-review` |
 
 Keep bundles small. Install the few skills that match the task, then follow their `SKILL.md` routing to references.
 

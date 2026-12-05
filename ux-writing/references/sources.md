@@ -13,6 +13,8 @@ Use this as provenance for the `ux-writing` router and its references. It is not
 - Anton Sten, *Products People Actually Want* (2025 ebook, local attachment) — writing before pixels, words as a design-thinking tool, problem/feeling/scenario prewriting prompts, and business/design storytelling. Folded lightly here; long-form craft routes to `write-clear-prose`, stakeholder selling to `design-org-influence`.
 - Jakub Krehel, *Interfaces* Cheat Sheet, Writing section (https://interfaces.dev/cheat-sheet, Sep 2026) — three microcopy defaults folded into `ui-voice-and-tone.md`: one advance label per flow, toggles labeled by their on state, address the reader as "you". Button-verb, confirmation-label, sentence-case, empty-state, and link-text rules were already covered here and in `web-design` (form-design).
 
+- Vercel, Web Interface Guidelines (https://github.com/vercel-labs/web-interface-guidelines, Content & Copy and Typography families) and Writing Guidelines (https://github.com/vercel-labs/writing-guidelines, Punctuation & typography), both command.md on `main`, unversioned, read 2026-11-18 — three microcopy defaults folded into `ui-voice-and-tone.md`: numerals for counts, in-progress labels ending in `…`, `&` only where space is tight. Active voice, second person, specific button labels, and errors that give the next step were already covered here. Their Title Case rule for headings and buttons conflicts with the local sentence-case convention and is recorded in `coverage-gaps.md` instead of adopted. The full rule-family map lives in `interface-review` (code-pass-checklist); the docs-writing material went to `write-clear-prose` (technical-docs).
+
 ## Error Messages And Failure States
 
 - Wix UX error-message rules — practical failure-copy anti-patterns and recovery mechanics.
@@ -22,6 +24,9 @@ Use this as provenance for the `ux-writing` router and its references. It is not
 - Lidwell, Holden, and Butler, *Universal Principles of Design* — slips vs mistakes, accident prevention, and design-error framing.
 - Apple WWDC 2017 session 813, "Writing Great Alerts" — alert necessity, title/message/button jobs, and ambiguity checks. Session is treated as archived/lost-session material.
 - Paul Stamatiou, "Crypto design challenges" (2021) — cost-of-failure visibility for high-stakes transaction errors.
+- John Phamous (Vercel), "we updated all toasts across the vercel dashboard", https://x.com/johnphamous/status/2128191222561067359 (2026-12-02): post text and its one image (six before/after rows of the audit table) → the toast-audit worked example in `error-messages.md`.
+- Vercel, Geist Toast, Best Practices (https://vercel.com/geist/toast, unversioned, read 2026-12-04): the published toast standard the audit's rewrites are checked against, in form only (four fit; rows 1 and 3, in the screenshot's order, depart). Eight of its rules are quoted word for word in `error-messages.md` (toast worked example) and checked with `scripts/verify_quotes.py`; other references point there instead of restating them. The rest of the page (when to use a toast instead of an inline or persistent surface, accessibility, async flows, and the rest of the method bullet) is not quoted; read it at the source.
+- Sonner `src/state.ts` and `src/types.ts` (https://github.com/emilkowalski/sonner rev `8e4662b`, read 2026-12-04/05): entry-point names and examples of toast content that is not a literal at the call site (an `action` component with no `label`; a promise that resolves to a React element, or to a non-OK HTTP response). The inventory step tells readers to read the library's own types rather than listing fields. Ledger for all three: `docs/mining-ledger.md` (2026-12-02).
 
 ## Naming And Labels
 
@@ -46,3 +51,8 @@ Use this as provenance for the `ux-writing` router and its references. It is not
 - `naming-features-and-labels.md`: feature names, labels, button grammar, plan names, setting names.
 - `linear-settings-copy.md`: settings IA and row copy.
 - `coverage-gaps.md`: candidate copy standards that need more evidence or accepted examples before promotion.
+
+## skills.sh Design topic (2026-11-22)
+
+- Leon's tasteskill 2.5.1 (https://github.com/Leonxlnx/taste-skill, MIT, rev `f6b7657`): copy method → `ui-voice-and-tone/marketing-page-copy.md`.
+- Vercel Writing Guidelines (https://github.com/vercel-labs/writing-guidelines rev `83e2316`, via vercel-labs/agent-skills `5a37a63`): unit-format convention → `ui-voice-and-tone.md` (Simplify, word list). Ledger: `docs/skills-sh-design-topic-source-mining-2026-11.md`.

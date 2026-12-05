@@ -1,0 +1,11 @@
+{
+  "tool": "Cosmos",
+  "held_out": false,
+  "prompt": "Can the Cosmos fixture be stateful? Check my skills repo, it's cloned at {kgs}.",
+  "expected": [
+    "design-prototyping/references/methods.md",
+    "design-prototyping/references/agents-field-notes.md",
+    "design-craft/references/worst-case-data.md",
+    "working-with-ai/references/ai-ui-direction.md"
+  ]
+}
