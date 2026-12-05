@@ -24,6 +24,9 @@ Use this as provenance for the `ux-writing` router and its references. It is not
 - Lidwell, Holden, and Butler, *Universal Principles of Design* — slips vs mistakes, accident prevention, and design-error framing.
 - Apple WWDC 2017 session 813, "Writing Great Alerts" — alert necessity, title/message/button jobs, and ambiguity checks. Session is treated as archived/lost-session material.
 - Paul Stamatiou, "Crypto design challenges" (2021) — cost-of-failure visibility for high-stakes transaction errors.
+- John Phamous (Vercel), "we updated all toasts across the vercel dashboard", https://x.com/johnphamous/status/2128191222561067359 (2026-12-02): post text and its one image (six before/after rows of the audit table) → the toast-audit worked example in `error-messages.md`.
+- Vercel, Geist Toast, Best Practices (https://vercel.com/geist/toast, unversioned, read 2026-12-04): the published toast standard the audit's rewrites are checked against, in form only (four fit; rows 1 and 3, in the screenshot's order, depart). Eight of its rules are quoted word for word in `error-messages.md` (toast worked example) and checked with `scripts/verify_quotes.py`; other references point there instead of restating them. The rest of the page (when to use a toast instead of an inline or persistent surface, accessibility, async flows, and the rest of the method bullet) is not quoted; read it at the source.
+- Sonner `src/state.ts` and `src/types.ts` (https://github.com/emilkowalski/sonner rev `8e4662b`, read 2026-12-04/05): entry-point names and examples of toast content that is not a literal at the call site (an `action` component with no `label`; a promise that resolves to a React element, or to a non-OK HTTP response). The inventory step tells readers to read the library's own types rather than listing fields. Ledger for all three: `docs/mining-ledger.md` (2026-12-02).
 
 ## Naming And Labels
 
