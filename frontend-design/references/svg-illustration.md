@@ -27,7 +27,7 @@ Drawing figures in SVG by hand is the expensive, failure-prone option. Take it l
 
 This reverses nothing in [anti-slop-catalog.md](anti-slop-catalog.md): its `shape-assembled-illustration` tell (sketchy scenes assembled from primitives, `feTurbulence` grain as decoration) describes illustration done without a style, exemplars, or this loop. The source itself disagrees internally: its site-building skills forbid model-drawn SVG, CSS, or canvas illustration and ask for generated or licensed cut-outs, while its illustration family does exactly that drawing under a strict loop. Read that as the condition: no style contract and no render loop, no hand-drawn illustration.
 
-Routing: faux product screens → `faux-ui` (which does not draw illustration and sends that need here or to a real asset). Logos and marks → `logo-design`. Procedural or generative imagery → `creative-coding`. An icon system → `design-systems` (icon-systems).
+Routing: faux product screens → `faux-ui` (which does not draw illustration and sends that need here or to a real asset). Logos and marks → `logo-design`. Procedural or generative imagery → `creative-coding`. An icon system → `design-systems` (icon-systems). Animating a finished illustration (line draws, pivots, idle float, reduced motion) → `web-design` (web-animation-design → svg-animation).
 
 ## The file contract
 
