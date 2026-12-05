@@ -1,6 +1,6 @@
 ---
 name: superconductor
-description: "Read and create Superconductor work through the official API instead of browser automation: verify the token user, list projects, tickets, and chats, read implementation status, messages, and diffs, and create a text ticket with optional default-agent launch. Use when given a superconductor.com URL or asked about Superconductor tickets or chats. macOS Keychain per-device token. Triggers: Superconductor project, ticket, chat, implementation."
+description: "Read and create Superconductor work through the official API instead of browser automation: verify the token user, list projects, tickets, and chats, read implementation status, messages, and diffs, and create a text ticket that launches the default agent. Use when given a superconductor.com URL or asked about Superconductor tickets or chats. macOS Keychain per-device token. Triggers: Superconductor project, ticket, chat, implementation."
 ---
 
 # Superconductor API
@@ -57,20 +57,24 @@ Project IDs come only from live API results. Use `resolve-project`, which matche
 
 Reads may run whenever the task needs them. Creating a ticket is an external write:
 
-1. Create only when the user explicitly authorized this ticket in this conversation. Confirm the resolved project (name, workspace, ID), title, description, and whether to launch the default implementation.
-2. Write the description to a file with a quoted heredoc, so no shell interpolation touches ticket text, then send **one** request:
+1. Create only when the user explicitly authorized this ticket in this conversation. Confirm the resolved project (name, workspace, ID), title, and description.
+2. **Decide the launch for every ticket before any POST.** The skill's default is to launch, but the helper only launches when you pass `--launch-default`; without it the ticket is filed with no agent.
+   - **One ticket:** launch by default. Pass `--launch-default` and say in the confirmation that it starts an agent; don't ask about it. Omit the flag only when the user said not to start one (e.g. "just file it", "no agent").
+   - **Several tickets from one request (a batch):** ask, then wait. Before the first POST, list the tickets, say how many agents launching would start, and recommend launching one for each. Create nothing until the user answers clearly. No reply, or a reply that doesn't address launches, is not a yes. If the request already stated the choice ("file these and start agents", "no agents"), treat that as the answer and don't ask again.
+   - **Apply the answer per ticket:** `--launch-default` for approved tickets only. For a partial answer, repeat which tickets get agents before creating them. The answer covers that batch only, not tickets requested later.
+3. Write the description to a file with a quoted heredoc, so no shell interpolation touches ticket text, then send **one** request:
 
    ```bash
    cat > /tmp/sc-ticket.md <<'EOF'
    Ticket description in Markdown.
    EOF
    python3 $S/sc_api.py create-ticket PROJECT --title "Title" \
-     --description-file /tmp/sc-ticket.md [--launch-default] --confirm-external-write
+     --description-file /tmp/sc-ticket.md --launch-default --confirm-external-write
    ```
 
-   `--title` is optional (Superconductor writes one if omitted). `--launch-default` starts one implementation with the user's default agent profile.
-3. Report the ticket `url`, `id`/`friendly_id`, and each `implementation_launches` entry. `launched: false` with a `launch_error` means the ticket exists but no agent started; tell the user to check agent credentials and launch from the ticket. Never report headers or credentials.
-4. Exit 5 means the outcome is **ambiguous** (timeout, network error, truncated response, 5xx, undocumented status, unreadable or mistyped 201). Do not retry. Kind `ambiguous_launch` means the ticket exists (its URL is in the error) but the launch result doesn't match the request: report the URL and have the user check the ticket; never recreate it. Run `check-create PROJECT --title "Title" --description-file /tmp/sc-ticket.md` (read-only; compares the newest tickets) and report what you find. Only consider another POST after confirming no match and getting the user's go-ahead.
+   `--title` is optional (Superconductor writes one if omitted). `--launch-default` starts one implementation with the user's default agent profile. Drop it only for tickets that step 2 says get no agent.
+4. Report the ticket `url`, `id`/`friendly_id`, and each `implementation_launches` entry. `launched: false` with a `launch_error` means the ticket exists but no agent started; tell the user to check agent credentials and launch from the ticket. Never report headers or credentials.
+5. Exit 5 means the outcome is **ambiguous** (timeout, network error, truncated response, 5xx, undocumented status, unreadable or mistyped 201). Do not retry. Kind `ambiguous_launch` means the ticket exists (its URL is in the error) but the launch result doesn't match the request: report the URL and have the user check the ticket; never recreate it. Run `check-create PROJECT --title "Title" --description-file /tmp/sc-ticket.md` (read-only; compares the newest tickets) and report what you find. Only consider another POST after confirming no match and getting the user's go-ahead.
 
 ## Errors
 
