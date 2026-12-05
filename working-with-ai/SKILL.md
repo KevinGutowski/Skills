@@ -22,4 +22,5 @@ Read exactly one reference file below; each carries the full distillation for it
 - **AI features in your product → `ai-experience-design`** — restated because it's the most common misroute: building *with* AI lives here; building AI *into* the product lives there.
 - **Generation quality itself → `frontend-design`** — de-slop substrate and distinctive aesthetics; the ai-ui-direction reference takes over when output needs direction and repair.
 - **DS-as-AI-context → `design-systems`** — wiring a design system into codegen; the ai-enablement reference covers the programs that get people using it.
+- **A reference's style as a reusable canvas → `taste-canvas`** — measured values, rules and live pieces from one source; the reference-to-build-prompt reference keeps the boundary for third-party work.
 - **Skill-authoring mechanics → `creating-skills`** — writing the rule/skill files the agentic-coding and ai-enablement references depend on.

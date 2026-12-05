@@ -53,6 +53,9 @@ python3 scripts/check_routing_probe_fixtures.py
 python3 scripts/check_skill_smoke_tests.py
 python3 scripts/check_application_fixtures.py
 python3 scripts/check_find_skill.py
+python3 scripts/check_eval_cases.py                                            # eval case lint; the runner's $0 load is the authority
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+node --test taste-canvas/scripts/preflight.test.mjs
 python3 -B -m unittest discover -s browser-verification/scripts -p 'test_*.py'   # needs node
 python3 -B -m unittest discover -s interface-review/scripts -p 'test_*.py'     # needs ripgrep
 git diff --check

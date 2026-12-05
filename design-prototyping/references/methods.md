@@ -12,6 +12,7 @@
 - Field note — keep exploration loose, structure later (Stamatiou)
 - Field notes — Make tier (spatial context, scaffolds, Figma's role)
 - Variant picker harness — the Kowalski delta (Make, pattern 5)
+- Comparison canvas — many items side by side (ibelick)
 - The animation documentation matrix (Rachel Nabors, *Animation at Work*, A Book Apart 2017, ch. 4 "Communicating Animation")
 - Field note — the caricature technique (Show)
 - Field notes — Polygon at scale (Vox Media team, Valio Con 2013 — Drew Wilson's conference)
@@ -100,6 +101,19 @@ The converging variant loop (3–5 structurally different variants, floating swi
 - **Done means integrated, not picked.** The winner renders in its production location on the project's tokens, the project's checks pass, and nothing imports from the prototype surface (Kowalski's completion criterion, rev `64eb3de`).
 
 **Scoped differences from Pocock.** Host: Pocock mounts variants on the *existing* route behind a URL parameter; Kowalski uses an isolated prototype route (or one standalone HTML file) and rebuilds realistic context inside it. Use the existing route when judging a piece inside a real screen, and the isolated surface for a self-contained component or when no project exists. Disposal: Pocock archives the full set on a throwaway branch; Kowalski deletes the prototype surface once the winner is integrated, unless asked to keep it. Both agree that nothing in production imports from the prototype surface and that the winner is re-integrated following project conventions. Archive when the losing variants carry design reasoning worth citing later; otherwise delete.
+
+## Comparison canvas — many items side by side (ibelick)
+
+Julien Thibeaut's `create-canvas` and `component-canvas` skills (https://github.com/ibelick/skills, MIT, `aa3806d`, read 2026-12-04) build a pan-and-zoom page where an agent lays out live previews: variants of one idea, or a component's existing variants and states. **Use it for a different job than the picker above.** The picker chooses a direction, one variant at a time at full size inside real context, because thumbnails side by side distort scale (Kowalski). The canvas is for coverage and reference: seeing every state of a component at once, keeping a history of tries, or naming one item precisely in conversation. Each preview keeps its intended dimensions; zoom is the only thing that scales them.
+
+- **Content lives in source; the browser saves layout only.** A registry in code lists each item's stable id, a unique readable name (`Pricing card · compact`), its data, and its size. Browser storage keeps the camera, the theme preference, and positions keyed by id. It never adds, hides, renames, or resizes items, and it never stores form contents or anything executable. Ignore stale ids and always show new entries.
+- **"Try another version" and "change this version" are different edits.** The first adds an item with a new id and name and keeps the original. The second edits that item in place and keeps its name. Removing an item removes only its registry entry, not the shared component.
+- **Names are the shared vocabulary.** Each name sits above its preview and copies on click or keyboard activation, so the person can paste the exact name back into chat. Copy the name, not an id or a URL. Hover alone never copies.
+- **Compare one thing at a time.** A size row changes only `size`: same style, label, icon, data, theme. A style row changes only the variant. Show the component's named variants and useful states, not every prop combination, and list what was left out and why.
+- **Wrap, never modify.** Production components do not import canvas code and are not edited to fit it. States are reached through real pointer and keyboard input, not forced classes. If a case cannot be shown without changing the component, say so.
+- **Make a preview safe before it mounts.** Use mock providers, test data, or the component's own callbacks so nothing makes a real request or write. An iframe or a separate document does not by itself isolate anything. If safe isolation is not possible, leave the preview out and say why.
+- **Canvas gestures must not take input from the previews.** Pan from empty space, or with Space-drag or middle-drag anywhere; zoom with modifier+wheel or pinch around the pointer. Clicking, typing, text selection, nested scrolling, and the preview's own keys (Space, arrows, Escape) keep working. Moving items or the camera must not re-mount previews or lose what was typed.
+- **Report only what was run.** Compiling and reading the code do not show that the canvas works in a browser. List untested devices and gestures, such as touch or a real trackpad.
 
 ## The animation documentation matrix (Rachel Nabors, *Animation at Work*, A Book Apart 2017, ch. 4 "Communicating Animation")
 

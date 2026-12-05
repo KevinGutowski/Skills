@@ -277,6 +277,10 @@ marketing page:
 - **`working-with-ai` (ai-ui-direction)** owns applying an auditor or fixing AI UI
   output. Use this playbook to create the auditor criteria when the source is a
   visual corpus.
+- **`taste-canvas`** owns the single-reference case: one site, image or object
+  measured into an HTML canvas of values, numbered rules and live pieces an agent
+  builds from. Use this playbook when there are many references and the output is
+  a skill; use `taste-canvas` when there is one and the output is examples in code.
 - **`design-systems`** owns tokens, components, governance, and DS-as-AI-context.
   A visual taste skill is not a substitute for component specs; it covers the
   expressive layer not already encoded by the system.

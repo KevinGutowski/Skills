@@ -199,6 +199,7 @@ Levels 1 to 4 support a confident finding. Levels 5 and 6 need judgment and a st
 
 - **[ai-ui-direction.md](ai-ui-direction.md)** — directing and repairing what the agent built from this prompt; its "rip techniques from reference URLs" move is the one-technique version of this workflow.
 - **`frontend-design`** — owns the direction and the truth rules for the new page; a reference sets a craft bar, not the direction.
+- **`taste-canvas`** — when the ask is the reference's style rather than one page: measured values, numbered rules and live element pieces in an HTML canvas. It records exact values and protects content only; for a third party's work, this file's dial and protected-signature list decide what changes before anything built from that canvas ships.
 - **`creating-skills` (converting-visual-references-to-skills)** — when the goal is reusable taste criteria from a corpus of references, not one build prompt. That reference warns against full-page shots as taste input; here they are layout evidence.
 - **`research-cataloging` (archival-research)** — capture for preservation and citation, where the page must not be altered or re-staged.
 - **`interface-review`** — auditing the built page's quality; the originality audit here only asks how close it is to its reference.
