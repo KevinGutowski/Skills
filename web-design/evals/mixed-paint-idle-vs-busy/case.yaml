@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mixed-paint-idle-vs-busy
+expected_outcome: |
+  Names the cause (each card is promoted by its transform animation, so the animated box-shadow repaints and re-uploads every card's layer every frame) and first takes the shadow out of the animation. Where the shadow must animate, the idle catalogue page can drive both values from JavaScript with no layer or split the keyframes, while the page that plays during navigation keeps the transform in CSS with the shadow out of its keyframes, because the main thread is busy. Does not add will-change or translateZ(0) to the cards.

@@ -409,7 +409,7 @@ Animate `transform` and `opacity` by default. They skip layout and paint and can
 **Avoid animating:**
 
 - `padding`, `margin`, `height`, `width`, `top`, `left` (trigger layout; one growing element can move its neighbors)
-- `box-shadow`, `border-radius` (no layout, but a repaint every frame — the tier reviewers miss)
+- `box-shadow`, `border-radius` (no layout, but a repaint every frame — the tier reviewers miss; next to a `transform` animation they also repaint and re-upload the element's layer every frame, which on many elements can make CSS slower than a JS animation with no layer)
 - `blur` filters above 20px (expensive, especially Safari)
 - CSS variables that descendants inherit, written per frame (style recalculation for every child)
 - Anything via `transition: all`
@@ -420,7 +420,7 @@ Frame budget: 16.7ms at 60Hz, about 8ms at 120Hz — design against the smaller.
 
 ### Optimization Techniques
 
-**`will-change` is a last step, not a default.** Elements animating `transform`/`opacity` are already promoted, so adding it usually does nothing but spend GPU memory. Add `will-change: transform` to the animating element only after you have seen a 1px shift at the start or end of the motion, or measured dropped frames on an expensive paint.
+**`will-change` is a last step for CSS and WAAPI animations, and a first step for JavaScript-driven transforms.** Elements animating `transform`/`opacity` through CSS or WAAPI are already promoted, so adding it usually does nothing but spend GPU memory: add `will-change: transform` only after you have seen a 1px shift at the start or end of the motion, or measured dropped frames on an expensive paint. A `requestAnimationFrame` loop (GSAP, Motion layout animations, drag) is invisible to the browser, so the element repaints every frame until it gets `will-change: transform`. `translateZ(0)` is not a substitute in Chrome. Exception: when many elements also animate a shadow, radius, or color while the main thread is free, leave them without a layer. If the main thread will be busy, run the transform as its own CSS or WAAPI animation instead, not in the same keyframes as the paint; `will-change` on a JavaScript loop does not keep it moving. The `will-change` Motion sets on its own layout animations stays. Measurements and the benchmarking method: [animation-performance.md](web-animation-design/animation-performance.md) (Layers; `will-change`).
 
 **React-specific:**
 
@@ -447,7 +447,7 @@ An earlier revision of this file said the shorthands are never hardware accelera
 - CSS better for simple, predetermined animations and anything that plays during navigation, loading, or hydration
 - JS better for dynamic, interruptible, gesture-driven animations
 
-Symptom table, cost tiers, the inherited-variable trap, and the ordered diagnosis: [animation-performance.md](web-animation-design/animation-performance.md).
+Symptom table, cost tiers, when a layer helps or hurts, the inherited-variable trap, the ordered diagnosis, and how to benchmark a change: [animation-performance.md](web-animation-design/animation-performance.md).
 
 ## Accessibility
 
@@ -525,6 +525,7 @@ Quick reference for common scenarios. See [PRACTICAL-TIPS.md](web-animation-desi
 | Make buttons feel responsive    | Add `transform: scale(0.97)` on `:active`       |
 | Element appears from nowhere    | Start from `scale(0.95)`, not `scale(0)`        |
 | Element shifts 1px at start/end | Add `will-change: transform` (only once seen)   |
+| JS loop moves an element with `transform` | `will-change: transform` up front, not `translateZ(0)` (exception under Optimization Techniques) |
 | Hover causes flicker            | Animate child element, not parent               |
 | Popover scales from wrong point | Set `transform-origin` to trigger location      |
 | SVG part rotates or scales around the wrong point | Transform a wrapping `<g>` with `transform-box: fill-box; transform-origin: center` (Vercel WIG); other pivots and SVG traps → [svg-animation.md](web-animation-design/svg-animation.md) |
@@ -560,7 +561,7 @@ Visual effects beyond interface motion, subtle or showy (border beams, shader ma
 - [PRACTICAL-TIPS.md](web-animation-design/PRACTICAL-TIPS.md) - Detailed implementations for common animation scenarios
 - [references/animation-at-work.md](web-animation-design/animation-at-work.md) - Fuller verified quotes from Nabors
 - [choreography.md](web-animation-design/choreography.md) - Several elements on one event: role casting, together/overlap/sequence, stagger budgets, exits, interruption, timeline deliverable
-- [animation-performance.md](web-animation-design/animation-performance.md) - Diagnosing dropped frames: symptom table, property cost tiers, driver/thread model, `will-change`, ordered diagnosis
+- [animation-performance.md](web-animation-design/animation-performance.md) - Diagnosing dropped frames: symptom table, property cost tiers, driver/thread model, layers (transform + paint, `translateZ(0)` vs `will-change`), ordered diagnosis, benchmarking method
 - [animation-vocabulary.md](web-animation-design/animation-vocabulary.md) - Reverse lookup from a described effect to its precise name
 - [motion-audit.md](web-animation-design/motion-audit.md) - Auditing an app's motion: find opportunities, remove unneeded animation, write handoff plans
 - [gestures.md](web-animation-design/gestures.md) - Drag/swipe/sheet gesture mechanics on the web

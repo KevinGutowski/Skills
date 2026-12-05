@@ -547,3 +547,16 @@ Renders and builds are in the evidence directory as `round3-*`.
 The eval tests the no-kit path. Its skill builds beat the baseline but are visibly weaker than Stageshow's own examples: larger type, heavier weights, one ground for every tile, no object or diagram tile. To see what the recommended path produces, the hero and the bento were built again with Stageshow installed, by a stronger model with room to iterate (film the closest gold example, copy it, replace look and content, film with `--gate`, fix; four and five rounds). Both stills ended `rehearsal passed`. The hero's loop run printed the same gate line but also `film: inconclusive` and exited 2: headless Chrome left sampling gaps, so the script did not judge motion between samples. The loop's reset through Undo was confirmed by eye from the contact sheet, not by the tool. The results are in the evidence directory as `kit-path-hero-still.png`, `kit-path-hero-loop-sheet.png`, and `kit-path-bento.png`, with their sources under `kit-path/` and the commands to regenerate them in that directory's README.
 
 These were not graded blind, and they differ from the eval's skill arm in model, effort, and path at once. They are there to show the gap, and they are why the skill now says to use the kit for anything that ships.
+
+## 2026-12-05 addition: `web-design` (Motion Performance Lab fold)
+
+`web-design/evals/mixed-paint-idle-vs-busy` tests the fold's central decision: 200 cards animate `transform` and `box-shadow` in one `@keyframes`, on an idle page and during a route change while the next page hydrates.
+
+| Case | With skill | Without |
+| --- | --- | --- |
+| mixed-paint-idle-vs-busy | 5/5 | 3/5 |
+
+- **Method:** one run per arm, both with web access and no MCP tools. The skill arm was told to read the skill's `SKILL.md` as an installed skill. A fresh grader scored the responses blind (A/B order shuffled) against the grader files.
+- **What the skill changed:** without it, the model blamed the main thread rather than per-layer repaint, and offered no idle-page option for a shadow that must keep animating.
+- **Grader 04 tightened after the last QA pass:** the busy-page answer must take the shadow out of the transform's keyframes, not just keep CSS. The stored responses were re-graded blind against it; both still pass, so the scores are unchanged.
+- The run was not repeated, so a one-point difference is within noise. The three `motion` cases written alongside it moved with the Motion AI Kit re-sync to its own branch (`motion-ai-kit-8-sync`).

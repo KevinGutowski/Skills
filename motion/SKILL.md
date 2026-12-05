@@ -32,7 +32,7 @@ These files are the free skills from Motion's AI Kit (see the staleness note). U
 ## Boundaries
 
 - This skill owns web animation *implementation and tooling*: Motion-library and CSS animation code, perf audits, spring/easing generation and visuals.
-- Web motion *values and taste* (what to animate, durations/easing choices as design decisions) → `web-design` (web-animation-design), the default when platform is unstated. Motion's own duration and overshoot remarks in `animate` are the vendor's defaults; the web-design theme decides when they differ.
+- Web motion *values and taste* (what to animate, durations/easing choices as design decisions) → `web-design` (web-animation-design), the default when platform is unstated. Motion's own duration and overshoot remarks in `animate` are the vendor's defaults; the web-design theme decides when they differ. Why a specific animation drops frames, layer trade-offs, and how to benchmark a change → `web-design` (web-animation-design → animation-performance).
 - Motion-for-React failure modes as taught by the animations.dev course (exits that never fire, `layoutId` morphs, auto height, pointer-driven values) → `web-design` (motion-react); API lookup and code-shape rules stay here.
 - Native Apple animation → `swiftui` (swiftui-animation). Never cross-apply web timing values to native or vice versa.
 
