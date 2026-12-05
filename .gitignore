@@ -5,3 +5,6 @@ skill-cleanup-backups/
 __pycache__/
 *.pyc
 node_modules/
+
+# claude plugin eval writes run reports here
+*/evals/results/

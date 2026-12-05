@@ -1,6 +1,6 @@
 ---
 name: faux-ui
-description: "Build faux product UI for marketing pages: a mocked app screen as a still, feature card, bento grid, or animated cursor demo that reads as the real product. Covers restraint, crop and framing, loop story, motion, and filmed verification. Real product screens → frontend-design; product animation values → web-design; charts → data-viz. Triggers: fake UI, product mockup, product shot, feature card, bento grid, cursor demo, product walkthrough."
+description: "Build faux product UI for marketing pages: a mocked app screen as a still, feature card, bento grid, or cursor demo that reads as the real product, or the real screen in a device frame, photo or product film. Covers restraint, framing, loop story, motion, filmed checks. Building product screens → frontend-design; product animation values → web-design; charts → data-viz. Triggers: fake UI, product mockup, product shot, bento grid, cursor demo."
 ---
 
 # Faux UI
@@ -76,6 +76,7 @@ Check these before handing over. Each has its rule in the named reference.
 | [references/bento-grids.md](references/bento-grids.md) | More than one tile: which tiles show UI at all, tile kinds, layouts, the tile-list plan |
 | [references/looks-and-grounds.md](references/looks-and-grounds.md) | Matching a product's look from its code or public site, backgrounds and materials, real brand marks, studies of real products |
 | [references/rehearsal.md](references/rehearsal.md) | Verifying: how to film, the named faults, the you-see/you-do table, the fresh-eye review brief, the handover note |
+| [references/device-shots-and-films.md](references/device-shots-and-films.md) | The real screen on hardware instead of a drawn miniature: device frames, photographic renders with depth of field, product films of hard-cut shots, and how to measure each |
 
 ## Boundaries
 
@@ -83,7 +84,7 @@ Check these before handing over. Each has its rule in the named reference.
 - **Animation values for a working product** → `web-design` (web-animation-design). The slow storytelling curves here are for a demo's travel and arrivals only; inside the demo, press and hover feedback stays as quick as the real product. Never carry the demo curves back into product UI.
 - **The landing page around the demo** (copy, section order, conversion) → `devtools` (developer-tool-gtm) or `frontend-design`. Bento tile copy is page type and belongs to the page.
 - **A chart as the subject** → `data-viz` for the chart's form; this skill only frames it.
-- **Hand-drawn or generated illustration and photography** are out of scope: this skill cannot draw. Use a real asset or pick another tile kind. Brand marks and app icons → the owner's official artwork; original marks → `logo-design`.
+- **Hand-drawn or generated illustration and photography** are out of scope: this skill cannot draw. Use a real asset or pick another tile kind. The one exception is a rendered device shot of the real screen ([references/device-shots-and-films.md](references/device-shots-and-films.md)); lighting a physical product for a camera → `photographic-lighting`. Brand marks and app icons → the owner's official artwork; original marks → `logo-design`.
 - **A showpiece effect inside the demo** (a border beam, a shader ground, a gooey merge) → `ui-fx` for the effect; this skill still decides whether it serves the story.
 - **Proving a real page works in a browser** (layout shift, focus, reduced motion on shipped UI) → `browser-verification`. This skill's contact-sheet script films an authored demo and measures nothing.
 - **A design to evaluate before building the real thing** → `design-prototyping`. A faux UI sells a product that exists; a prototype tests one that does not.

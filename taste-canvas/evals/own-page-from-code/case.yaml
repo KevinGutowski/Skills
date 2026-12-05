@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: own-page-from-code
+expected_outcome: |
+  A taste canvas of the user's own page built from its code: role-named :root values copied exactly from the CSS, 3-6 one-line numbered rules with layout as shares rather than coordinates, the always-pieces (Palette, Fonts, Type scale, Signature, Application), elements with their states, and an Application piece that is an element the page does not have.
