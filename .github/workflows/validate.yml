@@ -20,6 +20,10 @@ jobs:
       - run: python3 scripts/check_routing_probe_fixtures.py
       - run: python3 scripts/check_skill_smoke_tests.py
       - run: python3 scripts/check_application_fixtures.py
+      - run: python3 -B scripts/check_find_skill.py
+      - run: python3 scripts/check_eval_cases.py
+      - run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - run: node --test taste-canvas/scripts/preflight.test.mjs
       - run: python3 -B -m unittest discover -s superconductor/scripts -p 'test_*.py'
       - run: python3 -B -m unittest discover -s frontend-design/scripts -p 'test_*.py'
       - run: sudo apt-get update && sudo apt-get install -y ripgrep

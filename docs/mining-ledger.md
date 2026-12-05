@@ -1016,3 +1016,79 @@ Ticket: "Anything useful to fold in from here?" A launch post for a rebuilt read
   - The book behind the hyphen minimums (Bringhurst) is not in this library; the rule is cited through Matter.
   - Behaviour is as recorded in Matter's own demo videos, not tried in the app.
 - **Descriptions:** none changed, so no routing probes.
+
+## 2026-12-01 — Iva Buzuk, empty-state formula (x.com/ivabuzuk/status/2127387440252117053)
+
+Ticket: "we got this covered in our empty state skills right?" Mostly yes; one fold.
+
+- **Manifest.** Post text (syndication JSON, read in full): "What will appear here + why it matters + one action to get started. 'No data yet' is not an empty state. It's a dead end." Four 1200×1200 images (read): first-use, full-page empty states for integrations, invoices, projects and teammates, each an isometric line drawing, a title, one sentence and one button with an icon. No links, quoted post or replies used.
+- **Density:** LOW. The formula is Hulick's (`user-onboarding` (empty-states) → The Empty State Formula), and "No data to display" is already on the Tone Rules bad list.
+- **Folded:** `user-onboarding` (empty-states → Scoped schools). On a first-use page the title can carry "what will appear" ("Your invoices will live here"), so one sentence is enough for the benefit. This joins Hulick's three parts to Dukkon's title-plus-one-sentence shape. When the first step is setup, the title can be the invitation ("Connect your first tool").
+- **Already covered, not added:** one action, with the button naming the action and the thing ("Create invoice" is Dukkon's own example); the drawn container whose first item's place is empty (`design-craft` (construction-drawings → In an empty state), First use row).
+- **Follow-up, same day (user: "empty states are a great use case for construction drawings"):**
+  - `design-craft` (construction-drawings → In an empty state): new row for first use with a setup step. Both ends exist; the link stops short, with the missing span outlined and named. The relationship follows upstream EMP-03 (interrupted path), not Buzuk's plug.
+  - `design-craft/examples/construction-drawing-empty-state.html`: second drawing (CRM → workspace, "Not connected"), full and compact, in the page and card sizes, plus a don't (a plug icon). Generated from named parameters. Upstream `check.py` (`01df092`) passes on every drawing in the file. Rendered in Chromium at 560 × 440 and 240px, in light and dark themes, and the page at 1200px and 390px, then inspected.
+  - Scoped conflicts → Depth: Buzuk's set is a second isometric example. coverage-gaps: two local drawings, neither accepted in a product yet.
+- **Skipped:** "Invite the people you work with" has six words, past Dukkon's five-word cap. It is one example and not a reason to change the cap. The plug-and-socket drawing itself is the "object as a sign for an idea" fault in this style; the example's don't panel shows it.
+- **Descriptions:** none changed, so no routing probes.
+
+## 2026-12-02 — John Phamous (Vercel), dashboard toast rewrite (x.com/johnphamous/status/2128191222561067359)
+
+Ticket: "a great example to fold in / help give an example of an existing skill." Folded as a worked example in `ux-writing`, then reworked on 2026-12-04 after QA review.
+
+- **Manifest.**
+  - Post text (syndication JSON and `api.fxtwitter.com`, read in full). It reports that every toast in the Vercel dashboard was updated, 4 bugs showing the wrong message were fixed, toasts that could take them got next steps and undo buttons, and 438 messages were made shorter and clearer.
+  - One 2917×1641 image (read): six rows of the audit table, with the columns *Scenario and source* (Error or Success, the file that fires it, and "Before source · After source" links), *Before*, and *After*. The source links are not in the post and were not followed.
+  - No quoted post, linked page, or replies (0 at read time).
+  - Added on review: Vercel's Geist Toast page (https://vercel.com/geist/toast; `.md` and HTML fetched 2026-12-04; Best Practices read in full, code examples skimmed), and Sonner `src/state.ts` and `src/types.ts` at `8e4662b` (entry-point and option names, and how a promise's results render).
+- **Density:** MEDIUM. Most rows show rules `error-messages` already had. New material: the call-site inventory, a partial-success error, a variable put behind a label, and Geist's published toast standard (form, periods, Couldn't vs Failed to, Undo, persistence).
+- **Folded:**
+  - `ux-writing` (error-messages):
+    - New section, "Worked example: auditing every toast in a product". It holds the inventory method with its blind spots, all six rows, the Geist standard, Couldn't vs Failed to, and Undo and persistence.
+    - The Blame-shifting *we* rule now names subjectless toasts as a second school.
+    - Two checklist lines: does the message fire only when its condition is true, and does a sentence with a variable read for every value.
+  - `ux-writing` (ui-voice-and-tone): one line on completion toasts.
+  - `ux-writing` (SKILL.md): the error-messages route mentions the toast audit.
+  - `interface-review` (behaviour-traps): `toast-errors` gained Geist's second fix in round 1; reverted in round 3 (see below).
+- **Review round (2026-12-04).** QA found four problems, in three classes:
+  - *Instrument.* The inventory searched for `toast.error(` and `toast.success(` only. That misses plain `toast()`, promise messages, wrappers, and Geist's own `toasts.*` calls. It now finds entry points first, records one row per message, and lists what a search cannot see.
+  - *Vendor fact not checked at the primary source.* The first pass inferred the pattern from six rows and called the period rule "not a stated Vercel standard". Geist publishes it. The first pass also invented a register split ("operator dashboard vs consumer") and described "Failed to cancel deployment" as object-first. Geist's actual split is who failed: "Couldn't" for user-state errors, "Failed to" for system errors.
+  - *Folded beside, not into.* The new register text contradicted the older *we* rule, which still read as unconditional; the exception now sits on that rule. The Undo and persistence lines lost their qualifiers (only where rollback is safe; only when the toast is the error's only surface); both are back. "Found by the copy pass" stated an inference as fact; it is now marked as one.
+- **Second review round (2026-12-05).** QA found three more problems, and a fresh reader comparing the text with Geist, the post and Sonner's source found ten. All were the same class as the first round's middle class: our reading stated with a source's authority.
+  - "The rewrites match Geist", when rows 1 and 2 put a partial success and a current state where Geist puts the recovery step. Row 6's success label may not be Geist's method either.
+  - Inference stated as fact: "all the code knows" (the screenshot shows no code), and "Failed to" called a system failure in row 2, when the old message blamed the deployment's state.
+  - Geist's scope stretched or dropped: the persistence rule (Geist's toast-alone rule covers billing, permission and build failures only), a partial-deploy example applied to row 1, and "written for Vercel's own web dashboard" (not on the page).
+  - Library wording read past: "pick one per product" (Geist says don't switch inside one flow), "no article" called the audit's choice when Geist's template implies it, and "rewrote" for the post's "updated".
+  - Inventory unit too small again: a row held only the message string, missing descriptions, button labels (Geist's `onUndoAction` draws "Undo" with no label at the call site) and duration.
+  - **Fix as a class.** Claims in the section are labeled Geist, audit, or inference. The table has an "Against Geist" column, so "fits" is checked per row instead of asserted once. An inventory row holds the whole toast and how it leaves. The fresh-reader comparison that the Claim audit in `docs/skill-library-ops.md` already requires was skipped in both earlier rounds. This time it ran twice. The first pass found ten problems. The recheck found four left: a stale Geist example in Blame-shifting, a wrong Sonner field name added by a fix (a promise outcome's text is `message`, not `title`), a stale "match" in `sources.md`, and an inference labeled as audit. All were fixed. That ops step now asks for the comparison before handing off.
+- **Third review round (2026-12-05).** QA found four more of the same kinds: two Geist qualifiers dropped ("destructive" button verb, "single" Undo button), "Fits" claimed for rows 3 and 4 when the screenshot cannot show whether "Failed to" fits their cause, the `toast-errors` trigger in `interface-review` narrower than the Geist clause added to its fix, and two more Sonner inputs (an `action` component, a promise resolving to a React element) the field list missed.
+  - **Why it kept recurring.** Two classes from "Instruments, Facts, and Doctrine" in `docs/skill-library-ops.md`. Class 2: Geist and Sonner were paraphrased, and each paraphrase dropped something. Class 3: Geist was restated in four places (two in `error-messages`, one in `ui-voice-and-tone`, one in `interface-review` (behaviour-traps)), and each copy drifted on its own. Patching one sentence per round could not converge.
+  - **Fix as a class.** Geist is quoted once, word for word: nine rules in `error-messages`, all checked with `verify_quotes.py`. Blame-shifting and `ui-voice-and-tone` now point to the quotes. The `interface-review` edits were reverted to `cbef0a4`: its trap IDs are labels for another source, and its header says the owning skill wins. The inventory no longer lists API fields; it says to read the library's own types and to mark any row whose text it could not follow as unverified. The table's Geist column now claims form only, and the two checks the screenshot cannot settle (opening word, toast type) are named as open for every row.
+  - **Pre-handoff fresh reader (same round).** All nine quotes and every Fits/Departs verdict held. It found six more, fixed:
+    - *Transcription.* Since the first pass, the table had grouped errors before successes, so every "row N" reference pointed at the wrong row. The table now keeps the screenshot's order and file paths, and adds row numbers for reference. Rows 3 and 4 share a file, which became evidence for the one-row-per-outcome step. Earlier bullets in this entry use the old numbering: old rows 1–6 are screenshot rows 1, 3, 5, 6, 2 and 4.
+    - *Scope.* A Geist qualifier was dropped again (a partial deploy "with skipped routes"), so the comparison with row 1 was removed. The *What changed* column held inferences under an "audit" label; the column is now labeled inference.
+    - *Instrument.* The promise step said "up to three outcomes"; it now says one row per branch of the library's handler.
+    - *Accuracy.* "`onUndoAction` renders Undo" was not on the page. The quoted-rule count was wrong (nine, not eight), and the "not quoted" list was incomplete.
+- **Fourth review round (2026-12-05).** Four small fixes, no new material:
+  - The inventory now reads the renderer's shared default when a call sets no duration, and lists outcomes that show no toast.
+  - The row 4 method point is worded as Geist's recommendation, since the screenshot does not show what shipped. The opening-word check is limited to error rows.
+  - The label checklist line is scoped to readable values, with plural or select forms when a value changes the grammar.
+  - The `skill-library-ops` lesson now quotes only what an example needs, keeps qualifiers, and calls the standard a comparison unless the source shows the project followed it.
+- **Fifth review round (2026-12-05).** Lifetime is now confirmed by triggering the toast or marked unverified, rather than adding more library mechanics to the static inventory. Outcomes are listed from the actions in scope, and other feedback is recorded before a gap is flagged. The screenshot has no row numbers; the table adds them. The `skill-library-ops` anecdote is trimmed to what was verified.
+- **Sixth review round (2026-12-05).** The inventory's promise rows are scoped to states the user can reach. Only content options are said to take components or functions. Undo is recorded as a labeled button, not as message text. The destructive-verb quote was dropped because no row uses it, which leaves eight quotes.
+- **Not folded:** the Geist rules that are not quoted. The list lives in `ux-writing/references/sources.md` (Geist bullet) and is not repeated here.
+- **Descriptions:** none changed, so no routing probes.
+
+## 2026-12-04 — ibelick/skills (github.com/ibelick/skills, `aa3806d`, MIT)
+
+Ticket: "Audit this skills repo and extract the useful skills and information from it. extract-taste in particular seemed interesting as a skill." Full manifest, fold map, conflicts and parked items: `docs/ibelick-skills-source-mining-2026-12.md`.
+
+- **New skill:** `taste-canvas` (from `extract-taste`; upstream tooling run here, one digest blind spot found).
+- **Folds:** `faux-ui` (new device-shots-and-films reference, description edit), `design-systems` (DESIGN.md repo vs URL mode, CLI checked at `@google/design.md` v0.4.0), `interface-review` (three proofs for consistency findings), `design-prototyping` (comparison canvas), `devtools` (content-bound review code for exports).
+- **Covered or skipped:** `baseline-ui`, `fixing-accessibility`, `fixing-motion-performance`, `ui-skills-root`. **Parked:** `fixing-metadata` (no owner).
+- **Descriptions:** `taste-canvas` new, `faux-ui` edited; probes in `docs/taste-canvas-routing-probes-2026-12.md`.
+- **QA follow-up (2026-12-05):** eval cases now schema-checked in CI (`scripts/check_eval_cases.py`) and run (with 1.0 / 0.83 / 1.0, without 0.29 / 0.33 / 0.75); `taste-canvas/scripts/preflight.mjs` added for the checker's gaps; shared vs working copy, licence and sandbox rules. Detail in the mining doc's QA section.
+- **QA round 2 (2026-12-05):** preflight parses HTML instead of matching text (QA's five reproductions are tests); eval lint mirrors the runner's merged schema with types, cross-checked by a $0 load of all ten skills; graders read shipped files, and judges get the source values they compare against. Latest with / without: 0.89 / 0.44, 1.0 / 0.62, 0.92 / 0.83.
+- **QA round 3 (2026-12-05):** preflight accepts only the documented forms (exact runtime tag, exact `shadowrootmode="open"`) and requires animating scripts, `taste.setup` callbacks included, to check reduced motion; the eval lint matches the runner's case discovery, with parity tests checked against the runner. A browser CI job for canvases was declined (no canvases in this repo, upstream runtime not vendored).
+- **QA round 4 (2026-12-05):** simplified rather than extended: the eval lint narrowed to case discovery, prompt keys, grader types, keys and focus (value types left to the runner's $0 load); preflight's script check made advisory, per script and callback; a reduced-motion pass in the browser added to the workflow; graders aligned with preflight's documented forms.
+- **QA round 5 (2026-12-05):** CSS motion check made advisory; the lint's grader-name uniqueness check removed (left to the runner); the no-browser path in SKILL.md reports browser checks as unverified.

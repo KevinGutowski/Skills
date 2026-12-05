@@ -79,6 +79,14 @@ Use one severity scale:
 - **MEDIUM** — meaningfully harms comprehension, efficiency, adaptability, performance, or consistency.
 - **LOW** — isolated polish with limited task impact; include only in `full`.
 
+**Consistency and design-system findings need three proofs** (ibelick `improve-ui`). A grep hit, a repeated literal, or two implementations that differ is only a candidate. It becomes a finding when there is:
+
+- a **contract**: a binding decision for this property and scope (an accepted DESIGN.md rule, a named token or variant), or a direct contradiction inside the same task. "Prefer", "generally", repetition, and a missing exception are not contracts, and a repo with no design docs has no missing-docs finding;
+- a **runtime path**: the cited token or owner provably reaches this surface (render, import, props, resolved config, CSS inheritance). A shared name, a similar token, or a nearby file proves nothing;
+- **one correction** the evidence settles. If several fixes fit, or the fix needs product intent nobody stated, ask, or list it under Considered but rejected.
+
+Before writing the table, reopen each cited source and try to disprove the finding. Hierarchy, prominence, density, and discoverability are never read from source alone: they need the rendered surface. When the person wants a handoff plan instead of fixes, write one self-contained plan per selected finding. Another agent will execute it without this conversation, so it needs the evidence chain, what to reuse, each change with what to preserve and how to verify it, scope (inherits, verify, exclude), and stop conditions.
+
 A user who believes the task finished when it did not is blocked: HIGH. A field that shows one value and sends another is HIGH when the hidden value grants access, spends money, or picks a recipient. Within a severity, rank surfaces that write data first, then by reach and leverage. A shared-token or primitive fix outranks the same symptom in one leaf component.
 
 ## Make restraint auditable

@@ -56,7 +56,7 @@ Hulick's formula is for first-run surfaces, where the empty state is part of sel
 - **Search titles quote the query, which can be long** (ours). The quoted query does not count toward the five-word cap. If it would wrap past one line, truncate it inside the quotes with an ellipsis, since the field above still shows the whole query; or use "No results" as the title and quote the query in full in the line below.
 - **The button names the action and the thing:** "Create invoice", not "Get started".
 
-**Scoped schools, do not blend.** The one-sentence limit is for recurring empty states. A first-use, full-page empty state is the exception: it may follow Hulick's formula with two short sentences, one painting the future and one selling the benefit, plus one CTA, as in the Examples below. Keep the short title above it. Everywhere else, use the short form. Both schools agree on no blame, no "No data to display", and one clear action.
+**Scoped schools, do not blend.** The one-sentence limit is for recurring empty states. A first-use, full-page empty state is the exception: it may follow Hulick's formula with two short sentences, one painting the future and one selling the benefit, plus one CTA, as in the Examples below. Keep the short title above it. The title can also do the first part itself. Iva Buzuk's first-use set (X, 2026-11-30) puts what will appear in the title ("Your invoices will live here"), why it matters in one sentence ("Send your first invoice and see when it's viewed and paid, all in one place."), and one action under it ("Create invoice"). That fits all three of Hulick's parts into the short title-plus-one-sentence form. When the first step is setup rather than content, the title can be the invitation instead: "Connect your first tool" → Add integration. Everywhere else, use the short form. Both schools agree on no blame, no "No data to display", and one clear action.
 
 ## Emotional job of an empty state
 
@@ -83,7 +83,7 @@ Check four moments:
 | No data in range (nothing measured in this period) | Say so; on a chart draw no line, not a zero line | "No requests this week" → none, or widen the range |
 | Failed to load | What happened and a retry → `ux-writing` (error-messages) | "Couldn't load projects" → Try again |
 
-If the product's empty states use a drawn illustration, each cause also suggests what to draw (the gap the missing thing leaves, not the feature's icon): `design-craft` (construction-drawings → In an empty state).
+If the product's empty states use a drawn illustration, each cause also suggests what to draw (the gap the missing thing leaves, not the feature's icon), including a first-use setup step like connecting a tool: `design-craft` (construction-drawings → In an empty state).
 
 Still loading is not a cause: show no empty state until the request returns empty (`design-craft` (component-details → Loading and failure are not empty)). A single generic "Nothing here yet" for all of these hides the one action each case needs.
 

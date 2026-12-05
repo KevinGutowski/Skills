@@ -1,6 +1,6 @@
 # Error Messages
 
-*Scope: Writes and reviews error messages and failure-state copy — any in-app text shown when something goes wrong. Use for error toasts, dialogs, form validation, 404/500 pages, retry prompts, or API/payment/auth failure copy, or reviewing error copy for tone, clarity, or blame. Triggers: error message, error copy, validation message, something went wrong, failure state, retry prompt.*
+*Scope: Writes and reviews error messages and failure-state copy — any in-app text shown when something goes wrong. Use for error toasts, dialogs, form validation, 404/500 pages, retry prompts, or API/payment/auth failure copy, or reviewing error copy for tone, clarity, or blame. Also holds a whole-product toast audit, with success toasts shown beside the errors. Triggers: error message, error copy, validation message, something went wrong, failure state, retry prompt, toast copy.*
 
 Principles for writing error and failure-state copy that respects users in their hardest moments. Apply when writing or reviewing any in-app text shown when something doesn't work as expected. Layers: Wix UX rules (the words), Metts & Welfle's *Writing Is Designing* ch. 4 (Rosenfeld, 2020 — the Avoid → Explain → Resolve frame, stress cases, testing, the business case), Apple's alert doctrine, Walter's *Designing for Emotion* ch. 6 (A Book Apart, 2011 — incident communication), and Lidwell/Holden/Butler's *Universal Principles of Design* (2003 — slip/mistake prevention).
 
@@ -12,6 +12,7 @@ Principles for writing error and failure-state copy that respects users in their
 - The Four Anti-Patterns
 - The Five Essentials
 - Before/After Examples
+- Worked example: auditing every toast in a product
 - Voice & Tone Calibration
 - Incident communication (outages, breaches, big mistakes)
 - Test the error copy
@@ -70,7 +71,7 @@ Don't shame the user. Don't blame third parties by name.
 - Bad: "Stripe isn't responding"
 - Good: "We're having trouble connecting to our payment processor"
 
-Use *we* language for backend failures. Take responsibility on behalf of the product.
+Use *we* language for backend failures. Take responsibility on behalf of the product. Toasts are a surface where a product's standard may drop the subject instead (Vercel's Geist opens errors with "Couldn't" or "Failed to"; its rules are quoted in the toast worked example below). Where a product's toast standard does this, follow it in toasts; the *we* rule still holds on its other surfaces, such as dialogs and error pages.
 
 When the failure *is* yours, blame-shouldering builds loyalty: Slack's most popular error message of all time (per Metts & Welfle) "demonstrated what a company could do by shouldering the emotional burden of something going wrong" — wordy, but it took the blame for a failed connection and helped users move forward.
 
@@ -143,6 +144,47 @@ If the user can't self-resolve, include a path to support. Never trap them in a 
 |---|---|
 | "Network error." | "We're having trouble connecting. Check your internet, then [retry]." |
 
+## Worked example: auditing every toast in a product
+
+*Sources: John Phamous (Vercel), [X post 2128191222561067359](https://x.com/johnphamous/status/2128191222561067359), 2026-12-02: the team updated every toast in the Vercel dashboard, and the post's image shows six rows of the audit table. Vercel's [Geist Toast page](https://vercel.com/geist/toast) (Best Practices; unversioned, read 2026-12-04) publishes Vercel's toast standard, quoted below. In form, four of the six rewrites fit it; the table's last column shows where each row fits or departs.* Claims below are marked by where they come from: **Geist** (quoted from that page), **audit** (visible in the six rows), or **inference** (this library's reading, not stated by either). The table keeps the screenshot's row order and adds row numbers for reference; its *What changed* column is inference throughout.
+
+The post reports three results: 4 bugs where a toast showed the wrong message were fixed; toasts that could take a next step or an undo button got one; 438 messages became shorter and clearer. It does not say how the bugs were found, and the screenshot does not show the code behind any row.
+
+**Build the inventory before rewriting anything.** The audit table has one row per message: *Scenario and source* (Error or Success, the file that fires it, links to the code before and after), *Before*, *After*.
+1. **Find every entry point first, then search for calls.** Each library names its calls differently, and products wrap them: Sonner exports `toast()` with methods such as `toast.error` and `toast.promise`; Geist uses a `useToasts()` hook. Search for the library's import and for each local helper that wraps it, then for calls to all of them. Searching for a few method names misses plain calls, promise outcomes and every wrapper.
+2. **Read the library's option types once, then record what renders.** Do not work from a remembered list of fields: list every option in the library's own types that puts something on screen (message, description, button labels, icons) or decides how long it stays. A content option may take a string, a component, or a function, and some libraries render a value they compute later (Sonner's [`types.ts`](https://github.com/emilkowalski/sonner/blob/8e4662b/src/types.ts) and [`state.ts`](https://github.com/emilkowalski/sonner/blob/8e4662b/src/state.ts) at `8e4662b`: an `action` can be a component with no `label`, and a promise that resolves to a React element renders that element as the toast).
+3. **One row per outcome, holding the whole toast.** Record the type, `file:line`, the condition that fires it (the branch, response or state), everything the user reads with its template variables, and how the toast leaves as far as the call shows it. Shared defaults, loading states and later updates can change that, so confirm the lifetime by triggering the toast, or mark it unverified. List outcomes, not only calls. Start from the actions in scope, not from the toast search, which only finds toasts that exist. An outcome with no toast is a row too: record the feedback it does show (inline, a persistent row) before calling it a gap. A promise gets a row for each distinct state the user can reach from the actions in scope, not only loading, success and error. Read the library's promise handler to find them: at `8e4662b`, Sonner also renders a resolved React element as a default toast and sends a non-OK HTTP response down the error branch. *Audit:* rows 3 and 4 come from the same file, so a row per file would have merged them. The post's gains need more than the message string: a next step can sit in the message ("Try again.") or on a button, Undo is a labeled button (Geist: only where rollback is safe), and the persistence check below needs the lifetime.
+4. **Follow what is not a literal, or mark it unverified.** Search finds call sites, not text. Text defined elsewhere (constants, translation keys, messages returned by the server), text inside components, the results of functions and promises, buttons whose label is not at the call site (Geist's `onUndoAction` example passes only a callback), and a shared helper with many callers all need following to the words and triggers. Where you cannot follow one, trigger that outcome and read the rendered toast, or mark the row unverified. Say which entry points the inventory covers.
+
+*Inference:* reading each toast beside the condition that fires it is where a wrong-message bug shows. The post reports four such bugs but not the method.
+
+| # | Type and file (audit) | Before (audit) | After (audit) | What changed (inference) | Form against Geist |
+|---|---|---|---|---|---|
+| 1 | Error, `components/enhanced-builds/enable-modal.tsx` | Something went wrong | Build machine updated, but redeployment couldn't be confirmed | The generic message became the data's condition: what succeeded, and what is unknown (Non-negotiable 4). "Couldn't be confirmed" claims less than "failed". | Departs: one sentence with no recovery step. |
+| 2 | Success, `pages/deployment-retention/index.tsx` | Updated deployment retention policy. | Deployment retention policy updated | Noun, then past participle. No period on one sentence. | Fits the completion template. |
+| 3 | Error, `components/dashboard/cancel-deployment-modal.tsx` | Could not cancel the deployment, it's {deployment.readyState} | Failed to cancel deployment. Current state: {deployment.readyState}. | The value moved behind a label, so the sentence should read correctly for any state whose name is readable. The comma splice is gone. | Departs: two sentences, but the second reports the state instead of a recovery step. |
+| 4 | Success, `components/dashboard/cancel-deployment-modal.tsx` | The deployment has been successfully canceled. | Deployment canceled | "The", "has been" and "successfully" are cut. | Fits the completion template. |
+| 5 | Error, `cases/[caseId]/title-bar-actions.tsx` | Failed to {close \| reopen} case. Please try again. *(template shortened)* | Failed to {close \| reopen} case. Try again. | The retry drops "please". | Fits: two sentences ending with a recovery step. |
+| 6 | Error, `project/deployments/rollback-modal.tsx` | Something went wrong - please try requesting an Instant Rollback again | Failed to request Instant Rollback. Try again. | The sentence now starts with the failed action. The retry is its own sentence. | Fits: two sentences ending with a recovery step. |
+
+The last column checks form only: sentence count, periods, recovery step, template. The screenshot cannot show the rest of Geist's rules, which depend on the cause and the code. Two stay open. For each error row: whether "Failed to" or "Couldn't" fits the cause. Row 3's old message blamed the deployment's state, which may be a user-state error. For every row: whether the toast type is the one Geist recommends. Geist recommends sending a user-canceled deploy, with row 4's wording, as a neutral message (`toasts.message`) rather than a success. The screenshot does not show which method the dashboard calls.
+
+*Audit:* rows 1 and 3 put a partial success and a current state where Geist puts the recovery step. *Inference:* both tell the user something a bare retry would not. Geist does not say whether that is allowed, so treat them as the audit's choices, not exceptions Geist grants.
+
+**Geist's toast rules, quoted** (the page's Best Practices, read 2026-12-04; one product's published standard, so follow a product's own toast standard when it has one):
+- "One sentence, sentence case, no trailing period when the toast is a single sentence."
+- "Completion toasts follow `{Noun} {past-participle}`: `Blob deleted`, `Domain added`, `Environment variable saved`. Never include `successfully`; the action name implies it."
+- "Error toasts are two sentences with periods and end with a recovery step: `Couldn't verify domain. Try again.` Use `Couldn't` for user-state errors and `Failed to` for system or infra errors; match adjacent shipped copy and don't flip mid-flow."
+- "Pick the method by how the user experienced the event, not by HTTP status."
+- "Undo snackbars stay on screen for 5–10 seconds and pair the past-tense toast with a single `Undo` action button." And: "Undo snackbars use the literal label `Undo`, never `Restore`, `Bring Back`, or `Cancel`. Only use the pattern when the rollback is safe."
+- "Default toasts auto-dismiss; pass `preserve` only when the user must read or act on the message before it disappears."
+- "Don't use a toast alone for billing failures, permission denials, or build failures the user has to triage. Pair a ≤6-word toast (`Build failed`) with a persistent row carrying the recovery step and a stable identifier."
+
+**How this library applies them.**
+- Error toasts drop the subject under Geist, unlike the *we* language in Blame-shifting above; that section sets when each applies.
+- An error the user must act on does not live only in a timed toast: `interface-review` (behaviour-traps: `toast-errors`, `toast-timer`) owns the timer. Geist's last rule above is stricter for the failures it names: even a kept toast is not enough.
+- Toast buttons follow the Non-negotiables: each is labeled for its action.
+
 ## Voice & Tone Calibration
 
 Tone scales with stakes. Use this rough mapping:
@@ -203,6 +245,8 @@ When reviewing error copy, walk through this:
 
 - If it's a dialog/alert: does it need to interrupt at all — and was the problem preventable upstream?
 - Does it say specifically what happened? (not "something went wrong" if cause is known)
+- Does it fire only when its condition is true? Read it beside the code that fires it; wrong-message bugs hide there.
+- If it includes a variable, does the sentence still read correctly for every value? If not, put the value behind a label ("Current state: {state}"), provided the value reads on its own: show a readable, translated name rather than a raw code ("Building", not `BUILDING`). When the value changes the grammar (counts, gender), use the plural or select forms of your message format instead of a label.
 - Does it explain *why* in plain language? (no jargon, no error codes alone)
 - Does it avoid blaming the user or third parties?
 - Does it reassure what wasn't lost or affected?

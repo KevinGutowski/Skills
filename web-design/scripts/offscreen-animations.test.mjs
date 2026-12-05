@@ -122,6 +122,8 @@ test('scrolling the far ones into view moves them out of the off-screen count', 
 test('the audit leaves the page as it found it', { skip }, async () => {
   const page = await browser.newPage()
   await page.setContent(PAGE)
+  // The fixture adds class "go" two frames after load; snapshot after that, or the diff is the page's own change.
+  await page.waitForSelector('#off-transition.go', { state: 'attached' })
   const before = await page.evaluate(() => ({ keys: Object.keys(window).length, html: document.documentElement.outerHTML.length }))
   await page.evaluate(source)
   const after = await page.evaluate(() => ({ keys: Object.keys(window).length, html: document.documentElement.outerHTML.length }))
