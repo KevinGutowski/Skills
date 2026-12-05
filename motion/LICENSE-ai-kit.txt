@@ -1,0 +1,49 @@
+Scope and provenance (library note, 2026-12; not part of the upstream text)
+
+These files are vendored from Motion's AI Kit, https://github.com/motiondivision/ai-kit,
+`skills/` at commit 293de53 (2026-11-28):
+
+  animate/  docs/  add-component/  upgrade/  css-spring/  transition-preview/
+
+That repository has no licence file. Its published package `motion-ai`
+(packages/motion-ai/package.json at 293de53, and npm 14.5.0) declares
+"license": "MIT" with author Matt Perry (https://motion.dev). Motion's install
+guide (https://motion.dev/docs/ai-kit-install, read 2026-12-01) calls the
+installer and the /motion skill "free and open source (MIT)".
+
+The copyright line below is inferred. It uses the holder named in the licence of
+Motion's main repository (https://github.com/motiondivision/motion), because the
+AI Kit publishes no notice of its own. Replace this file with upstream's notice if
+the AI Kit adds one.
+
+Not covered by this notice: performance-audit/ (index.md and resources/). It is
+an older copy of the MotionScore methodology from the 2026-05 baseline, which
+came from Motion's token-gated registry, and its licence was not stated. The
+owner chose to keep it; see docs/motion-ai-kit-sync-2026-12.md.
+
+Local files in this folder that are not vendored: SKILL.md, scripts/, and the
+blocks marked "Library note" in the vendored files.
+
+----------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) Motion B.V. (https://motion.dev)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

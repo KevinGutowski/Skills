@@ -2,7 +2,7 @@
 
 *Scope: why a specific web animation stutters and what to change. Covers property cost tiers, which thread drives the animation, the traps that use `transform` and still jank, and when `will-change` earns its place. App-level budgets, load metrics, and process live in `web-design` (web-performance); a ranked scan of a whole codebase's animation techniques is the `motion` skill's performance-audit capability. Choosing easing or duration is not a performance question — see [web-animation-design](../web-animation-design.md).*
 
-Source: Emil Kowalski's `animation-performance` skill and performance cheatsheet (emilkowalski/skills, MIT, rev `715c180`, 2026-11), adapted. Library version claims are upstream's — see the staleness note at the end.
+Source: Emil Kowalski's `animation-performance` skill and performance cheatsheet (emilkowalski/skills, MIT, rev `715c180`, 2026-11), adapted. Delta from the paid animations.dev installer skill `animation-performance` (installer v0.2.3, fetched 2026-12-01; paraphrased): the radius swap, the Motion hand-off conditions, the variable-write grep tell, and the before/after confirmation. Library version claims are upstream's unless marked — see the staleness note at the end.
 
 ## Contents
 
@@ -44,6 +44,7 @@ Source: Emil Kowalski's `animation-performance` skill and performance cheatsheet
 | Unexpected properties animate | Replace `transition: all` |
 | Element shifts 1px as motion starts or ends | `will-change: transform` — once you have seen the shift |
 | Long list scrolls slowly | Virtualize; render only what is visible |
+| Scroll-linked motion stutters, worst while the page loads | A scroll listener or main-thread scrub; use an `IntersectionObserver` for reveals and a CSS scroll timeline for scrubbing ([scroll-animation.md](scroll-animation.md)) |
 | Base UI Scroll Area scrolls slowly in Safari only | Its overflow variables inherit in WebKit; register them with `inherits: false` ([web-performance](../web-performance.md#custom-properties-written-per-frame)) |
 
 ## Frame budget
@@ -68,6 +69,7 @@ Only `transform` and `opacity` are composited reliably across engines. Chrome al
 | `top`/`left`/`margin` to move | `translate()` (percentages resolve against the element's own size) |
 | `display`/`visibility` swaps | `opacity` for the visual fade, plus real hiding at the end (see below) |
 | `box-shadow` | `filter: drop-shadow(...)` (Chrome composites `filter`; other engines may repaint, so measure) |
+| `border-radius` | `clip-path: inset(0 round <radius>)` (installer skill). The radius interpolates (checked in headless Chromium 159, Firefox 159 and WebKit 27.2, 2026-12-05), but `clip-path` is not composited in every engine, so measure; and it clips everything outside the rounded box, including the element's own `box-shadow` and an outline drawn outside it, so it suits flat surfaces and media, not a focusable control |
 
 - **The paint tier is the one people miss.** `box-shadow` and `border-radius` do not look like layout, so they slip through review, and each repaints the element every frame.
 - **Layout animation does not always drop frames** — an absolutely positioned element with few children may animate `padding` invisibly. But on a simple surface with no text, `padding` and `scale()` can look the same, and only `scale()` cannot regress on a slower device.
@@ -87,7 +89,7 @@ Only `transform` and `opacity` are composited reliably across engines. Chrome al
 "JS" and "main thread" are not synonyms: a JS library that hands off to WAAPI can be accelerated; a rAF loop cannot.
 
 - **The pattern to hunt:** motion that plays *while the page is doing heavy work* — page transitions, tab indicators during navigation, anything that fires alongside fetching or hydration. Upstream's case: Vercel's dashboard tab indicator used a shared-layout animation, dropped frames because the next page was loading at that instant, and was fixed by moving it to CSS.
-- **Motion specifics (upstream's account):** `opacity`, `transform`, `clip-path`, `filter` go through WAAPI. From Motion 14.2 the `x`/`y`/`scale`/`rotate` shorthands on HTML elements are merged into one accelerated `transform` animation — keep them. On older versions, switch to the `transform` string when the animation must survive a busy main thread. Main-thread in every version: layout animations (`layout`, `layoutId`), anything with `onUpdate` or `transformTemplate`, inertia, and values driven per frame by a motion value (drag, `useTransform`).
+- **Motion specifics (upstream's account):** `opacity`, `transform`, `clip-path`, `filter` go through WAAPI. At Motion 14.14.0 (`motion-dom`, `supportsBrowserAnimation`; read in source, then run in headless Chromium 159, 2026-12-01, by counting the element's WAAPI animations) the hand-off is also refused for an animation with `repeatDelay`, `repeatType: "mirror"`, or a spring with `damping: 0`, so a loop with a pause between repeats, a mirrored loop, or an undamped spring falls back to the main thread without any visible sign; a plain or `"reverse"` repeat stays accelerated. From Motion 14.2 the `x`/`y`/`scale`/`rotate` shorthands on HTML elements are merged into one accelerated `transform` animation (at 14.14.0, `x` with `scale` ran as one WAAPI `transform` animation in the same run) — keep them. On older versions, switch to the `transform` string when the animation must survive a busy main thread. Main-thread in every version: layout animations (`layout`, `layoutId`), anything with `onUpdate` or `transformTemplate`, inertia, and values driven per frame by a motion value (drag, `useTransform`). One exception: some `useScroll` bindings run on a native scroll timeline, depending on the offset, the mapping, and the bound property; the conditions, run at 14.14.0, are in [scroll-animation.md](scroll-animation.md) → When Motion's `useScroll` runs on a native timeline.
 - **Acceleration is progressive enhancement.** Browsers quietly decline it under conditions that change between releases (Chrome historically did not accelerate percentage transforms). That is not a reason to abandon `translateY(100%)` — percentages are the correct tool for elements of unknown size.
 
 ## React: never animate through state
@@ -105,7 +107,7 @@ Both animate `transform` and still drop frames.
 
 A browser can move an animation from CPU to GPU mid-flight, and that handoff can shift the element by a pixel at the start or end. `will-change: transform` promotes the element up front so no handoff happens.
 
-- Add it **only after seeing the shift or measuring dropped frames.** Elements animating `transform`/`opacity` are already promoted, so on the common path it does nothing, and every promoted layer costs GPU memory.
+- Add it **only after seeing the shift or measuring dropped frames.** It does not belong in a first fix, not even commented as "add if needed"; name it as the follow-up step if the named cause is fixed and the shift remains (installer skill). Elements animating `transform`/`opacity` are already promoted, so on the common path it does nothing, and every promoted layer costs GPU memory.
 - Put it on the animating element — never `*`, never a large container.
 - Where it earns its keep: an expensive paint such as a large blurred or filtered element. Promote it and keep the layer small; a small layer composites cheaper than a full-screen one.
 
@@ -121,11 +123,11 @@ Inventory first: one row per animation in scope — element, driver, properties,
 2. Does the jank coincide with the page being busy (navigation, fetch, hydration, long task)? Move the animation to CSS/WAAPI.
 3. Is React re-rendering per frame?
 4. Does it worsen as content grows? Inherited variable, or too many nodes animating at once.
-5. Is a CSS variable animated at all, or an old-Motion shorthand in use?
+5. Is a CSS variable animated at all, or an old-Motion shorthand in use? Grep tell: `setProperty("--` or a `--name` key in a style object inside a pointer, drag, or scroll handler.
 6. Any animated `blur()` above 20px?
 7. Still shifting or stuttering? Now try `will-change: transform` on the animating element.
 
-Confirm with a recording, not by feel: DevTools Performance panel for dropped frames and long tasks, Animations panel to slow playback. Profile a real mid-range phone over remote debugging — desktop CPU throttling models a slow CPU, not a weak GPU or a small memory budget.
+Confirm with a recording, not by feel: DevTools Performance panel for dropped frames and long tasks, Animations panel to slow playback. Capture one recording before the fix and one after, of the identical interaction, and compare the specific cost the diagnosis blamed (Layout, Recalculate Style, or Paint entries per frame); a smoother feel with the named cost unchanged means the diagnosis was wrong. Profile a real mid-range phone over remote debugging — desktop CPU throttling models a slow CPU, not a weak GPU or a small memory budget.
 
 ## Work that runs off screen
 
@@ -159,9 +161,11 @@ Per finding: element and `file:line`; the named cause; before → after; and **v
 
 ## Scoped conflicts
 
+- **The installer skill's tiers and Motion account are older than this file.** The paid animations.dev installer `animation-performance` (v0.2.3, 2026-12) still lists `filter`, `clip-path`, and `background-color` as composite-only "in current Chrome/Firefox" and says Motion's `x`/`y`/`scale`/`rotate` always run on `requestAnimationFrame`. This file keeps the narrower open-skill correction (`0f2e23b`: only `transform`/`opacity` everywhere; measure the rest per engine) and the version-scoped Motion 14.2 account.
+
 - **Animated shadows — two valid swaps.** Upstream: replace animated `box-shadow` with `filter: drop-shadow()`. Already in this cluster (PRACTICAL-TIPS; `web-design` (web-performance)): cross-fade the `opacity` of a pre-rendered shadow layer. The opacity layer is the safer default because `opacity` is reliably composited everywhere; `drop-shadow` is the lighter-markup option where `filter` is accelerated and the shadow must follow a non-rectangular shape. Pick one per component.
-- **`will-change` posture — two schools.** The Motion AI Kit (`motion` best-practices, written before Motion 14.2 and carrying a dated library note since 2026-11) says to set `will-change` on the properties being animated when using CSS transitions or independent transforms. Kowalski says add it only after observing a 1px shift or measured drops, because common-path elements are already promoted and layers cost memory. Follow the Motion guidance when working inside Motion's conventions and its audit; follow the observe-first rule for hand-written CSS. Both agree: never blanket it across many elements.
+- **`will-change` posture — two schools.** The Motion AI Kit (the `motion` skill's animate capability, synced at kit 8.0.0, 2026-11-28) sets `will-change` only on a transform, `opacity`, `clipPath` or `filter` animation that Motion will run on the main thread (`onUpdate`, `transformTemplate`, inertia, layout animations, SVG elements, a transform motion value written every frame; for SVG that means transforms: at Motion 14.14.0 in headless Chromium 159 an SVG `rect`'s `opacity` ran as WAAPI and its `x` on the main thread), calls it unnecessary for CSS animations and accelerated Motion animations, and says to remove it when the animation finishes. Kowalski says add it only after observing a 1px shift or measured drops, because common-path elements are already promoted and layers cost memory. Follow the Motion rule inside Motion code; follow the observe-first rule for hand-written CSS transitions. Both agree: never blanket it across many elements.
 
 ## Staleness
 
-Engine and library specifics here are 2026-era. The Motion 14.2 shorthand change was confirmed against Motion's changelog (14.2.0, 2026-10-13: "Hardware accelerated independent transforms"); the list of always-main-thread Motion features and which extra properties are compositor-eligible remain single-source. Verify against the Motion changelog and current browser docs before citing a version number in a review. The tiers, the thread model, the inherited-variable trap, and the diagnosis order are the durable layer.
+Engine and library specifics here are 2026-era. The Motion 14.2 shorthand change was confirmed against Motion's changelog (14.2.0, 2026-10-13: "Hardware accelerated independent transforms"); the WAAPI hand-off conditions and the `useScroll` exception were read in Motion's published source at 14.14.0 and run in headless Chromium 159 (2026-12-01); which extra properties are compositor-eligible per engine remains single-source. Verify against the Motion changelog and current browser docs before citing a version number in a review. The tiers, the thread model, the inherited-variable trap, and the diagnosis order are the durable layer.

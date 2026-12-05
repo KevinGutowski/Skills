@@ -1,47 +1,51 @@
 # Transition preview
 
-Generate an image based on a Motion or CSS spring/easing curve. This can help the user and the agent visualise the transition.
+Numbers are a poor way to describe how something feels. When the user is
+iterating on the *feel* of a transition rather than on which property to
+animate, show them the curve instead of describing it.
 
-## Support
+## The visual editor (Motion+)
 
-Transition previews require either that the agent supports displaying generated images in the chat interface, or saving the image as a file to a temporary location.
+```
+open-transition-editor({ name, property, transition })
+```
 
-If neither of these are true, inform the user that this capability is not supported in the current UI.
+Opens Motion's transition editor inline in the chat: a live preview, the curve,
+and sliders for the values. The user tunes it until it feels right and presses
+Apply, at which point the tuned transition arrives as a new message.
 
-## Usage
+-   **Pass the transition you actually found in the code**, so the editor opens
+    where the user already is rather than at a default.
+-   **name** labels the editor, e.g. `"Card hover"`.
+-   **property** drives the preview, e.g. `"transform"`, `"opacity"`.
+-   When Apply comes back, **write those exact values into the source.** Do not
+    re-derive or round them; the user chose them by eye.
 
-Based on the user's input, call the appropriate MCP tool.
+This is a Motion+ benefit, and it needs a host that renders MCP Apps (Cursor
+2.6 and later). In any other host the same call returns the transition as text
+and nothing renders, which is a usable answer but not a preview — so prefer the
+text route below when you know the host cannot show it.
 
-### Spring visualisation
+## Without the editor
 
-For spring-based easing, call `visualise-spring`:
+`generate-css-easing` returns the same curves as text, and a CSS `linear()` or
+`cubic-bezier()` in the file is something the user can look at in their own
+browser immediately. See the `css-spring` skill (`skill://motion/css-spring/SKILL.md`).
 
--   **bounce** (number, -1 to 1): How bouncy the spring is
--   **duration** (number, seconds): Duration of the spring animation
+For named easings, the cubic-bezier control points are:
 
-Or raw physics parameters:
+| Name        | Control points          |
+| ----------- | ----------------------- |
+| `ease`      | `0.25, 0.1, 0.25, 1`    |
+| `easeIn`    | `0.42, 0, 1, 1`         |
+| `easeOut`   | `0, 0, 0.58, 1`         |
+| `easeInOut` | `0.42, 0, 0.58, 1`      |
 
--   **stiffness**, **damping**, **mass**
+## Rendered curve images
 
-### Cubic Bezier visualisation
-
-For cubic-bezier easing, call `visualise-cubic-bezier`:
-
--   **x1**, **y1**, **x2**, **y2** (numbers): The four control points
-
-### Detecting intent
-
--   "spring", "bounce", "stiffness", "damping" → `visualise-spring`
--   "cubic-bezier", "bezier", "ease", "easeIn", "easeOut", "easeInOut" → `visualise-cubic-bezier`
--   Named easings map to cubic-bezier: `ease` = `(0.25, 0.1, 0.25, 1)`, `easeIn` = `(0.42, 0, 1, 1)`, `easeOut` = `(0, 0, 0.58, 1)`, `easeInOut` = `(0.42, 0, 0.58, 1)`
-
-### Prompt examples
-
-User: "Show me a bouncy spring"
-→ Call `visualise-spring` with `{ "bounce": 0.25, "duration": 0.8 }`
-
-User: "Visualise cubic-bezier(0.4, 0, 0.2, 1)"
-→ Call `visualise-cubic-bezier` with `{ "x1": 0.4, "y1": 0, "x2": 0.2, "y2": 1 }`
-
-User: "See easeOut"
-→ Call `visualise-cubic-bezier` with `{ "x1": 0, "y1": 0, "x2": 0.58, "y2": 1 }`
+The Motion AI Kit additionally ships `visualise-spring` and
+`visualise-cubic-bezier`, which render a curve as a PNG for hosts that display
+images inline. They are not part of this plugin. If the user asks for a curve
+*image* specifically, point them at https://motion.dev/docs/ai-kit; otherwise
+use the editor or the text curve above, which are better answers anyway because
+they end with something in the file.
