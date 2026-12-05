@@ -2,7 +2,7 @@
 
 *Scope: moving parts of an SVG that already exists — drawing a stroke on, rotating or shaking a part, morphing a path, idle "life" in an illustration, and what reduced motion does to it. Easing, duration, and spring values stay in [web-animation-design](../web-animation-design.md); several parts answering one event (a box, then its check) is [choreography.md](choreography.md); dropped frames are [animation-performance.md](animation-performance.md). Drawing the illustration itself is `frontend-design` (svg-illustration); SVG filters and their Safari cost are `ui-fx` (platform-techniques); Motion's SVG props are the `motion` skill.*
 
-Source: the animations.dev installer skill `animate` and its `svg-animation` companion (Emil Kowalski, `@animationsdev/install` v0.2.3, fetched 2026-12-01; paid course material, paraphrased). The course's hero-illustration walkthrough and interviews supplied the group and debug notes (2026-06 sweep). The browser and Motion behavior below was run in headless Chromium 159 on 2026-12-01 (Motion 14.14.0 for the Motion points); [examples/svg-css-check/check.mjs](../../examples/svg-css-check/check.mjs) re-runs the CSS and SVG ones. Not run: other engines, and the cost notes (what repaints, what runs on the main thread).
+Source: the animations.dev installer skill `animate` and its `svg-animation` companion (Emil Kowalski, `@animationsdev/install` v0.2.3, fetched 2026-12-01; paid course material, paraphrased). The course's hero-illustration walkthrough and interviews supplied the group and debug notes (2026-06 sweep). The CSS and SVG behavior below was run in headless Chromium 159, Firefox 159 and WebKit 27.2 (Playwright 1.65.1, 2026-12-05), and the text names the engines where they differed; [examples/svg-css-check/check.mjs](../../examples/svg-css-check/check.mjs) re-runs it in all three. The Motion points were run in headless Chromium 159 only (Motion 14.14.0, 2026-12-01). Not run: the cost notes (what repaints, what runs on the main thread).
 
 ## Contents
 
@@ -31,7 +31,7 @@ A shape can stop existing, not just become invisible, and that changes what an a
 
 - A `<rect>` with zero width or height, a `<circle>` with `r="0"`, and an `<ellipse>` with a zero radius are not rendered at all, stroke included. An animation that starts at zero shows nothing on its first frame, unlike `opacity: 0`, where the shape is present but transparent.
 - A zero-length line or path segment depends on its cap. With the default `butt` cap it draws nothing; with `round` or `square` caps it draws a dot or square one stroke-width wide. This holds for a `<line>` whose ends coincide, `M x y L x y`, and `M x y Z`. So a line that grows from a point with round caps starts as a visible dot. The installer skill says a zero-length line always vanishes, which holds only for `butt`.
-- **Close a path that ends where it starts** with `Z`. Without it the two ends meet as two caps instead of a join: with the default `butt` cap the corner shows a square notch, and round caps leave it rounded where the other corners are sharp.
+- **Close a path that ends where it starts** with `Z`. Without it, Chromium 159 and WebKit 27.2 draw the two ends as two caps instead of a join: with the default `butt` cap the corner shows a square notch, and round caps leave it rounded where the other corners are sharp. Firefox 159 joins them and draws that corner like the others. With `Z` all three draw the same corner, so close the path rather than rely on either.
 
 ## Line drawing
 
@@ -39,7 +39,7 @@ The stroke appears to draw itself because one dash is as long as the whole path,
 
 - **Normalize the length.** `pathLength` on the path makes the browser treat its length as that number, so the dash and offset values are round and the same across paths of different real lengths. Use `pathLength="1"` or `"100"`; either works if every value uses the same scale.
 - **Hold the end state.** A keyframe draw needs `animation-fill-mode: forwards` (or `both`), or the stroke snaps back to hidden when it ends.
-- **Round caps peek.** At the hidden position the next dash begins exactly where the path ends. Rounding can leave a sliver of it on the path, and a round cap turns that sliver into a full dot. Make the gap slightly longer than the dash (the source uses a gap 10% longer). In Chromium, with the dash equal to the gap and `pathLength="100"`, 6 of 80 generated curves showed a dot at the hidden position; with the longer gap, none did.
+- **Round caps peek.** At the hidden position the next dash begins exactly where the path ends. Rounding can leave a sliver of it on the path, and a round cap turns that sliver into a full dot. Make the gap slightly longer than the dash (the source uses a gap 10% longer). In Chromium 159, with the dash equal to the gap and `pathLength="100"`, 6 of 80 generated curves showed a dot at the hidden position; in Firefox 159 and WebKit 27.2 none did. With the longer gap, none did in any of the three.
 - **Sequence parts by delay.** A checkbox draws its box, then its check; the overlap between them is in [choreography.md](choreography.md) (When to sequence, cause and effect in drawing). The installer skill starts the check when the box finishes; choreography overlaps them by about 0.1s, from the later open-skills revision. Use choreography's timing.
 - **Motion alternative.** Motion animates `pathLength` (with `pathOffset` and `pathSpacing`) as 0–1 progress values on paths and basic shapes, and handles the dash arithmetic itself (motion.dev "SVG animation", read 2026-12-01; on a path and a circle it wrote `pathLength="1"` and the dash attributes).
 - **Cost.** `stroke-dashoffset` repaints each frame; it is not a composited property. Fine for a short draw on a small icon; for many strokes at once, see Busy scenes.
@@ -66,7 +66,11 @@ These are personality, so they follow the frequency tiers in the parent: a shake
 
 ## Path morphing
 
-Interpolating a path's `d` works only when both shapes have the same commands in the same order with the same number of points; otherwise the browser or library cannot pair the points and the shape jumps or tangles. A CSS or WAAPI animation of `d` between mismatched paths does not interpolate at all: it holds the first shape and swaps at the halfway point. Redraw both shapes with matching structure, or use an interpolation library (the source names flubber; GSAP's MorphSVG is in `ui-fx` (effect-libraries)). Animating `d` repaints the path each frame and runs on the main thread in JavaScript libraries, so keep morphs short and few.
+Interpolating a path's `d` works only when both shapes have the same commands in the same order with the same number of points; otherwise the browser or library cannot pair the points and the shape jumps or tangles.
+
+**Native `d` animation is not in every engine.** Chromium 159 and Firefox 159 animate `d` from CSS or WAAPI; WebKit 27.2 does not, and the path keeps its first shape. Gate the native morph on `CSS.supports('d', 'path("M0 0")')`, which is false there. Where it is false, set the end shape on the `d` attribute without animating, or morph with a JavaScript library that writes the attribute each frame (attribute changes render in all three engines).
+
+Where `d` does animate natively, an animation between mismatched paths does not interpolate at all: it holds the first shape and swaps at the halfway point. Redraw both shapes with matching structure, or use an interpolation library (the source names flubber; GSAP's MorphSVG is in `ui-fx` (effect-libraries)). Animating `d` repaints the path each frame and runs on the main thread in JavaScript libraries, so keep morphs short and few.
 
 ## Ambient life
 
@@ -93,6 +97,6 @@ For a decorative scene, reduced motion means fully static: no float, no rotation
 - [ ] Values in viewBox units; `overflow: visible` where motion nears the edge
 - [ ] Line draws hold their end state; round caps have a longer gap; `pathLength` normalized
 - [ ] No animation starts from a zero-size shape unless its first frame is meant to be empty (or a dot, with round caps)
-- [ ] Morph paths share structure, or a library interpolates them
+- [ ] Morph paths share structure, or a library interpolates them; a native `d` morph is gated on `CSS.supports` with a static or library fallback
 - [ ] Idle loops on different periods, capped, off under reduced motion
 - [ ] Decorative scene fully static under `prefers-reduced-motion: reduce`

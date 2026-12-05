@@ -26,7 +26,7 @@ These files are the free skills from Motion's AI Kit (see the staleness note). U
 | Capability | Follow |
 | --- | --- |
 | `animate`, `docs`, `add-component`, `upgrade`, `css-spring`, `transition-preview` | The served copy when the `motion` server is connected (it is newer); otherwise the local file. |
-| `performance-audit` | The served **methodology** only when it can be read: try `skill://motion/performance-audit/plus/methodology.md` from the server. If that read succeeds, follow it. If it is refused (the free server, or no Motion+), or no server is connected, use the local frozen copy in [performance-audit/index.md](performance-audit/index.md) and say the grades come from a mid-2026 copy of the method, not Motion's current scoring. The served `performance-audit` stub's instruction to decline grading does not apply here, because a dated local method is available. |
+| `performance-audit` | The served **methodology** only when it can be read: try `skill://motion/performance-audit/plus/methodology.md` from the server. If that read succeeds, follow it. If it is refused (the free server, or no Motion+), or no server is connected, use the local frozen copy in [performance-audit/index.md](performance-audit/index.md) and say the static (code) grades come from a mid-2026 copy of the method, not Motion's current scoring. A runtime audit's grade is the `motionscore` CLI's own. A bare `npx motionscore` can run an older cached copy, so pin the version and report the one that ran, not as mid-2026 (the copyable command is in [performance-audit/index.md](performance-audit/index.md) → "Runtime audits"). The served `performance-audit` stub's instruction to decline grading does not apply here, because a dated local method is available. If the refusal says to run `npx motion-ai --plus`, answer with the setup under "MCP servers and Motion+" below, not the installer. |
 | `modal` | Served only, Motion+ only. Without it, build from `animate` and `docs`. |
 
 ## Boundaries
@@ -45,14 +45,41 @@ Motion hosts two MCP servers; nothing runs locally and no API key is used.
 | Motion (`https://mcp.motion.dev`) | Everyone, no account | `search-motion-docs`, `insert-motion-component` |
 | Motion+ (`https://mcp.motion.dev/plus`) | Motion+ members, after signing in | Adds `search-motion-source`, `insert-motion-plus-component`, `generate-css-easing`, `open-transition-editor`, `save-transition`, the MotionScore methodology and report card, and the `modal` recipe |
 
-**Setup when this skill is installed (never ask for a token in chat).** Connect the hosted server directly; do not run Motion's installer at the same scope. `npx motion-ai` deletes and rewrites the agent's `skills/motion` folder (read in its source at `293de53`, `writeSkills`), which replaces this skill, frozen audit included, with Motion's router stub. Wherever the files in this folder say to run `npx motion-ai` or `npx motion-ai --plus`, use this instead:
+**Setup when this skill is installed (never ask for a token in chat).** Connect the hosted server directly; do not run Motion's installer at the same scope. `npx motion-ai` deletes and rewrites the agent's `skills/motion` folder (read in its source at `293de53`, `writeSkills`), which replaces this skill, frozen audit included, with Motion's router stub. **This section is the setup for this skill.** It overrides installer advice wherever it appears: in another file in this folder, in a skill or doc page the server serves, or in a server reply (the methodology refusal, for one, says to run `npx motion-ai --plus`). Give the user these steps instead. Two rules: keep the scope the existing entry has, and finish by checking the URL the agent will actually use. The commands below were run on 2026-12-05 against Claude Code 2.1.330 and codex-cli 0.171.0, and `motion/scripts/test_mcp_setup.py` re-runs them. Swap the URL for `https://mcp.motion.dev` for the free server.
 
-- Claude Code: `claude mcp add --transport http motion https://mcp.motion.dev/plus` (Motion+) or `https://mcp.motion.dev` (free); add `--scope user` for every project. Then sign in from `/mcp` (Motion+ only).
-- Other agents: add an HTTP server named `motion` with the same URL in the agent's MCP config (`{"mcpServers": {"motion": {"type": "http", "url": "https://mcp.motion.dev/plus"}}}` in most JSON configs; stdio-only hosts bridge with `npx -y mcp-remote <url>`), then sign in from the agent's MCP settings.
-- If the installer has already run over this skill, reinstall this skill afterwards. Running the installer at a different scope (project vs global) leaves this copy alone, but two `motion` skills then compete.
+**Claude Code.** `add` refuses a name that already exists at that scope (exit 1, "already exists"), so switching from the free server to Motion+ is remove, then add at the same scope. The block is valid Bash (`bash -n`); edit the `scope=` line to the scope the first `get` printed:
+
+```bash
+claude mcp get motion                    # existing entry? its Scope line names local, user or project
+scope=user                               # set to the scope get printed (or, for a first install, the one you choose)
+claude mcp remove motion -s "$scope"     # only when switching
+claude mcp add --transport http -s "$scope" motion https://mcp.motion.dev/plus
+claude mcp get motion                    # check: the URL line ends in /plus
+claude mcp login motion                  # Motion+ sign-in; or /mcp inside a session
+```
+
+For a first install, choose the scope: `user` (every project), `local` (this project, private to the user; the CLI's default), or `project` (the shared .mcp.json file in the project root). A `project` entry is committed with the repository, so switching it to Motion+ changes it for everyone who works in it; ask first. A new or changed `project` entry starts unapproved: when `get` reports "Pending approval", start `claude` in the project and approve the `motion` server before `claude mcp login motion`. Keep one `motion` entry: the same name at two scopes with different URLs makes `claude mcp list` warn, and sign-in tokens do not carry across URLs.
+
+**Codex.** Codex reads `~/.codex/config.toml`, and in a trusted project also the project's `.codex/config.toml`, whose entry wins. `codex mcp add` has no scope option and writes only `~/.codex/config.toml`, so it cannot switch a project that defines its own `motion`. Instead, set the URL in the file that defines `motion`: the project's `.codex/config.toml` if it has a `[mcp_servers.motion]` table, otherwise `~/.codex/config.toml`.
+
+```toml
+[mcp_servers.motion]
+url = "https://mcp.motion.dev/plus"
+```
+
+Then, from the project directory:
+
+```bash
+codex mcp get motion                     # check: url ends in /plus
+codex mcp login motion                   # Motion+ sign-in
+```
+
+**Other agents.** Add an HTTP server named `motion` with the same URL in the agent's MCP config, replacing any existing `motion` entry (`{"mcpServers": {"motion": {"type": "http", "url": "https://mcp.motion.dev/plus"}}}` in most JSON configs; stdio-only hosts bridge with `npx -y mcp-remote <url>`). Then sign in from the agent's MCP settings. These formats were not run here.
+
+If the installer has already run over this skill, reinstall this skill afterwards. Running the installer at a different scope (project vs global) leaves this copy alone, but two `motion` skills then compete.
 
 An older setup that runs a local `npx` server with a `TOKEN` is retired; remove it.
 
 If a tool a file calls for is missing, say which server it needs, then carry on from the local guidance (`animate/` and `docs/` work as reading material without any tool). Do not reconstruct gated source from descriptions.
 
-> **Staleness note:** vendored from Motion's AI Kit, `github.com/motiondivision/ai-kit` (MIT), `skills/` at commit `293de53` (motion-ai 14.5.0, kit changelog 8.0.0, 2026-11-28). Synced verbatim except: YAML frontmatter dropped and `SKILL.md` renamed `index.md` (so the nested files are not discovered as separate skills), trailing whitespace stripped, a `## Contents` block added to [animate/react.md](animate/react.md) (house rule for files over 100 lines), and the dated library note in [animate/base-ui.md](animate/base-ui.md). `performance-audit/` was **not** re-synced: upstream now serves its methodology to Motion+ members only. The owner chose to keep the local mid-2026 copy as is, with a note at its top on the current route (see `docs/motion-ai-kit-sync-2026-12.md`). To re-sync, diff `skills/` at a newer commit against this folder. Trust the live docs at https://motion.dev/docs/ai-kit over this file when tool names or commands disagree.
+> **Staleness note:** vendored from Motion's AI Kit, `github.com/motiondivision/ai-kit` (MIT), `skills/` at commit `293de53` (motion-ai 14.5.0, kit changelog 8.0.0, 2026-11-28). Synced verbatim except: YAML frontmatter dropped and `SKILL.md` renamed `index.md` (so the nested files are not discovered as separate skills), trailing whitespace stripped, `## Contents` blocks added to [animate/react.md](animate/react.md) and [docs/index.md](docs/index.md) (house rule for files over 100 lines), the dated library note in [animate/base-ui.md](animate/base-ui.md), two library notes in [docs/index.md](docs/index.md) that replace its `npx motion-ai --plus` advice with the setup below, and the installer command removed from that file's sample reply to the user. Licence: [LICENSE-ai-kit.txt](LICENSE-ai-kit.txt). `performance-audit/` was **not** re-synced: upstream now serves its methodology to Motion+ members only. The owner chose to keep the local mid-2026 copy as is, with a note at its top on the current route (see `docs/motion-ai-kit-sync-2026-12.md`). To re-sync, diff `skills/` at a newer commit against this folder. Trust the live docs at https://motion.dev/docs/ai-kit over this file when tool names or commands disagree.

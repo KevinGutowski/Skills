@@ -10,10 +10,12 @@
 
 > **Current route (library note, 2026-12, not part of the upstream kit):** this file is a frozen mid-2026 copy of the MotionScore methodology, kept for reference. Motion now serves the maintained methodology, and the Performance Doctor report card with a Fix button per finding, to Motion+ members only (kit 8.0.0, 2026-11-28).
 >
-> - **Which method to follow** is decided in the skill's router: [../SKILL.md](../SKILL.md) → "How these files relate to Motion's MCP server". In short, the served methodology when it can be read, this file otherwise, labeled as a mid-2026 copy.
+> - **Which method to follow** is decided in the skill's router: [../SKILL.md](../SKILL.md) → "How these files relate to Motion's MCP server". In short, the served methodology when it can be read, this file otherwise; static grades from this file are labeled as a mid-2026 copy.
 > - **Setup for the served methodology** is in the same file → "MCP servers and Motion+". It connects the hosted Motion+ server directly rather than through `npx motion-ai`, which would delete this folder.
 > - **With the served methodology,** report through `open-performance-report` and `update-performance-report` when those tools are listed.
-> - **Runtime audits** are `npx motionscore <url> --agent` either way; local runs need no account (`motionscore` 0.2.2 README; only uploading results needs a token).
+> - **Runtime audits** need no account for local runs (`motionscore` 0.2.2 README; only uploading results needs a token). The CLI grades with its own engine and does not print its version, and a bare `npx motionscore` can run an older cached copy, so pin it and print the version that ran. Report that version with the grade. The mid-2026 label applies only to static grades from this file. Set `url` to the page:
+>
+>   `url=http://localhost:3000; v=$(npm view motionscore version) && echo "motionscore $v" && npx -y "motionscore@$v" "$url" --agent`
 >
 > Free performance guidance without grades: `web-design` (web-animation-design → animation-performance). This file's tier tables carry the library's own Motion 14.2 version gate (below).
 

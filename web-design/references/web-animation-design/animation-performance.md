@@ -69,7 +69,7 @@ Only `transform` and `opacity` are composited reliably across engines. Chrome al
 | `top`/`left`/`margin` to move | `translate()` (percentages resolve against the element's own size) |
 | `display`/`visibility` swaps | `opacity` for the visual fade, plus real hiding at the end (see below) |
 | `box-shadow` | `filter: drop-shadow(...)` (Chrome composites `filter`; other engines may repaint, so measure) |
-| `border-radius` | `clip-path: inset(0 round <radius>)` (installer skill). The radius interpolates (checked in headless Chromium 159, 2026-12-01), but `clip-path` is not composited in every engine, so measure; and it clips everything outside the rounded box, including the element's own `box-shadow` and an outline drawn outside it, so it suits flat surfaces and media, not a focusable control |
+| `border-radius` | `clip-path: inset(0 round <radius>)` (installer skill). The radius interpolates (checked in headless Chromium 159, Firefox 159 and WebKit 27.2, 2026-12-05), but `clip-path` is not composited in every engine, so measure; and it clips everything outside the rounded box, including the element's own `box-shadow` and an outline drawn outside it, so it suits flat surfaces and media, not a focusable control |
 
 - **The paint tier is the one people miss.** `box-shadow` and `border-radius` do not look like layout, so they slip through review, and each repaints the element every frame.
 - **Layout animation does not always drop frames** — an absolutely positioned element with few children may animate `padding` invisibly. But on a simple surface with no text, `padding` and `scale()` can look the same, and only `scale()` cannot regress on a slower device.

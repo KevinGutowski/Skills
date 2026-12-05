@@ -4,6 +4,13 @@ The Motion Codex finds the official Motion API documentation, working code examp
 
 Call it **before** implementing any non-trivial animation. Drag, sliders, reveals, gestures, scroll animations, layout animations, `useTransform` and more. It is at least worth checking whether an example or Motion UI piece already exists. Then build from the result rather than writing from memory.
 
+## Contents
+- Which tools you have
+- 1. Search
+- 2. Return type
+- 2a. Fetching source
+- 3. Implement
+
 ## Which tools you have
 
 The `motion` MCP server is either the free Motion server or, after
@@ -14,6 +21,8 @@ have tells you what you can deliver:
 -   Motion+ members also have `search-motion-source`,
     `insert-motion-plus-component`, `generate-css-easing`,
     `open-transition-editor` and `save-transition`.
+
+> **Library note (2026-12, not part of the upstream kit):** in this library, do not tell the user to run `npx motion-ai` or `npx motion-ai --plus`: the installer deletes this skill's folder. Give the setup in [../SKILL.md](../SKILL.md) → "MCP servers and Motion+" instead (Claude Code: remove an existing `motion` entry, add the Motion+ URL, `claude mcp login motion`).
 
 To add, insert, make or build a component, open the insert panel instead of
 searching: use the `add-component` skill (`skill://motion/add-component/SKILL.md`).
@@ -76,9 +85,10 @@ If you do not have it, **say so in your reply** rather than quietly building
 something approximate:
 
 > The Motion+ examples that match are [names], with demos at [links]. Their
-> source needs Motion+ (https://motion.dev/plus). If you already have it, run
-> `npx motion-ai --plus` and sign in to the motion server from your editor's
-> MCP settings.
+> source needs Motion+ (https://motion.dev/plus). If you already have it, I can
+> switch this agent's `motion` server to Motion+ and you sign in; here are the steps.
+
+> **Library note (2026-12, not part of the upstream kit):** the sample reply above was edited. Upstream's version tells the user to run `npx motion-ai --plus`, which deletes this skill's folder. Follow it with the steps in [../SKILL.md](../SKILL.md) → "MCP servers and Motion+" for the user's agent, keeping the scope of any existing `motion` entry.
 
 Handle that honestly:
 

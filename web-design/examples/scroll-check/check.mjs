@@ -2,24 +2,24 @@
 // ("Scroll reveals": the Trigger point row and "Hide with script ... only what the trigger can reach").
 // The observer options under test are read from the markdown, so editing the recipe into a trigger
 // that the end of the page cannot reach fails here. The inset form the text warns about is read from
-// the same paragraph and must still fail, which shows the check can see the failure.
+// the same paragraph and must still fail, which shows the check can see the failure. Runs in Chromium,
+// Firefox and WebKit; they agree on every case, so each case has one expectation for all three.
 // Run from web-design/examples (Playwright is resolved from the working directory):
-//   npm install --no-save playwright-core && npx playwright-core install chromium-headless-shell
-//   node scroll-check/check.mjs
+//   npm install --no-save playwright-core && npx playwright-core install chromium-headless-shell firefox webkit
+//   node scroll-check/check.mjs [--engine=all|chromium|firefox|webkit]   (see ../engines.mjs)
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { noPlaywright, parseEngines, runEngines } from '../engines.mjs';
 
+const engineChoice = parseEngines(process.argv.slice(2));
 const req = createRequire(pathToFileURL(path.resolve(process.cwd(), 'noop.js')));
-let chromium = null;
+let pw = null;
 for (const name of ['playwright-core', 'playwright']) {
-  try { chromium ??= req(name).chromium; } catch {}
+  try { pw ??= req(name); } catch {}
 }
-if (!chromium) {
-  console.log('SKIP  Playwright not installed in the working directory (see web-design/examples/README.md)');
-  process.exit(0);
-}
+if (!pw) noPlaywright(engineChoice, 'see web-design/examples/README.md');
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const md = readFileSync(path.join(here, '../../references/web-animation-design/scroll-animation.md'), 'utf8');
@@ -28,12 +28,18 @@ if (!row) throw new Error('Trigger point row not found in scroll-animation.md');
 const use = row.split(' | ')[1];
 const t = use.match(/threshold: ([\d.]+)/);
 if (!t) throw new Error('no `threshold: N` in the Trigger point row');
+// The row gives the same trigger twice, for IntersectionObserver and for Motion's useInView; only the
+// threshold is run in the browser, so the two must agree or the Motion form has drifted.
+const amount = use.match(/amount: ([\d.]+)/);
+if (!amount) throw new Error('no `amount: N` (Motion useInView) in the Trigger point row');
+if (Number(amount[1]) !== Number(t[1])) throw new Error(`Trigger point row disagrees with itself: threshold ${t[1]} vs useInView amount ${amount[1]}`);
 const m = use.match(/rootMargin: "([^"]+)"/);
 const recipe = { threshold: Number(t[1]), rootMargin: m ? m[1] : '0px' };
 const para = md.split('\n').find((l) => l.startsWith('**Hide with script'));
 const w = para && para.match(/rootMargin: "([^"]+)"/);
 if (!w) throw new Error('the warned-about rootMargin was not found in the "Hide with script" paragraph');
 const warned = { threshold: 0, rootMargin: w[1] };
+if (!para.includes('**Observe a wrapper that does not move, and animate its child.**')) throw new Error('the stationary-wrapper rule was not found in the "Hide with script" paragraph');
 console.log(`recipe ${JSON.stringify(recipe)}; warned-about form ${JSON.stringify(warned)}\n`);
 
 // A marketing page: a hero, a mid-page card, filler, and a closing call to action at the very end
@@ -63,11 +69,30 @@ ${tallVh ? '<div class="tall reveal" id="tall"></div><div class="filler"></div>'
   for (const el of document.querySelectorAll('.reveal')) { el.classList.add('pending'); io.observe(el); }
 </script>`;
 
-const results = [];
-const check = (name, ok, detail) => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail === undefined ? '' : '  (' + JSON.stringify(detail) + ')'}`); };
+// The stationary-wrapper rule: an 18px link at the end of a page, in a footer that clips its content.
+// The script observes either the link itself (which the hidden state moves 16px down, below the clip)
+// or a wrapper that never moves, and animates the link either way.
+const clippedHtml = (opts, observeWrapper) => `<!doctype html><meta charset="utf-8">
+<style>
+  body { margin: 0; font: 16px/1.4 system-ui }
+  .filler { height: 150vh }
+  footer { overflow: hidden; padding: 0 24px }
+  #wrap { display: block } #link { display: block; height: 18px }
+  .reveal { transition: opacity 500ms ease-out, transform 500ms ease-out }
+  .reveal.pending { opacity: 0; transform: translateY(16px) }
+</style>
+<div class="filler"></div>
+<footer><span id="wrap"><a id="link" class="reveal" href="#">Contact us</a></span></footer>
+<script>
+  const link = document.getElementById('link');
+  const target = ${observeWrapper} ? document.getElementById('wrap') : link;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { link.classList.remove('pending'); io.unobserve(e.target); }
+  }, ${JSON.stringify(opts)});
+  link.classList.add('pending'); io.observe(target);
+</script>`;
 
-const browser = await chromium.launch();
-try {
+await runEngines(pw, engineChoice, async (browser, engine, check) => {
   const open = async (opts, { vh = 600, js = true, tallVh = 0 } = {}) => {
     const ctx = await browser.newContext({ viewport: { width: 800, height: vh }, javaScriptEnabled: js });
     const page = await ctx.newPage();
@@ -85,16 +110,27 @@ try {
     await Promise.all(el.getAnimations().map((a) => a.finished));
     const r = el.getBoundingClientRect();
     // Re-read the limit: the hidden state's 16px offset adds scrollable overflow that the reveal removes.
+    // scrollHeight is a whole number while Firefox scrolls to fractional positions, so 'at the limit' is within 1px.
     const limit = document.scrollingElement.scrollHeight - innerHeight;
     return { scrollY, max: limit, top: Math.round(r.top), vh: innerHeight, opacity: getComputedStyle(el).opacity };
   }, { to, id });
+
+  // 0. Clipped footer: observing the moving link is the negative control; the doc's stationary wrapper reveals it.
+  for (const [label, observeWrapper, want] of [['observing the moving link itself', false, '0'], ['recipe: observing a stationary wrapper', true, '1']]) {
+    const ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
+    const page = await ctx.newPage();
+    await page.setContent(clippedHtml(recipe, observeWrapper));
+    const r = await scrollAndRead(page, 'max', 'link');
+    check(`clipped footer, ${label}: 18px link ${want === '1' ? 'revealed' : 'still hidden'} at the scroll limit`, Math.abs(r.scrollY - r.max) < 1 && r.opacity === want, r);
+    await ctx.close();
+  }
 
   // 1. The closing call to action at the scroll limit, at two viewport heights (the QA report used a short one).
   for (const vh of [600, 419]) {
     for (const [label, opts, want] of [['recipe', recipe, '1'], ['warned-about inset margin', warned, '0']]) {
       const { ctx, page } = await open(opts, { vh });
       const r = await scrollAndRead(page, 'max', 'cta');
-      check(`${label}: closing button ${want === '1' ? 'revealed' : 'still hidden'} at the scroll limit (viewport ${vh}px)`, r.scrollY === r.max && r.opacity === want, r);
+      check(`${label}: closing button ${want === '1' ? 'revealed' : 'still hidden'} at the scroll limit (viewport ${vh}px)`, Math.abs(r.scrollY - r.max) < 1 && r.opacity === want, r);
       await ctx.close();
     }
   }
@@ -136,10 +172,4 @@ try {
   } else {
     console.log('n/a   recipe threshold is 0: the tall-element limit does not apply');
   }
-} finally {
-  await browser.close();
-}
-
-const passed = results.filter(Boolean).length;
-console.log(`\n${passed} of ${results.length} checks passed`);
-process.exit(results.length > 0 && passed === results.length ? 0 : 1);
+});
