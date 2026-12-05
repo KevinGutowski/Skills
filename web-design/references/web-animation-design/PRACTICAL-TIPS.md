@@ -10,6 +10,7 @@
 - Hover States
 - Touch & Accessibility
 - Easing Selection
+- Transitions and Keyframes (CSS mechanics)
 - Visual Tricks
 - From the Full Course Sweep (lessons + walkthroughs)
 - Layout Animation Internals (nan.fyi trail — Nanda Syahrasyad)
@@ -90,6 +91,8 @@ Starting from `scale(0)` makes elements appear from nowhere—it feels unnatural
 ```
 
 Elements should always have some visible shape, like a deflated balloon.
+
+The bigger the surface, the closer to 1 it starts: the course's navigation menu enters from `scale(0.98)`, because a few percent of a wide panel is already a visible jump (animations.dev installer skill `animate`, 2026-12). Small popovers keep the 0.95 above.
 
 ## Tooltips & Popovers
 
@@ -236,6 +239,10 @@ From the course's judgement exercises: a hover **scale beyond 1–2% is almost a
 
 **Sweep-through highlights get no transition at all.** Scope the 100–150ms figure to a single hovered control (a button's color, a card's lift). For nav items, menu rows, list rows, and anything the pointer crosses several times per second, Gustavo Fior's *Craft* (craft.gustavofior.com/hover-restraint) is the sharper rule: "Instant is the correct default for hover." Hover fires more than any other interaction; when each of ten crossed items fades in, "the interface is always a few frames behind the pointer, and it reads as slow even when nothing is." Both rules follow the same principle — "The more often something happens, the less animation it can afford."
 
+The 100–150ms figure is the course's `animate` module. Its `css-animations` module gives 150–200ms with `ease` as the default hover (installer skills, 2026-12); this theme keeps 100–150ms and treats the slower figure as the other module's value, not a range to average.
+
+**Hover-revealed information also opens on keyboard focus.** When hover shows content rather than decoration (a card's description sliding up), add the same rule under `:focus-visible` (the card must be focusable) or `:focus-within` (focus lands on a link inside). Use `:focus-visible`, not `:focus`, which also fires on a mouse click. Recipe: `design-craft` (emil-kowalski → css-techniques, Card hover reveal).
+
 **Tooltips are the one hover case that wants a delay** — around 400–700ms before the *first* tooltip, so it doesn't pop while passing through; then neighbors open at once with no delay and no animation, because the user has already asked for labels (the skip-delay mechanics: `design-craft` emil-kowalski/css-techniques → Tooltips; the full timing model — 400ms default, a 300ms warm window, a 100ms close, no wait on charts or keyboard focus: `design-craft` (component-details) → Tooltips).
 
 ### Fix Hover Flicker
@@ -289,7 +296,7 @@ Touch devices don't have true hover. Accidental finger movement triggers unwante
 }
 ```
 
-**Note:** Tailwind v4's `hover:` class automatically applies only when the device supports hover.
+**Note:** Tailwind v4's `hover:` class automatically applies only when the device supports hover; v3 needs `future.hoverOnlyWhenSupported` (detail in `web-design` (mobile-web-native-feel), Hover gating).
 
 ## Touch & Accessibility
 
@@ -367,6 +374,35 @@ Built-in CSS curves are too weak for entrances, exits, and on-screen movement. C
 - **The bare `ease-out` class is weak.** In v4 it resolves to `cubic-bezier(0, 0, .2, 1)` unless `--ease-out` is redefined in `@theme`. Write `ease-[var(--ease-out)]` against your own token, or redefine the theme variable once, so a custom strong curve can't silently fall back.
 - **`scale-*` and `active:scale-*` set the separate CSS `scale` property, not `transform`.** A `transition-[transform,background-color]` list then snaps the press instead of easing it. Name `scale` too: `transition-[transform,scale,background-color]`. The same applies to `rotate` and `translate` utilities.
 
+## Transitions and Keyframes (CSS mechanics)
+
+Details that break otherwise-correct CSS motion, from the course's CSS module as shipped in the animations.dev installer skills `css-animations` and `animate` (v0.2.3, 2026-12). Recipes built on them (3D, toast and card stacks, clip-path variants) are in `design-craft` (emil-kowalski → css-techniques).
+
+**Transitions**
+
+- **Declare the transition on the base rule.** Declared only under `:hover`, the way back has no transition and snaps. (The one deliberate split is a hover delay, which goes on the hover rule only; see Fix Hover Flicker.)
+- **Write `ease` even though it is the default.** Many readers assume the default is `linear`; the explicit value shows the curve was chosen. When several named properties share one timing, give the timing once and list the properties in `transition-property`, so they cannot drift apart.
+- **Delays in longhand.** A second time value in a `transition` or `animation` shorthand is the delay, and it is easy to misread as a duration. The course keeps the `animation` shorthand to name, duration, and easing and writes the rest as longhands.
+
+**Keyframes**
+
+- **Fill mode.** `forwards` keeps the last frame (a drawn stroke, a panel that animates in and stays); `backwards` shows the first frame during a delay, so staggered items do not flash their final state first; `both` does both.
+- **A missing end keyframe is filled from the element's own style.** That makes a one-sided exit (only a `to`) reusable on any element. It does not make keyframes interruptible: an exit fired halfway through an entrance starts from the element's resting style, not from where the entrance had reached, so it jumps. The installer skill's comment reads as if the omitted `from` picks up the current animated value; per the Web Animations model it is the underlying (unanimated) value. Run in Chromium 159, Firefox 159 and WebKit 27.2: an entrance paused at opacity 0.5, swapped for a `to`-only exit, restarted at 1. Anything toggled rapidly still needs a transition.
+- **Loops:** `infinite`, or once; counts in between are rarely worth it. `alternate` plays back and forth instead of jumping to the start. `animation-play-state: paused` pauses a keyframe animation; it does not touch a running transition, which only script can pause (`el.getAnimations()`, then `pause()`).
+- **Many steps means the next rung.** A long keyframe list coordinating several things is easier in WAAPI or Motion (Build Order in the parent; [choreography.md](choreography.md), Tool choice).
+
+**Enter and exit on component libraries**
+
+- **Radix** keeps the content mounted while a keyframe exit on `[data-state="closed"]` plays (Radix animation guide, read 2026-12-01; it documents keyframes, not transitions). Run with `@radix-ui/react-popover` 1.3.1: a keyframe exit stayed mounted for its 400ms; a transition exit unmounted at once, so it never played. **Base UI** sets `[data-starting-style]` and `[data-ending-style]` for a transition, which retargets if the popup closes mid-open (trap row: `frontend-design` (ui-library-picks); run with `@base-ui/react` 1.9.0: closed at opacity 0.29, it faded down from there).
+- Dropdowns, popovers, dialogs, and sheets need no Motion for this: `translateY(100%)` hides a sheet by exactly its own height, whatever the content. Motion earns its place for springs, shared layout, exits of elements React has already removed, and drag (a draggable sheet: [gestures.md](gestures.md)).
+
+**Transforms**
+
+- **Inline elements need a box.** A transform does nothing on a plain inline `<span>`; give it `display: inline-block` first.
+- **Order matters.** Transform functions apply in sequence, so rotate-then-translate lands somewhere different from translate-then-rotate.
+- **Prefer `translateX()`/`translateY()`** to a two-value `translate()` for readability (course).
+- **One-axis scale usually looks wrong.** The course says `scaleX` or `scaleY` alone usually looks bad; the likely reason is that it stretches text, icons, and radii out of proportion. When the content must stay undistorted, animate the real size and accept the cost ([animation-performance.md](animation-performance.md)).
+
 ## Visual Tricks
 
 ### Use Blur as a Fallback
@@ -408,8 +444,8 @@ Blur bridges visual gaps between states, tricking the eye into seeing smoother t
 - **Scroll reveals are for marketing surfaces and fire once** — an element that re-animates every time it re-enters the viewport is noise.
 
 **Techniques**
-- **The clip-path duplicate-overlay**: duplicate an element, style the duplicate as the "after" state, and animate `clip-path: inset(...)` to reveal it — seamless tab highlights (no color-transition timing problems), theme-change reveals, comparison sliders, and image reveals with zero layout shift. `clip-path` animation is not reliably composited across browsers: keep the reveal short and measure it under load ([animation-performance.md](animation-performance.md)).
-- **Desynced idle drift**: barely-visible float (~3s period) on the group + subtle rotate (~4s) on the background — different periods never sync, so the scene feels organic, not mechanical.
+- **The clip-path duplicate-overlay**: duplicate an element, style the duplicate as the "after" state, and animate `clip-path: inset(...)` to reveal it — seamless tab highlights (no color-transition timing problems), theme-change reveals, comparison sliders, and image reveals with zero layout shift. The slider trick also works on two versions of the same text (outlined and solid) as a text mask. For a whole-page theme wipe, duplicating the page is a prototype; View Transitions are the production route (`ui-fx` (platform-techniques)). `clip-path` animation is not reliably composited across browsers: keep the reveal short and measure it under load ([animation-performance.md](animation-performance.md)). Variants and the `inset()` traps: `design-craft` (emil-kowalski → css-techniques).
+- **Desynced idle drift** for illustrations: [svg-animation.md](svg-animation.md) (Ambient life).
 - **Hover-intent debounce (~100ms)** before triggering rich hover animations — short enough to feel responsive, long enough to kill accidental triggers (Apple's Dynamic Island does this).
 - **Two-tap pattern on touch**: `pointer: coarse` devices get tap-once = hover state, tap-again = action; hover and click firing together on touch glitches the choreography.
 
@@ -454,8 +490,7 @@ From Emil's interviews with Henry Heffernan (Vercel), Lochie Axon (Family), and 
 - Iterate curves, don't pick them: craft 4–5 cubic-bezier candidates per important animation and dial in; an asymmetric subtle-in/aggressive-out curve is a natural-feeling default (Henry).
 
 **SVG & code hygiene**
-- Never animate raw paths — **wrap elements in groups** (cleaner bounding boxes, controllable transform origins). Elements that enter "together" but live in separate groups get manual matched delays rather than re-grouping (re-grouping merges their origins).
-- Keep a global **`debug-svg` CSS class** that outlines/recolors the currently-targeted group so you can see exactly what you're animating.
+- SVG groups, matched delays, and the `debug-svg` outline class: [svg-animation.md](svg-animation.md) (The coordinate model).
 - CSS vs JS, the collaborative tiebreaker: hovers/dropdowns → CSS; interruptible/graphical → Motion; on team codebases prefer the JS library for readability — "is a tiny bit more performance really a better payoff than someone coming in and being confused?" CSS `linear()` springs are a niche tool (static but spring-shaped — e.g. dropping a JS dependency from a library bundle).
 
 ## Why Details Matter

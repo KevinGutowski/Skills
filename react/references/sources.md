@@ -35,7 +35,7 @@ Provenance map for the `react` skill. All sources are Vercel-authored agent skil
 
 - `useTransition` / `useOptimistic` for instant-feeling UI, CSS-first animation and page-load entrances: `web-design` (web-performance), from independent talks. Its staleness note already flags React/Next.js specifics as 2024–25-era.
 - Easing, duration and reduced-motion policy that the view-transition recipes must follow: `web-design` (web-animation-design). Three upstream defaults disagree with it; listed in `react-view-transitions` (Motion values and reduced motion).
-- View Transitions as a mixed-tier performance item and interruption handling: `motion` (performance audit).
+- View Transitions as a mixed-tier performance item and interruption handling: `motion/performance-audit/index.md`.
 - Component API, variant and composition-model governance at the design-system level: `design-systems` (a neighbor, not corroboration of the specific patterns).
 
 ## Promotion rule

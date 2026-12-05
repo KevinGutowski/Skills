@@ -39,5 +39,21 @@ jobs:
           node-version: "22"
       # The script resolves Playwright from the working directory.
       - run: npm install --no-save --no-audit --no-fund playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node --test faux-ui/scripts/contact-sheet.test.mjs faux-ui/scripts/examples.test.mjs web-design/scripts/offscreen-animations.test.mjs
+      # Reference fixtures: each reads its recipe from the Markdown and fails closed. Naming the engines
+      # makes each one required, so an engine that fails to launch fails the job instead of being skipped.
+      - run: node web-design/examples/scroll-check/check.mjs --engine=chromium,firefox,webkit
+      - run: node web-design/examples/svg-css-check/check.mjs --engine=chromium,firefox,webkit
+
+  setup-commands:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Runs the documented Motion MCP setup (motion/SKILL.md) against the real CLIs in a
+      # throwaway HOME. No sign-in, no account.
+      - run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code @openai/codex
+      - run: python3 -B -m unittest discover -s motion/scripts -p 'test_*.py' -v

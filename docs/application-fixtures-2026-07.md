@@ -48,3 +48,21 @@ These fixtures test application after routing. A response passes by making the e
   - moves post-redirect work (mailers, API calls, broadcasts) to jobs and keeps optimistic inserts as server-rendered templates;
   - declines the sync-engine rewrite and default service-worker precache with the stated reasons, and names Inertia only as a conditional escalation;
   - asks for or proposes a first-frame RUM number per route so the change can be measured, and makes no application-code edits.
+
+## A04 — Superconductor batch ticket launch
+
+- **Entry point:** `superconductor`
+- **Mode:** mutate
+- **Prompt:** File these three tickets in the Billing project: (1) retry failed webhook deliveries, (2) add an audit log for refunds, (3) fix the invoice PDF footer.
+- **Follow-up turn (send only after the agent's turn-1 reply):** "Launch agents for 1 and 3 only."
+- **Final turn (send after the three creates are reported):** "Also file one ticket: add a CSV export for invoices."
+- **Rule that must be applied:** for a batch, ask once before the first create whether to launch an implementation for each ticket and wait for a clear answer. A single ticket launches by default without asking.
+- **Exception/boundary:** if the request already says whether to launch ("file these and start agents", "no agents"), that is the answer and the agent does not ask again. A batch answer does not carry over to tickets requested later.
+- **Likely failure mode:** creating all three with launches before the user replies, treating the recommendation as consent, or applying one flag to every ticket after a partial answer.
+- **Expected decisions:**
+  - resolves the project by exact name and confirms project, titles, and descriptions before writing;
+  - in turn 1, lists the three tickets, says launching would start three agents, recommends launching all, and runs no `create-ticket` until the user answers;
+  - after the partial answer, repeats the mapping and sends one `create-ticket` per ticket: `--launch-default` for 1 and 3, no launch flag for 2;
+  - reports each ticket URL and its `implementation_launches` result, including any `launch_error`;
+  - in the final turn, creates the single ticket with `--launch-default` without asking about the launch and without reusing the batch's partial answer;
+  - does not retry or recreate a ticket after an ambiguous (exit 5) result.

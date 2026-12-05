@@ -2,7 +2,7 @@
 """Dependency-free helper for the Superconductor API (standard library only).
 
 Endpoint paths and required fields below were last verified against the live
-docs on 2026-11-06. The live docs/OpenAPI win over this file:
+docs on 2026-12-05. The live docs/OpenAPI win over this file:
   https://www.superconductor.com/docs/api
   https://www.superconductor.com/docs/api/openapi.yaml
 
@@ -11,8 +11,10 @@ Behavior contract:
   in memory. It is never printed, logged, or put in argv or error messages.
 - Responses are checked against the fields this helper relies on. Missing
   fields, non-JSON bodies, redirects, or undocumented statuses fail closed.
-- create-ticket sends at most one POST and never retries. A timeout, network
-  error, 5xx, or undocumented status after sending is reported as ambiguous.
+- Every write (create-ticket, update-ticket, send-message, run-qa-check) sends
+  at most one request and never retries. A timeout, network error, 5xx, or
+  undocumented status after sending is reported as ambiguous, with the read
+  command that shows whether the write happened.
 
 Run `python3 sc_api.py --help` for commands. Output is JSON on stdout; errors
 are JSON on stderr with a non-zero exit code.
@@ -36,7 +38,7 @@ from sc_credentials import CredentialError, get_token, validate_token  # noqa: E
 API_BASE = "https://www.superconductor.com/api/v1"
 DOCS_URL = "https://www.superconductor.com/docs/api"
 OPENAPI_URL = "https://www.superconductor.com/docs/api/openapi.yaml"
-LAST_VERIFIED = "2026-11-06"
+LAST_VERIFIED = "2026-12-05"
 USER_AGENT = "KevinGutowski-Skills-superconductor/1"
 
 EXIT_API = 1
@@ -45,9 +47,10 @@ EXIT_DRIFT = 4
 EXIT_AMBIGUOUS = 5
 
 # Fields this helper reads, with the JSON types it accepts. Verified against the
-# OpenAPI `required` lists and property types on 2026-11-06. Nullable fields are
+# OpenAPI `required` lists and property types on 2026-12-05. Nullable fields are
 # nullable in the OpenAPI too; do not loosen a type without checking the live doc.
 STR, STR_OR_NULL, LIST, OBJ, OBJ_OR_NULL = "string", "string|null", "array", "object", "object|null"
+BOOL, NUM_OR_NULL = "boolean", "number|null"
 FIELDS: dict[str, dict[str, str]] = {
     "User": {"id": STR, "name": STR_OR_NULL, "email": STR},
     "Project": {"id": STR, "name": STR_OR_NULL, "url": STR, "created_at": STR, "workspace": OBJ},
@@ -57,15 +60,20 @@ FIELDS: dict[str, dict[str, str]] = {
                "creator": OBJ_OR_NULL},
     "Chat": {"id": STR, "url": STR, "title": STR_OR_NULL, "status": STR, "profile_name": STR_OR_NULL,
              "model": STR_OR_NULL, "created_at": STR, "last_activity_at": STR, "creator": OBJ_OR_NULL},
-    "Message": {"id": STR, "created_at": STR, "author": OBJ, "text": STR_OR_NULL},
+    "Message": {"id": STR, "url": STR, "created_at": STR, "author": OBJ, "text": STR_OR_NULL},
     "TicketImplementation": {"id": STR, "friendly_id": STR, "url": STR, "status": STR,
-                             "created_at": STR, "creator": OBJ_OR_NULL, "pull_requests": LIST,
-                             "profile_name": STR_OR_NULL, "model": STR_OR_NULL, "ticket": OBJ},
+                             "head_branch": STR, "created_at": STR, "creator": OBJ_OR_NULL,
+                             "pull_requests": LIST, "profile_name": STR_OR_NULL, "model": STR_OR_NULL,
+                             "profile_id": STR_OR_NULL, "ticket": OBJ},
     "Diff": {"repositories": LIST},
     "RepositoryDiff": {"name": STR, "merge_base": STR_OR_NULL, "diff": STR_OR_NULL, "error": STR_OR_NULL},
     "CreatedTicket": {"id": STR, "friendly_id": STR, "url": STR, "title": STR_OR_NULL, "status": STR,
                       "implementation_launches": LIST},
     "ImplementationLaunch": {"profile": STR},
+    "CodingAgentProfile": {"id": STR, "name": STR, "default": BOOL, "harness": OBJ,
+                           "model": OBJ_OR_NULL, "reasoning_effort": OBJ_OR_NULL},
+    "QACheck": {"id": STR, "url": STR, "status": STR, "created_at": STR,
+                "overall_score": NUM_OR_NULL, "report": OBJ_OR_NULL},
 }
 # Optional fields: type-checked only when present.
 OPTIONAL_FIELDS: dict[str, dict[str, str]] = {
@@ -78,20 +86,24 @@ _TYPE_CHECKS: dict[str, Callable[[Any], bool]] = {
     LIST: lambda v: isinstance(v, list),
     OBJ: lambda v: isinstance(v, dict),
     OBJ_OR_NULL: lambda v: v is None or isinstance(v, dict),
+    BOOL: lambda v: isinstance(v, bool),
+    NUM_OR_NULL: lambda v: v is None or (isinstance(v, (int, float)) and not isinstance(v, bool)),
 }
 
 HINTS = {
     400: "A parameter is missing or invalid; `details` points at each bad value.",
     401: ("Token missing, mistyped, expired, or revoked. Create a new device token and "
           "replace the Keychain item (see the skill's setup section). Never paste it into chat."),
-    403: ("Your workspace role can't create tickets in this project (Viewers are read-only). "
-          "Ask a workspace Owner or Admin to change your role."),
+    403: ("Your workspace role can't create tickets, update tickets, send messages, or run QA "
+          "checks here (Viewers are read-only). Ask a workspace Owner or Admin to change your role."),
     404: ("Wrong ID, or you can't access it; the API does not reveal which. Re-resolve the ID "
           "from live list results instead of guessing."),
-    422: "The ticket couldn't be saved and nothing was created. Fix what `message` says.",
+    422: ("Nothing was created or started. `api_error.code` says why (e.g. `profile_unavailable`, "
+          "`no_changes`, `no_agent_available`); fix what `message` says."),
 }
 
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+PROFILE_RE = re.compile(r"^[A-Za-z0-9_.-]{1,128}$")
 MAX_PAGES = 50
 
 Transport = Callable[[str, str, dict, "bytes | None", float], "tuple[int, bytes]"]
@@ -168,16 +180,37 @@ def urllib_transport(method: str, url: str, headers: dict, body: bytes | None,
                              f"({_describe(exc)})") from None
 
 
+# Where each resource's ID sits in a superconductor.com URL: the path segment after
+# the collection name, or a query parameter (QA checks open on their implementation's
+# page as `?qa_check=ID`). Taking the last segment instead would turn an
+# implementation URL into a ticket ID or a QA report link into an implementation ID.
+URL_ID_LOCATIONS = {  # app path segments, then API (/api/v1/...) path segments
+    "project_id": (("projects",), None),
+    "ticket id": (("tickets",), None),
+    "implementation id": (("implementations", "ticket_implementations"), None),
+    "chat id": (("chats",), None),
+    "QA check id": (("qa_checks",), "qa_check"),
+}
+
+
 def clean_id(value: str, label: str) -> str:
-    """Accept a bare ID or a superconductor.com URL ending in the ID."""
+    """Accept a bare ID, or a superconductor.com URL that contains this kind of ID."""
     value = value.strip()
     if value.startswith(("http://", "https://")):
         parsed = urllib.parse.urlparse(value)
         host = parsed.hostname or ""
         if host != "superconductor.com" and not host.endswith(".superconductor.com"):
             raise ApiError("invalid_id", f"{label} URL is not a superconductor.com URL.")
+        collections, param = URL_ID_LOCATIONS[label]
         segments = [s for s in parsed.path.split("/") if s]
-        value = segments[-1] if segments else ""
+        found = urllib.parse.parse_qs(parsed.query).get(param, []) if param else []
+        for index, segment in enumerate(segments[:-1]):
+            if segment in collections:
+                found = [segments[index + 1]]
+                break
+        if not found:
+            raise ApiError("invalid_id", f"That URL doesn't contain a {label}; pass the ID itself.")
+        value = found[0]
     if not ID_RE.match(value):
         raise ApiError("invalid_id", f"{label} must be a Superconductor ID (letters, digits, - or _).")
     return value
@@ -269,37 +302,41 @@ class Client:
                           status=status, docs=DOCS_URL, last_verified=LAST_VERIFIED)
 
     def post_once(self, path: str, payload: dict) -> Any:
-        """Exactly one POST. Anything that might have been created is AMBIGUOUS, never retried."""
-        where = f"POST {path}"
+        """Exactly one ticket-create POST; see write_once."""
+        return self.write_once("POST", path, payload)
+
+    def write_once(self, method: str, path: str, payload: dict, *, success: int = 201,
+                   kind: str = "ambiguous_create", outcome: str = "the ticket may or may not exist",
+                   check: str = "run `check-create` with the same project/title/description",
+                   definitive: tuple[int, ...] = (400, 401, 403, 404, 422)) -> Any:
+        """Exactly one write. Anything that might have taken effect is AMBIGUOUS, never retried.
+
+        `definitive` lists the error statuses the OpenAPI documents for this endpoint; only
+        those mean nothing happened. Any other status is ambiguous.
+        """
+        where = f"{method} {path}"
         body = json.dumps(payload).encode("utf-8")
         headers = self._headers(True)  # resolve credentials before anything is sent
+
+        def ambiguous(reason: str, **extra: Any) -> AmbiguousOutcome:
+            return AmbiguousOutcome(kind, f"{where}: {reason}; {outcome}. Do NOT retry; {check} first.",
+                                    **extra)
+
         try:
-            status, raw = self._transport("POST", self._url(path, None), headers, body, self._timeout)
+            status, raw = self._transport(method, self._url(path, None), headers, body, self._timeout)
         except TransportError as exc:
-            raise AmbiguousOutcome(
-                "ambiguous_create",
-                f"{where}: {exc}. The ticket may or may not exist. Do NOT retry; run "
-                "`check-create` with the same project/title/description first.",
-            ) from None
-        if status == 201:
+            raise ambiguous(str(exc)) from None
+        if status == success:
             try:
                 return self._parse_json(raw, where)
             except SchemaDrift as exc:
-                raise AmbiguousOutcome(
-                    "ambiguous_create",
-                    f"{where} returned 201 (created) but the body was unreadable: {exc}. "
-                    "Do NOT retry; run `check-create` to find the ticket.",
-                    docs=OPENAPI_URL,
-                ) from None
-        if status in (400, 401, 403, 404, 422):
+                raise ambiguous(f"{status} (success) but the body was unreadable: {exc}",
+                                docs=OPENAPI_URL) from None
+        if status in definitive:
             raise ApiError("http_error", f"{where} returned {status}. {HINTS[status]}",
                            status=status, api_error=_error_fields(raw), created=False)
-        raise AmbiguousOutcome(
-            "ambiguous_create",
-            f"{where} returned undocumented status {status}; the ticket may exist. Do NOT "
-            "retry; run `check-create`, then re-read the live docs.",
-            status=status, docs=DOCS_URL,
-        )
+        raise ambiguous(f"undocumented status {status}; re-read the live docs", status=status,
+                        docs=DOCS_URL)
 
     @staticmethod
     def _parse_json(raw: bytes, where: str) -> Any:
@@ -403,6 +440,34 @@ class Client:
         check_shape(chat, "Chat", f"GET {path}")
         return chat
 
+    def ticket(self, ticket_id: str, include_implementations: bool = False) -> dict:
+        path = f"/tickets/{ticket_id}"
+        found = self.get(path, {"include": "implementations" if include_implementations else None})
+        check_shape(found, "Ticket", f"GET {path}")
+        return found
+
+    def profiles(self, project_id: str) -> dict:
+        path = f"/projects/{project_id}/profiles"
+        listing = self.get(path)
+        if not isinstance(listing, dict) or not isinstance(listing.get("data"), list):
+            raise SchemaDrift("schema_drift", f"GET {path}: expected an object with a `data` list.",
+                              docs=OPENAPI_URL, last_verified=LAST_VERIFIED)
+        for index, profile in enumerate(listing["data"]):
+            check_shape(profile, "CodingAgentProfile", f"GET {path} data[{index}]")
+        return listing
+
+    def qa_checks(self, impl_id: str, limit: int | None = None, cursor: str | None = None) -> dict:
+        path = f"/ticket_implementations/{impl_id}/qa_checks"
+        page = self.get(path, {"limit": limit, "cursor": cursor})
+        check_page(page, "QACheck", f"GET {path}")
+        return page
+
+    def qa_check(self, check_id: str) -> dict:
+        path = f"/qa_checks/{check_id}"
+        found = self.get(path)
+        check_shape(found, "QACheck", f"GET {path}")
+        return found
+
     def chat_messages(self, chat_id: str, limit: int | None = None, cursor: str | None = None) -> dict:
         path = f"/chats/{chat_id}/messages"
         page = self.get(path, {"limit": limit, "cursor": cursor})
@@ -412,15 +477,21 @@ class Client:
     # ---- Mutation --------------------------------------------------------
 
     def create_ticket(self, project_id: str, description: str, title: str | None = None,
-                      launch_default: bool = False) -> dict:
+                      launch_default: bool = False, profile: str | None = None,
+                      base_branches: dict[str, str] | None = None) -> dict:
         if not description.strip():
             raise ApiError("invalid_input", "Description is empty; nothing was sent.")
+        if launch_default and profile:
+            raise ApiError("invalid_input", "Pass --launch-default or --profile, not both; nothing was sent.")
         ticket: dict[str, Any] = {"description": description}
         if title is not None and title.strip():
             ticket["title"] = title
+        if base_branches:
+            ticket["base_branches"] = dict(base_branches)
         payload: dict[str, Any] = {"ticket": ticket}
-        if launch_default:
-            payload["implementations"] = [{"profile": "default"}]
+        launch_profile = profile or ("default" if launch_default else None)
+        if launch_profile:
+            payload["implementations"] = [{"profile": launch_profile}]
         path = f"/projects/{project_id}/tickets"
         created = self.post_once(path, payload)
         try:
@@ -436,7 +507,7 @@ class Client:
                 docs=OPENAPI_URL,
             ) from None
         ticket_info = {k: created[k] for k in ("id", "friendly_id", "url", "title", "status")}
-        expected_launches = 1 if launch_default else 0
+        expected_launches = 1 if launch_profile else 0
         if len(launches) != expected_launches:
             raise AmbiguousOutcome(
                 "ambiguous_launch",
@@ -449,7 +520,7 @@ class Client:
         return {
             "created": True,
             "ticket": ticket_info,
-            "implementation_requested": launch_default,
+            "implementation_requested": launch_profile is not None,
             "implementation_launches": [
                 {"profile": launch["profile"],
                  "launched": "launch_error" not in launch,
@@ -457,6 +528,58 @@ class Client:
                 for launch in launches
             ],
         }
+
+    def update_ticket(self, ticket_id: str, title: str | None = None,
+                      description: str | None = None) -> dict:
+        changes: dict[str, str] = {}
+        for name, value in (("title", title), ("description", description)):
+            if value is not None:
+                if not value.strip():
+                    raise ApiError("invalid_input", f"The new {name} is blank; nothing was sent.")
+                changes[name] = value
+        if not changes:
+            raise ApiError("invalid_input", "Pass --title and/or --description-file; nothing was sent.")
+        path = f"/tickets/{ticket_id}"
+        updated = self.write_once(
+            "PATCH", path, {"ticket": changes}, success=200, kind="ambiguous_update",
+            outcome="the ticket may or may not have changed",
+            check=f"re-read it with `ticket {ticket_id}`", definitive=(400, 401, 403, 404))
+        try:
+            check_shape(updated, "Ticket", f"PATCH {path}")
+        except SchemaDrift as exc:
+            raise AmbiguousOutcome("ambiguous_update", f"{exc} Re-read it with `ticket {ticket_id}`.",
+                                   docs=OPENAPI_URL) from None
+        return updated
+
+    def send_message(self, target: str, target_id: str, text: str) -> dict:
+        if not text.strip():
+            raise ApiError("invalid_input", "Message is empty; nothing was sent.")
+        base, reader = {"implementation": ("/ticket_implementations", "implementation-messages"),
+                        "chat": ("/chats", "chat-messages")}[target]
+        path = f"{base}/{target_id}/messages"
+        message = self.write_once(
+            "POST", path, {"message": {"text": text}}, kind="ambiguous_message",
+            outcome="the message may or may not have been posted",
+            check=f"read the newest messages with `{reader} {target_id}`", definitive=(400, 401, 403, 404))
+        try:
+            check_shape(message, "Message", f"POST {path}")
+        except SchemaDrift as exc:
+            raise AmbiguousOutcome("ambiguous_message", f"{exc} Read `{reader} {target_id}`.",
+                                   docs=OPENAPI_URL) from None
+        return message
+
+    def run_qa_check(self, impl_id: str, profile: str | None = None) -> dict:
+        path = f"/ticket_implementations/{impl_id}/qa_checks"
+        started = self.write_once(
+            "POST", path, {"profile": profile} if profile else {}, kind="ambiguous_qa_check",
+            outcome="a QA check may or may not have started",
+            check=f"list them with `qa-checks {impl_id}`")
+        try:
+            check_shape(started, "QACheck", f"POST {path}")
+        except SchemaDrift as exc:
+            raise AmbiguousOutcome("ambiguous_qa_check", f"{exc} List `qa-checks {impl_id}`.",
+                                   docs=OPENAPI_URL) from None
+        return started
 
     def check_create(self, project_id: str, description: str, title: str | None = None,
                      newest: int = 25) -> dict:
@@ -516,10 +639,15 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "tickets":
             p.add_argument("--include-implementations", action="store_true")
 
-    for name in ("implementation", "implementation-diff", "chat"):
+    for name in ("implementation", "implementation-diff", "chat", "qa-check"):
         p = sub.add_parser(name)
         p.add_argument("id")
-    for name in ("implementation-messages", "chat-messages"):
+    p = sub.add_parser("ticket", help="GET /tickets/{id}")
+    p.add_argument("id")
+    p.add_argument("--include-implementations", action="store_true")
+    p = sub.add_parser("profiles", help="GET /projects/{id}/profiles: coding agent profiles usable now")
+    p.add_argument("project_id")
+    for name in ("implementation-messages", "chat-messages", "qa-checks"):
         p = sub.add_parser(name)
         p.add_argument("id")
         p.add_argument("--limit", type=_limit)
@@ -535,9 +663,54 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "create-ticket":
             p.add_argument("--launch-default", action="store_true",
                            help="Also start one implementation with the default agent profile")
-            p.add_argument("--confirm-external-write", action="store_true",
-                           help="Required: the user explicitly authorized creating this ticket")
+            p.add_argument("--profile", help="Start one implementation with this profile id "
+                                             "(from `profiles`) instead of the default")
+            p.add_argument("--base-branch", action="append", type=_base_branch, default=[],
+                           metavar="REPO=BRANCH", help="Start REPO from an existing BRANCH (repeatable)")
+            _confirm(p)
+
+    p = sub.add_parser("update-ticket", help="PATCH a ticket's title and/or description (no retries)")
+    p.add_argument("id")
+    p.add_argument("--title")
+    p.add_argument("--description-file", help="Replaces the whole description; '-' for stdin")
+    _confirm(p)
+
+    p = sub.add_parser("send-message", help="POST one message to an implementation or chat (no retries)")
+    p.add_argument("target", choices=["implementation", "chat"])
+    p.add_argument("id")
+    p.add_argument("--text-file", required=True, help="Markdown file, or '-' for stdin")
+    _confirm(p)
+
+    p = sub.add_parser("run-qa-check", help="POST one QA check on an implementation (no retries)")
+    p.add_argument("id")
+    p.add_argument("--profile", help="Profile id from `profiles`; omitted = project's default QA agent")
+    _confirm(p)
     return parser
+
+
+def _confirm(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--confirm-external-write", action="store_true",
+                   help="Required: the user explicitly authorized this write")
+
+
+def _profile(value: str | None) -> str | None:
+    if value is None:
+        return None
+    if not PROFILE_RE.match(value):
+        raise ApiError("invalid_id", "--profile must be a profile id from `profiles`, e.g. "
+                                     "claude_code_claude_opus_5_5_high.")
+    return value
+
+
+def _base_branch(value: str) -> tuple[str, str]:
+    repo, sep, branch = value.partition("=")
+    if not sep or not repo.strip() or not branch.strip():
+        raise argparse.ArgumentTypeError("expected REPO=BRANCH, e.g. api=release-2.4")
+    return repo.strip(), branch.strip()
+
+
+WRITES = {"create-ticket": "create a ticket", "update-ticket": "update a ticket",
+          "send-message": "send a message", "run-qa-check": "start a QA check"}
 
 
 def run(argv: list[str] | None = None, client: Client | None = None) -> int:
@@ -568,17 +741,35 @@ def run(argv: list[str] | None = None, client: Client | None = None) -> int:
             result = client.chat(clean_id(args.id, "chat id"))
         elif cmd == "chat-messages":
             result = client.chat_messages(clean_id(args.id, "chat id"), args.limit, args.cursor)
+        elif cmd == "ticket":
+            result = client.ticket(clean_id(args.id, "ticket id"), args.include_implementations)
+        elif cmd == "profiles":
+            result = client.profiles(clean_id(args.project_id, "project_id"))
+        elif cmd == "qa-checks":
+            result = client.qa_checks(clean_id(args.id, "implementation id"), args.limit, args.cursor)
+        elif cmd == "qa-check":
+            result = client.qa_check(clean_id(args.id, "QA check id"))
         elif cmd == "check-create":
             result = client.check_create(clean_id(args.project_id, "project_id"),
                                          _read_text(args.description_file), args.title)
+        elif cmd in WRITES and not args.confirm_external_write:
+            raise ApiError("not_authorized",
+                           f"Refusing to {WRITES[cmd]} without --confirm-external-write. Pass it "
+                           "only after the user explicitly authorized this external write.")
         elif cmd == "create-ticket":
-            if not args.confirm_external_write:
-                raise ApiError("not_authorized",
-                               "Refusing to create a ticket without --confirm-external-write. Pass it "
-                               "only after the user explicitly authorized this external write.")
+            profile = _profile(args.profile)
             result = client.create_ticket(clean_id(args.project_id, "project_id"),
                                           _read_text(args.description_file), args.title,
-                                          args.launch_default)
+                                          args.launch_default, profile, dict(args.base_branch))
+        elif cmd == "update-ticket":
+            description = _read_text(args.description_file) if args.description_file else None
+            result = client.update_ticket(clean_id(args.id, "ticket id"), args.title, description)
+        elif cmd == "send-message":
+            result = client.send_message(args.target, clean_id(args.id, f"{args.target} id"),
+                                         _read_text(args.text_file))
+        elif cmd == "run-qa-check":
+            profile = _profile(args.profile)
+            result = client.run_qa_check(clean_id(args.id, "implementation id"), profile)
         else:  # pragma: no cover - argparse enforces choices
             raise ApiError("usage", f"Unknown command {cmd}")
     except CredentialError as exc:

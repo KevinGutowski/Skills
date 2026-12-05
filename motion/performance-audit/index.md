@@ -8,6 +8,17 @@
 - Library-specific notes
 
 
+> **Current route (library note, 2026-12, not part of the upstream kit):** this file is a frozen mid-2026 copy of the MotionScore methodology, kept for reference. Motion now serves the maintained methodology, and the Performance Doctor report card with a Fix button per finding, to Motion+ members only (kit 8.0.0, 2026-11-28).
+>
+> - **Which method to follow** is decided in the skill's router: [../SKILL.md](../SKILL.md) → "How these files relate to Motion's MCP server". In short, the served methodology when it can be read, this file otherwise; static grades from this file are labeled as a mid-2026 copy.
+> - **Setup for the served methodology** is in the same file → "MCP servers and Motion+". It connects the hosted Motion+ server directly rather than through `npx motion-ai`, which would delete this folder.
+> - **With the served methodology,** report through `open-performance-report` and `update-performance-report` when those tools are listed.
+> - **Runtime audits** need no account for local runs (`motionscore` 0.2.2 README; only uploading results needs a token). The CLI grades with its own engine and does not print its version, and a bare `npx motionscore` can run an older cached copy, so pin it and print the version that ran. Report that version with the grade. The mid-2026 label applies only to static grades from this file. Set `url` to the page:
+>
+>   `url=http://localhost:3000; v=$(npm view motionscore version) && echo "motionscore $v" && npx -y "motionscore@$v" "$url" --agent`
+>
+> Free performance guidance without grades: `web-design` (web-animation-design → animation-performance). This file's tier tables carry the library's own Motion 14.2 version gate (below).
+
 Use the procedure in this skill to find & fix animation performance issues either by analysing code or, if requested, runtime profiling.
 
 1. Audit: Classify every animation by its render-pipeline cost. Identify fixes and upgrade paths.
@@ -56,6 +67,8 @@ If the prompt contains a URL (eg `http://localhost:3000`, `myhomepage.com`, `loc
 ```
 npx motionscore <url> --agent
 ```
+
+> **Library note (2026-12, not part of the upstream text):** use the pinned command from the note at the top of this file instead of the bare `npx motionscore` above or in the paragraph before it, and report the version it prints with the grade.
 
 `--agent` runs a local Puppeteer audit and returns a report keyed by selector with library hints and grep targets. Use it when the user asks to audit "the homepage", "this page" (if you know the dev server URL), or any specific URL.
 

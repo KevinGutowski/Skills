@@ -347,6 +347,149 @@ class HardeningTests(unittest.TestCase):
             self.assertEqual(len(transport.calls), 1)
 
 
+PROFILE = {"id": "claude_code_claude_opus_5_5_high", "name": "Claude Code - Opus 5.5 (High)",
+           "default": True, "harness": {"id": "claude_code", "name": "Claude Code"},
+           "model": {"id": "claude-opus-5-5", "name": "Opus 5.5"},
+           "reasoning_effort": {"id": "high", "name": "High"}}
+QA_URL = ("https://www.superconductor.com/tickets/T1/implementations/I1"
+          "?pane=diff&qa_check=Qm7HcT2vLp9X&tab=qa_check")
+QA = {"id": "Qm7HcT2vLp9X", "url": QA_URL,
+      "status": "idle", "created_at": "2026-11-15T18:04:51Z", "overall_score": None, "complete": None,
+      "report": None}
+MESSAGE = {"id": "Rk3", "url": "https://www.superconductor.com/tickets/T1/implementations/I1?message_id=Rk3",
+           "created_at": "2026-11-10T17:42:08Z", "author": {"type": "user", "name": "Ada"},
+           "text": "Rerun the tests."}
+API = "https://www.superconductor.com/api/v1"
+
+
+class NewEndpointTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.text_path = Path(self.tmp.name) / "text.md"
+        self.text_path.write_text("Rerun the tests.", encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_ticket_profiles_and_qa_reads(self):
+        transport = StubTransport((200, dict(ticket("T1", "A", "d"), implementations=[])),
+                                  (200, {"data": [PROFILE]}),
+                                  (200, {"data": [dict(QA, status="pending_user", overall_score=4.5,
+                                                       report={"summary": "ok"})], "next_cursor": None}),
+                                  (200, QA))
+        for argv in (["ticket", "https://www.superconductor.com/tickets/T1", "--include-implementations"],
+                     ["profiles", "P1"], ["qa-checks", "I1", "--limit", "5"], ["qa-check", QA_URL]):
+            code, _, err = run_cli(argv, transport)
+            self.assertEqual(code, 0, err)
+        self.assertEqual([c["url"] for c in transport.calls], [
+            f"{API}/tickets/T1?include=implementations", f"{API}/projects/P1/profiles",
+            f"{API}/ticket_implementations/I1/qa_checks?limit=5", f"{API}/qa_checks/Qm7HcT2vLp9X"])
+        self.assertTrue(all(c["method"] == "GET" for c in transport.calls))
+
+    def test_new_shapes_fail_closed(self):
+        for argv, body in ((["profiles", "P1"], {"data": [dict(PROFILE, default="yes")]}),
+                           (["profiles", "P1"], [PROFILE]),
+                           (["qa-check", "Q1"], dict(QA, overall_score=True))):
+            code, out, _ = run_cli(argv, StubTransport((200, body)))
+            self.assertEqual((code, out), (sc_api.EXIT_DRIFT, ""), argv)
+
+    def test_create_with_profile_and_base_branches(self):
+        created = dict(CREATED, implementation_launches=[{"profile": PROFILE["id"]}])
+        transport = StubTransport((201, created))
+        code, out, err = run_cli(["create-ticket", "P1", "--description-file", str(self.text_path),
+                                  "--profile", PROFILE["id"], "--base-branch", "api=release-2.4",
+                                  "--base-branch", "web=feature/x", "--confirm-external-write"], transport)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(transport.calls[0]["body"], {
+            "ticket": {"description": "Rerun the tests.",
+                       "base_branches": {"api": "release-2.4", "web": "feature/x"}},
+            "implementations": [{"profile": PROFILE["id"]}]})
+        self.assertTrue(json.loads(out)["implementation_requested"])
+
+    def test_create_rejects_conflicting_or_malformed_launch_options(self):
+        base = ["create-ticket", "P1", "--description-file", str(self.text_path), "--confirm-external-write"]
+        transport = StubTransport()
+        code, _, err = run_cli(base + ["--launch-default", "--profile", PROFILE["id"]], transport)
+        self.assertEqual((code, json.loads(err)["error"]["kind"]), (sc_api.EXIT_API, "invalid_input"))
+        code, _, err = run_cli(base + ["--profile", "bad profile"], transport)
+        self.assertEqual((code, json.loads(err)["error"]["kind"]), (sc_api.EXIT_API, "invalid_id"))
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            run_cli(base + ["--base-branch", "release-2.4"], transport)
+        self.assertEqual(transport.calls, [])
+
+    def test_every_write_requires_confirmation(self):
+        transport = StubTransport()
+        for argv in (["update-ticket", "T1", "--title", "New"],
+                     ["send-message", "chat", "C1", "--text-file", str(self.text_path)],
+                     ["run-qa-check", "I1"]):
+            code, _, err = run_cli(argv, transport)
+            self.assertEqual((code, json.loads(err)["error"]["kind"]), (sc_api.EXIT_API, "not_authorized"))
+        self.assertEqual(transport.calls, [])
+
+    def test_update_ticket_patches_only_given_fields(self):
+        transport = StubTransport((200, ticket("T1", "New", "d")))
+        code, _, err = run_cli(["update-ticket", "T1", "--title", "New", "--confirm-external-write"], transport)
+        self.assertEqual(code, 0, err)
+        self.assertEqual((transport.calls[0]["method"], transport.calls[0]["url"], transport.calls[0]["body"]),
+                         ("PATCH", f"{API}/tickets/T1", {"ticket": {"title": "New"}}))
+        code, _, err = run_cli(["update-ticket", "T1", "--title", " ", "--confirm-external-write"], transport)
+        self.assertEqual((code, json.loads(err)["error"]["kind"]), (sc_api.EXIT_API, "invalid_input"))
+        code, _, _ = run_cli(["update-ticket", "T1", "--confirm-external-write"], transport)
+        self.assertEqual(code, sc_api.EXIT_API)
+        self.assertEqual(len(transport.calls), 1)
+
+    def test_send_message_to_implementation_and_chat(self):
+        transport = StubTransport((201, MESSAGE), (201, MESSAGE))
+        for target, path in (("implementation", "ticket_implementations/I1"), ("chat", "chats/I1")):
+            code, out, err = run_cli(["send-message", target, "I1", "--text-file", str(self.text_path),
+                                      "--confirm-external-write"], transport)
+            self.assertEqual(code, 0, err)
+            self.assertEqual(transport.calls[-1]["url"], f"{API}/{path}/messages")
+            self.assertEqual(transport.calls[-1]["body"], {"message": {"text": "Rerun the tests."}})
+            self.assertEqual(json.loads(out)["url"], MESSAGE["url"])
+
+    def test_run_qa_check_body_and_definitive_422(self):
+        transport = StubTransport((201, QA), (201, QA),
+                                  (422, {"error": {"code": "no_changes", "message": "No changes"}}))
+        argv = ["run-qa-check", "I1", "--confirm-external-write"]
+        self.assertEqual(run_cli(argv, transport)[0], 0)
+        self.assertEqual(run_cli(argv + ["--profile", PROFILE["id"]], transport)[0], 0)
+        self.assertEqual([c["body"] for c in transport.calls[:2]], [{}, {"profile": PROFILE["id"]}])
+        code, _, err = run_cli(argv, transport)
+        error = json.loads(err)["error"]
+        self.assertEqual((code, error["api_error"]["code"], error["created"]),
+                         (sc_api.EXIT_API, "no_changes", False))
+
+    def test_undocumented_422_is_ambiguous_for_update_and_message(self):
+        for argv in (["update-ticket", "T1", "--title", "New"],
+                     ["send-message", "chat", "C1", "--text-file", str(self.text_path)]):
+            transport = StubTransport((422, {"error": {"code": "x", "message": "x"}}))
+            code, _, err = run_cli(argv + ["--confirm-external-write"], transport)
+            self.assertEqual(code, sc_api.EXIT_AMBIGUOUS, argv)
+            self.assertNotIn("created", json.loads(err)["error"])
+            self.assertEqual(len(transport.calls), 1)
+
+    def test_ambiguous_writes_never_retry_and_name_the_check(self):
+        cases = (
+            (["update-ticket", "T1", "--title", "New"], "ambiguous_update", "`ticket T1`"),
+            (["send-message", "implementation", "I1", "--text-file", str(self.text_path)],
+             "ambiguous_message", "`implementation-messages I1`"),
+            (["send-message", "chat", "C1", "--text-file", str(self.text_path)],
+             "ambiguous_message", "`chat-messages C1`"),
+            (["run-qa-check", "I1"], "ambiguous_qa_check", "`qa-checks I1`"),
+        )
+        for argv, kind, check in cases:
+            for reply in (sc_api.TransportError("TimeoutError: timed out"), (502, b"bad gateway"),
+                          (201 if argv[0] != "update-ticket" else 200, {"id": "x"})):
+                transport = StubTransport(reply, (201, MESSAGE))
+                code, out, err = run_cli(argv + ["--confirm-external-write"], transport)
+                self.assertEqual((code, out), (sc_api.EXIT_AMBIGUOUS, ""), (argv, reply))
+                error = json.loads(err)["error"]
+                self.assertEqual(error["kind"], kind)
+                self.assertIn(check, error["message"])
+                self.assertEqual(len(transport.calls), 1)
+
+
 class _TruncatingHandler(http.server.BaseHTTPRequestHandler):
     """Promises more body bytes than it sends, so the client sees IncompleteRead."""
 
@@ -405,6 +548,24 @@ class RealUrllibBoundaryTests(unittest.TestCase):
 class RedirectTests(unittest.TestCase):
     def test_redirects_are_not_followed(self):
         self.assertIsNone(sc_api._NoRedirect().redirect_request(None, None, 302, "", {}, "https://evil.example"))
+
+    def test_url_ids_come_from_the_matching_resource(self):
+        impl_url = "https://www.superconductor.com/tickets/T1/implementations/I1?message_id=M9&pane=chat"
+        cases = ((impl_url, "ticket id", "T1"), (impl_url, "implementation id", "I1"),
+                 (QA_URL, "QA check id", "Qm7HcT2vLp9X"), (QA_URL, "implementation id", "I1"),
+                 ("https://www.superconductor.com/projects/P1/chats/C1", "chat id", "C1"),
+                 ("https://www.superconductor.com/projects/P1/chats/C1", "project_id", "P1"),
+                 ("Qm7HcT2vLp9X", "QA check id", "Qm7HcT2vLp9X"),
+                 (f"{API}/ticket_implementations/I1", "implementation id", "I1"),
+                 (f"{API}/ticket_implementations/I1/qa_checks", "implementation id", "I1"),
+                 (f"{API}/qa_checks/Qm7HcT2vLp9X", "QA check id", "Qm7HcT2vLp9X"),
+                 (f"{API}/projects/P1/tickets", "project_id", "P1"))
+        for value, label, expected in cases:
+            self.assertEqual(sc_api.clean_id(value, label), expected, (value, label))
+        for value, label in ((impl_url, "QA check id"), (impl_url, "chat id"),
+                             ("https://www.superconductor.com/tickets/", "ticket id")):
+            with self.assertRaises(sc_api.ApiError):
+                sc_api.clean_id(value, label)
 
     def test_bad_ids_rejected(self):
         for bad in ["../user", "https://evil.example/projects/P1", "a/b", ""]:
