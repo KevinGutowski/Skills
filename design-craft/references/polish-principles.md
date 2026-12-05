@@ -120,7 +120,7 @@ Always specify exact properties: `transition-property: scale, opacity`. Tailwind
 
 ### 15. Use `will-change` Sparingly
 
-Only for `transform`, `opacity`, `filter` — properties the GPU can composite. Never use `will-change: all`. Only add when you notice first-frame stutter, or when an element randomly shifts by 1–2px mid-animation (especially Safari on iOS) — the jitter is the trigger, not a hunch. See [performance.md](performance.md) → When to Skip.
+Only for `transform`, `opacity`, `filter` — properties the GPU can composite. Never use `will-change: all`. Only add when you notice first-frame stutter, or when an element randomly shifts by 1–2px mid-animation (especially Safari on iOS) — the jitter is the trigger, not a hunch. Exception: a transform written from JavaScript every frame gets `will-change: transform` up front, never `translateZ(0)`. Exception: when many elements also animate a shadow, radius, or color while the main thread is free, leave them without a layer. If the main thread will be busy, run the transform as its own CSS or WAAPI animation instead, not in the same keyframes as the paint; `will-change` on a JavaScript loop does not keep it moving. The `will-change` Motion sets on its own layout animations stays. See [performance.md](performance.md) → When to Skip and When It Is the Default.
 
 ### 16. Minimum Hit Area
 
@@ -189,6 +189,7 @@ Two-stop linear gradients leave a visible edge where they start and stop — esp
 | Frequently opened menu animates in every time | Skip the enter animation; animate only the close (exit-only) |
 | Colors tween at different speeds when toggling dark mode | Disable all transitions for the duration of the theme switch |
 | Element jitters 1–2px while animating (Safari iOS) | `will-change: transform` on that element |
+| JS loop moves an element with `transform`, or `translateZ(0)` used to force a layer | `will-change: transform` on the moving element instead (exception in §15) |
 | White strip on overscroll of a dark page (Safari) | Paint the canvas: `html { background-color: var(--background) }`, same token as the app, per theme |
 | Grain overlay tanks scroll FPS on a hero | Live `feTurbulence` only on small surfaces; tile a 200px SVG data-URI for large or moving ones |
 | Sheet or menu jumps to fully open before closing when toggled twice quickly | It runs on keyframes; move the toggle to a transition (or spring) so it turns around from where it is |

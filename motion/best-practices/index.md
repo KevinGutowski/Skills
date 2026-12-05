@@ -65,6 +65,8 @@ When animating with CSS `animation` or Motion via `transform`, this is unnecessa
 
 > **Library note (2026-11, not part of the upstream kit):** on Motion 14.2+ accelerated shorthands fall under the same "unnecessary" case. For hand-written CSS, `web-design` (web-animation-design)'s animation-performance member takes a stricter observe-first position (add `will-change` only after seeing a 1px shift or measuring drops); the two positions are recorded there as scoped schools.
 
+> **Library note (2026-12, not part of the upstream kit):** two additions from Motion's Performance Lab (Matt Perry, 2026-12-04), which also measured why the rule above matters: a transform written from the main thread gets no layer on its own, and a Chrome layout animation without one used about 9x the GPU time. Use `will-change`, not `translateZ(0)`, which Chrome re-rasterizes at every fractional position. When many elements also animate `boxShadow`, `borderRadius` or a color while the main thread is free, leave them without a layer. If the main thread will be busy, run the transform as its own browser animation (CSS, or Motion's `transform` string), not in the same keyframes as the paint; `will-change` on a JavaScript-driven animation does not keep it moving. The `will-change` Motion sets on its own layout animations stays. Measurements: `web-design` (web-animation-design → animation-performance, Layers and `will-change`).
+
 ### Design
 
 In general, prefer physics-based springs for physical motion such as `x`, `rotate` etc. Especially when it could be interrupted.

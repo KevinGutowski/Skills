@@ -102,6 +102,10 @@ Interface Cheat Sheet on Krehel's design-engineering magazine site (https://inte
 - `pointer-events: none` on decorative layers → polish-principles §16 + Common Mistakes.
 - Color, typography, accessibility, layout, and writing rules → `web-design` (oklch-skill Token discipline; web-typography → opentype-and-micro §13; web-accessibility §4/§6; form-design §2/§4; web-layout-design safe areas) and `ux-writing` (ui-voice-and-tone). Ledger: `docs/mining-ledger.md` 2026-09-18.
 
+## Matt Perry — Motion Performance Lab
+
+"The surprising findings of Motion Performance Lab" (motion.dev magazine, 2026-12-04). Owned by `web-design` (web-animation-design → animation-performance), which carries the numbers and the headless Chromium re-run; only the `will-change` deltas were reconciled here: JS-driven transforms get it up front, `translateZ(0)` is not a substitute in Chrome, no layer on an element whose paint animates → [performance.md](performance.md) When It Is the Default, polish-principles §15, [emil-kowalski.md](emil-kowalski.md) Performance Rules. Ledger: `docs/mining-ledger.md` 2026-12-05.
+
 ## Marek Minor (Minor Adventures)
 
 - *"The making of Cursor's icons"* (minoradventures.co/blog/the-making-of-cursors-icons, Jul 2026) — icon-craft depth notes in [field-notes.md](field-notes.md): exploration volume (156 hamburger attempts), 0.25px felt differences, eye-decides/number-records, true-size device review, below-noticing corrections. The icon-system method itself is folded to `design-systems` (icon-systems).
