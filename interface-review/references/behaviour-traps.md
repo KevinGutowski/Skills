@@ -116,7 +116,7 @@ Error timing (first on blur or submit, then live), error linkage (`aria-invalid`
 | `menu-diagonal` | A submenu closes on a diagonal pointer path | A short delay or a safe triangle |
 | `tooltip-essential`, `tooltip-disabled-trigger` | Information only a tooltip holds, including why a button is disabled | Put the text on the page; keep the button focusable with `aria-disabled` |
 | `tooltip-interactive` | A link inside a hover tooltip | Anything clickable is a popover |
-| `toast-errors` | An error that needs action shown only in a timed toast | Persist until closed or acted on |
+| `toast-errors` | An error that needs action shown only in a timed toast | Persist until closed or acted on, or pair a short toast with a persistent surface that holds the recovery step (Vercel Geist) |
 | `toast-timer` | The timer keeps running under the pointer or in a hidden tab | Pause on hover, focus, and hidden |
 | `live-region-double` | Two layers announce one message | One announcing layer |
 

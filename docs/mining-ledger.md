@@ -1025,3 +1025,28 @@ Ticket: "we got this covered in our empty state skills right?" Mostly yes; one f
   - Scoped conflicts → Depth: Buzuk's set is a second isometric example. coverage-gaps: two local drawings, neither accepted in a product yet.
 - **Skipped:** "Invite the people you work with" has six words, past Dukkon's five-word cap. It is one example and not a reason to change the cap. The plug-and-socket drawing itself is the "object as a sign for an idea" fault in this style; the example's don't panel shows it.
 - **Descriptions:** none changed, so no routing probes.
+
+## 2026-12-02 — John Phamous (Vercel), dashboard toast rewrite (x.com/johnphamous/status/2128191222561067359)
+
+Ticket: "a great example to fold in / help give an example of an existing skill." Folded as a worked example in `ux-writing`, then reworked on 2026-12-04 after QA review.
+
+- **Manifest.**
+  - Post text (syndication JSON and `api.fxtwitter.com`, read in full). It reports that every toast in the Vercel dashboard was updated, 4 bugs showing the wrong message were fixed, toasts that could take them got next steps and undo buttons, and 438 messages were made shorter and clearer.
+  - One 2917×1641 image (read): six rows of the audit table, with the columns *Scenario and source* (Error or Success, the file that fires it, and "Before source · After source" links), *Before*, and *After*. The source links are not in the post and were not followed.
+  - No quoted post, linked page, or replies (0 at read time).
+  - Added on review: Vercel's Geist Toast page (https://vercel.com/geist/toast; `.md` and HTML fetched 2026-12-04; Best Practices read in full, code examples skimmed), and Sonner `src/state.ts` at `8e4662b` (method names only).
+- **Density:** MEDIUM. Most rows show rules `error-messages` already had. New material: the call-site inventory, a partial-success error, a variable put behind a label, and Geist's published toast standard (form, periods, Couldn't vs Failed to, Undo, persistence).
+- **Folded:**
+  - `ux-writing` (error-messages):
+    - New section, "Worked example: auditing every toast in a product". It holds the inventory method with its blind spots, all six rows, the Geist standard, Couldn't vs Failed to, and Undo and persistence.
+    - The Blame-shifting *we* rule now names subjectless toasts as a second school.
+    - Two checklist lines: does the message fire only when its condition is true, and does a sentence with a variable read for every value.
+  - `ux-writing` (ui-voice-and-tone): one line on completion toasts.
+  - `ux-writing` (SKILL.md): the error-messages route mentions the toast audit.
+  - `interface-review` (behaviour-traps): `toast-errors` gained Geist's second fix, a short toast paired with a persistent row.
+- **Review round (2026-12-04).** QA found four problems, in three classes:
+  - *Instrument.* The inventory searched for `toast.error(` and `toast.success(` only. That misses plain `toast()`, promise messages, wrappers, and Geist's own `toasts.*` calls. It now finds entry points first, records one row per message, and lists what a search cannot see.
+  - *Vendor fact not checked at the primary source.* The first pass inferred the pattern from six rows and called the period rule "not a stated Vercel standard". Geist publishes it. The first pass also invented a register split ("operator dashboard vs consumer") and described "Failed to cancel deployment" as object-first. Geist's actual split is who failed: "Couldn't" for user-state errors, "Failed to" for system errors. Every rule in the section is now checked against Geist or marked as the audit's.
+  - *Folded beside, not into.* The new register text contradicted the older *we* rule, which still read as unconditional; the exception now sits on that rule. The Undo and persistence lines lost their qualifiers (only where rollback is safe; only when the toast is the error's only surface); both are back. "Found by the copy pass" stated an inference as fact; it is now marked as one.
+- **Not folded:** Geist's polite live region (already in `interface-review` (code-pass-checklist)), no primary navigation inside a toast, and one toast at the end of an async flow. These are behavior rules outside a copy audit; add them to `interface-review` if a review needs them.
+- **Descriptions:** none changed, so no routing probes.

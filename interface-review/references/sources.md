@@ -1,5 +1,9 @@
 # Sources
 
+## Vercel Geist Toast
+
+- https://vercel.com/geist/toast, Best Practices (unversioned, read 2026-12-04). Used only for the second fix on `toast-errors` in `behaviour-traps.md`: a short toast paired with a persistent row that holds the recovery step. The copy rules on that page belong to `ux-writing` (error-messages).
+
 ## Jakub Krehel skills
 
 - Repository: https://github.com/jakubkrehel/skills

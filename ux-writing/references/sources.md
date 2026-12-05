@@ -24,6 +24,9 @@ Use this as provenance for the `ux-writing` router and its references. It is not
 - Lidwell, Holden, and Butler, *Universal Principles of Design* — slips vs mistakes, accident prevention, and design-error framing.
 - Apple WWDC 2017 session 813, "Writing Great Alerts" — alert necessity, title/message/button jobs, and ambiguity checks. Session is treated as archived/lost-session material.
 - Paul Stamatiou, "Crypto design challenges" (2021) — cost-of-failure visibility for high-stakes transaction errors.
+- John Phamous (Vercel), "we updated all toasts across the vercel dashboard", https://x.com/johnphamous/status/2128191222561067359 (2026-12-02): post text and its one image (six before/after rows of the audit table) → the toast-audit worked example in `error-messages.md`.
+- Vercel, Geist Toast, Best Practices (https://vercel.com/geist/toast, unversioned, read 2026-12-04): the published toast standard the audit's rewrites match. Content and Behavior rules → `error-messages.md` (toast worked example; the Blame-shifting exception for subjectless toasts) and the completion-toast line in `ui-voice-and-tone.md`. The persistence rule also went to `interface-review` (behaviour-traps, `toast-errors`). Not folded: polite live region (already in `interface-review` (code-pass-checklist)), no primary navigation in a toast, one toast at the end of an async flow.
+- Sonner `src/state.ts` (https://github.com/emilkowalski/sonner rev `8e4662b`, read 2026-12-04): toast method names for the inventory step. Ledger for all three: `docs/mining-ledger.md` (2026-12-02).
 
 ## Naming And Labels
 
