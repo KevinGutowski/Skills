@@ -39,7 +39,9 @@ const para = md.split('\n').find((l) => l.startsWith('**Hide with script'));
 const w = para && para.match(/rootMargin: "([^"]+)"/);
 if (!w) throw new Error('the warned-about rootMargin was not found in the "Hide with script" paragraph');
 const warned = { threshold: 0, rootMargin: w[1] };
-if (!para.includes('**Observe a wrapper that does not move, and animate its child.**')) throw new Error('the stationary-wrapper rule was not found in the "Hide with script" paragraph');
+const focusRule = para.match(/`:focus-within \{([^}`]+)\}`/);
+if (!focusRule) throw new Error('the `:focus-within { ... }` rule was not found in the "Hide with script" paragraph');
+if (!/observe a wrapper that does not move/i.test(para)) throw new Error('the stationary-wrapper rule was not found in the "Hide with script" paragraph');
 console.log(`recipe ${JSON.stringify(recipe)}; warned-about form ${JSON.stringify(warned)}\n`);
 
 // A marketing page: a hero, a mid-page card, filler, and a closing call to action at the very end
@@ -92,6 +94,23 @@ const clippedHtml = (opts, observeWrapper) => `<!doctype html><meta charset="utf
   link.classList.add('pending'); io.observe(target);
 </script>`;
 
+// Focus: a link inside a hidden block far down the page, reached with Tab from the top.
+const focusHtml = (withRule) => `<!doctype html><meta charset="utf-8">
+<style>
+  body { margin: 0 } .filler { height: 150vh }
+  .reveal { transition: opacity 500ms ease-out, transform 500ms ease-out }
+  .reveal.pending { opacity: 0; transform: translateY(16px) }
+  ${withRule ? `.reveal.pending:focus-within {${focusRule[1]}}` : ''}
+</style>
+<a href="#" id="first">Top</a><div class="filler"></div><div class="filler"></div>
+<p class="reveal" id="block"><a href="#" id="link">Read more</a></p><div class="filler"></div>
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); }
+  }, ${JSON.stringify(recipe)});
+  for (const el of document.querySelectorAll('.reveal')) { el.classList.add('pending'); io.observe(el); }
+</script>`;
+
 await runEngines(pw, engineChoice, async (browser, engine, check) => {
   const open = async (opts, { vh = 600, js = true, tallVh = 0 } = {}) => {
     const ctx = await browser.newContext({ viewport: { width: 800, height: vh }, javaScriptEnabled: js });
@@ -114,6 +133,20 @@ await runEngines(pw, engineChoice, async (browser, engine, check) => {
     const limit = document.scrollingElement.scrollHeight - innerHeight;
     return { scrollY, max: limit, top: Math.round(r.top), vh: innerHeight, opacity: getComputedStyle(el).opacity };
   }, { to, id });
+
+  // Focus: without the doc's rule the focused link is mid-fade (negative control); with it, fully visible at once.
+  for (const [label, withRule] of [['without the focus rule', false], ["recipe: the doc's :focus-within rule", true]]) {
+    const ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
+    const page = await ctx.newPage();
+    await page.setContent(focusHtml(withRule));
+    await page.focus('#first');
+    await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+    await page.waitForTimeout(50);
+    const r = await page.evaluate(() => ({ focused: document.activeElement.id, opacity: getComputedStyle(document.getElementById('block')).opacity }));
+    const ok = r.focused === 'link' && (withRule ? r.opacity === '1' : Number(r.opacity) < 1);
+    check(`focus, ${label}: tabbed-to link ${withRule ? 'fully visible at once' : 'still fading in'}`, ok, r);
+    await ctx.close();
+  }
 
   // 0. Clipped footer: observing the moving link is the negative control; the doc's stationary wrapper reveals it.
   for (const [label, observeWrapper, want] of [['observing the moving link itself', false, '0'], ['recipe: observing a stationary wrapper', true, '1']]) {

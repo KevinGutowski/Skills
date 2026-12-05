@@ -9,9 +9,10 @@ Code `get` health-checks the server, so those cases need network access.
 
     python3 -B -m unittest discover -s motion/scripts -p 'test_*.py'
 
-The lint case needs no CLI. It fails when a file in motion/ recommends the
-installer (`npx motion-ai`, which deletes this skill's folder) without a
-library note pointing to the setup, which is what a re-sync would bring back.
+The lint case needs no CLI. It fails when a file in motion/ gives a command this
+library replaced (the installer `npx motion-ai`, which deletes this skill's
+folder, or an unpinned `npx motionscore`) without a library note next to it,
+which is what a re-sync would bring back.
 """
 from __future__ import annotations
 
@@ -95,8 +96,15 @@ class SetupSectionShape(unittest.TestCase):
             self.assertEqual(0, r.returncode, f"bash block {i + 1}: {r.stderr}")
 
 
-class InstallerAdviceIsAnnotated(unittest.TestCase):
-    """Every `npx motion-ai` in a vendored file has a library note pointing to the setup."""
+class SupersededCommandsAreAnnotated(unittest.TestCase):
+    """Vendored text that gives a command this library replaced carries a library note next to it.
+
+    `npx motion-ai` deletes this skill's folder: the note must link the setup in SKILL.md.
+    A bare `npx motionscore` can run an older cached copy: the note must point to the pinned command.
+    A quoted sample reply to the user may not contain the installer at all (the agent repeats it verbatim).
+    """
+
+    SUPERSEDED = [(re.compile(r"npx motion-ai"), "skill.md"), (re.compile(r"npx motionscore(?!@)"), "pin")]
 
     def test_vendored_mentions_have_a_note(self):
         bad = []
@@ -104,31 +112,29 @@ class InstallerAdviceIsAnnotated(unittest.TestCase):
             if md == SKILL_MD:
                 continue
             lines = md.read_text(encoding="utf-8").splitlines()
-            # Note blocks: runs of blockquote lines that say "library note" and link the setup.
-            notes, i = [], 0
+            blocks, i = [], 0  # runs of blockquote lines that say "library note"
             while i < len(lines):
                 if lines[i].startswith(">"):
                     j = i
                     while j < len(lines) and lines[j].startswith(">"):
                         j += 1
-                    block = "\n".join(lines[i:j]).lower()
-                    if "library note" in block and "skill.md" in block:
-                        notes.append((i, j - 1))
+                    text = "\n".join(lines[i:j]).lower()
+                    if "library note" in text:
+                        blocks.append((i, j - 1, text))
                     i = j
                 else:
                     i += 1
             for n, line in enumerate(lines):
-                if "npx motion-ai" not in line:
-                    continue
-                in_note = any(start <= n <= end for start, end in notes)
-                if line.startswith(">") and not in_note:
-                    # A quoted sample reply to the user: the agent would repeat it verbatim.
-                    bad.append(f"{md.relative_to(SKILL_DIR)}:{n + 1} (sample reply)")
-                    continue
-                near = any(start - 12 <= n <= end + 12 for start, end in notes)
-                if not near:
-                    bad.append(f"{md.relative_to(SKILL_DIR)}:{n + 1}")
-        self.assertEqual([], bad, "installer advice without a library note pointing to ../SKILL.md")
+                for pattern, marker in self.SUPERSEDED:
+                    if not pattern.search(line):
+                        continue
+                    notes = [(a, b) for a, b, text in blocks if marker in text]
+                    in_note = any(a <= n <= b for a, b in notes)
+                    if pattern.pattern == "npx motion-ai" and line.startswith(">") and not in_note:
+                        bad.append(f"{md.relative_to(SKILL_DIR)}:{n + 1} (sample reply)")
+                    elif not any(a - 12 <= n <= b + 12 for a, b in notes):
+                        bad.append(f"{md.relative_to(SKILL_DIR)}:{n + 1} ({pattern.pattern})")
+        self.assertEqual([], bad, "superseded command without a library note next to it")
 
 
 @unittest.skipUnless(shutil.which("claude"), "Claude Code CLI not installed")
@@ -259,6 +265,17 @@ class CodexSetup(unittest.TestCase):
         self.apply_doc(self.user_cfg)  # the project defines no motion, so the user file
         self.assertEqual(PLUS, self.effective_url())
         self.assertEqual(1, self.user_cfg.read_text().count("[mcp_servers.motion]"))
+
+    def test_untrusted_project_config_is_ignored(self):
+        self.user_cfg.write_text(self.entry(FREE))  # no trust entry for the project
+        self.proj_cfg.write_text(self.entry(FREE))
+        self.assertEqual(FREE, self.effective_url())
+        # Negative control: editing the untrusted project's file changes nothing.
+        self.apply_doc(self.proj_cfg)
+        self.assertEqual(FREE, self.effective_url())
+        # The documented path for an untrusted project: the user file.
+        self.apply_doc(self.user_cfg)
+        self.assertEqual(PLUS, self.effective_url())
 
     def test_trusted_project_config_wins(self):
         self.user_cfg.write_text(self.trust)

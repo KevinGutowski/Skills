@@ -68,6 +68,8 @@ If the prompt contains a URL (eg `http://localhost:3000`, `myhomepage.com`, `loc
 npx motionscore <url> --agent
 ```
 
+> **Library note (2026-12, not part of the upstream text):** use the pinned command from the note at the top of this file instead of the bare `npx motionscore` above or in the paragraph before it, and report the version it prints with the grade.
+
 `--agent` runs a local Puppeteer audit and returns a report keyed by selector with library hints and grep targets. Use it when the user asks to audit "the homepage", "this page" (if you know the dev server URL), or any specific URL.
 
 How to use the output:

@@ -60,7 +60,7 @@ claude mcp login motion                  # Motion+ sign-in; or /mcp inside a ses
 
 For a first install, choose the scope: `user` (every project), `local` (this project, private to the user; the CLI's default), or `project` (the shared .mcp.json file in the project root). A `project` entry is committed with the repository, so switching it to Motion+ changes it for everyone who works in it; ask first. A new or changed `project` entry starts unapproved: when `get` reports "Pending approval", start `claude` in the project and approve the `motion` server before `claude mcp login motion`. Keep one `motion` entry: the same name at two scopes with different URLs makes `claude mcp list` warn, and sign-in tokens do not carry across URLs.
 
-**Codex.** Codex reads `~/.codex/config.toml`, and in a trusted project also the project's `.codex/config.toml`, whose entry wins. `codex mcp add` has no scope option and writes only `~/.codex/config.toml`, so it cannot switch a project that defines its own `motion`. Instead, set the URL in the file that defines `motion`: the project's `.codex/config.toml` if it has a `[mcp_servers.motion]` table, otherwise `~/.codex/config.toml`.
+**Codex.** Codex reads `~/.codex/config.toml`, and in a trusted project also the project's `.codex/config.toml`, whose entry wins. `codex mcp add` has no scope option and writes only `~/.codex/config.toml`, so it cannot switch a project that defines its own `motion`. Instead, set the URL in the file Codex actually loads for `motion`: the project's `.codex/config.toml` only if Codex trusts the project and that file has a `[mcp_servers.motion]` table; otherwise `~/.codex/config.toml` (an untrusted project's file is not loaded, so editing it changes nothing).
 
 ```toml
 [mcp_servers.motion]
