@@ -18,7 +18,7 @@ Argument examples: `audit src/Modal.tsx`, `spring bounce 0.3`, `see easeOut`, `h
 ## Boundaries
 
 - This skill owns web animation *implementation and tooling*: Motion-library and CSS animation code, perf audits, spring/easing generation and visuals.
-- Web motion *values and taste* (what to animate, durations/easing choices as design decisions) → `web-design` (web-animation-design), the default when platform is unstated.
+- Web motion *values and taste* (what to animate, durations/easing choices as design decisions) → `web-design` (web-animation-design), the default when platform is unstated. Why a specific animation drops frames, layer trade-offs, and how to benchmark a change → `web-design` (web-animation-design → animation-performance).
 - Native Apple animation → `swiftui` (swiftui-animation). Never cross-apply web timing values to native or vice versa.
 
 ## If a required Motion MCP tool is unavailable

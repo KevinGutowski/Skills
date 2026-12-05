@@ -41,7 +41,7 @@ Elements may shift by 1px at the start/end of CSS transform animations due to GP
 
 This tells the browser to keep the element on the GPU throughout the animation.
 
-Add it only once you have seen the shift (or measured dropped frames on an expensive paint), and only on the animating element. Elements animating `transform`/`opacity` are usually promoted already, and each extra layer costs GPU memory — it is not a general smoothness switch. Full rule and diagnosis order: [animation-performance.md](animation-performance.md).
+Add it only once you have seen the shift (or measured dropped frames on an expensive paint), and only on the animating element. Elements animating `transform`/`opacity` are usually promoted already, and each extra layer costs GPU memory — it is not a general smoothness switch. The exception is a transform written from JavaScript every frame: the browser cannot see that animation and will not promote the element, so set `will-change: transform` up front there (and not `translateZ(0)`, which Chrome re-rasterizes at fractional positions). Exception: when many elements also animate a shadow, radius, or color while the main thread is free, leave them without a layer. If the main thread will be busy, run the transform as its own CSS or WAAPI animation instead, not in the same keyframes as the paint; `will-change` on a JavaScript loop does not keep it moving. The `will-change` Motion sets on its own layout animations stays. Full rule and diagnosis order: [animation-performance.md](animation-performance.md).
 
 ### Take Breaks
 

@@ -133,7 +133,7 @@ JavaScript sets compositor values (`transform`, `opacity`) via the main thread. 
 For A-tier to work, the element must already be on its own compositor layer. Auto-promotion triggers:
 
 -   Active CSS/WAAPI animation
--   `transform: translateZ(0)` or any 3D transform
+-   `transform: translateZ(0)` or any 3D transform — counts as promotion, except in Chrome when a JS loop translates the element to fractional positions: the layer then re-rasterizes every frame (library note below; a trace shows recurring raster tasks). Grade that case A-tier with no effective layer (anti-pattern, Medium) and fix with `will-change`, unless the element also animates a paint property (then the mixed-paint note in [../index.md](../index.md) governs). A 3D transform held at whole pixels, or a static one on an element that does not move, still promotes.
 -   `position: fixed` or `position: sticky`
 -   `backdrop-filter`
 -   Overlapping another promoted layer
@@ -147,6 +147,8 @@ If none apply, use `will-change` to hint promotion:
 ```
 
 **Use `will-change` sparingly.** Each promoted layer consumes GPU memory. Don't apply to more than ~10 elements simultaneously. Remove after animation completes if possible.
+
+> **Library note (2026-12, not part of the upstream kit):** a 3D transform is not equivalent to `will-change` in Chrome. Motion's Performance Lab (Matt Perry, 2026-12-04) measured a main-thread transform animation with `translate3d()` at about 8x the GPU time of `will-change`, next to 9x with no layer, because Chrome re-rasterizes a layer whenever it is translated by a fraction of a pixel. WebKit, in the same tests, still treated it like `will-change`. A headless Chromium 159 re-run here matched (fractional `translate3d` re-rastered every frame; `will-change` rastered once). For a JS-driven transform, count `will-change` as the promotion; treat `translateZ(0)` as a hack to replace (it holds only at whole pixels, which look stepped). Details: `web-design` (web-animation-design → animation-performance).
 
 ### Detection Patterns
 
@@ -209,6 +211,8 @@ Motion's `layout` and `layoutId` props implement FLIP automatically:
 
 Per-frame, Motion calculates inverse transforms and corrective `border-radius` — this is main-thread work but only involves compositor property writes.
 
+> **Library note (2026-12, not part of the upstream kit):** the transform writes stay cheap only if the element is on a layer. In Motion's Performance Lab (Chrome), a layout animation without one used about 9x the GPU time of the same animation with `will-change: transform`. Motion 15.0.0's changelog says `animateLayout` gives `will-change` to its first 100 projecting nodes; on older versions, or past 100 nodes, check for it.
+
 ---
 
 ## C-Tier: Paint Trigger
@@ -231,6 +235,10 @@ Animations that force the browser to repaint affected layers every frame. No lay
 | `text-decoration-color` |                                         |
 | `caret-color`           |                                         |
 | `column-rule-color`     |                                         |
+
+> **Library note (2026-12, not part of the upstream kit):** a paint property animated on an element that also has a layer (a CSS/WAAPI `transform` animation, `will-change`, or a 3D transform on the same element) costs more than either alone: the layer is repainted and re-uploaded every frame. Motion's Performance Lab measured `transform` + `box-shadow` on 500 elements on a low-end phone at 6fps in one `@keyframes`, 12fps split into two, and 47fps driven from JS with no layer (`box-shadow` alone: 47fps). Grade such an element C-tier and say why; fixes are in [../index.md](../index.md) under Detect anti-patterns.
+>
+> `background-color` can be composited in Chromium, so grade it from a trace, not from how it is written. It is C-tier when main-thread Paint events recur while it animates; a single burst at the start or end does not count. Recurring raster tasks without recurring Paint are GPU-side work: mention them, but do not grade C-tier for them. Without a trace, including a MotionScore grade that comes from the property alone, report C-tier as provisional and say a trace decides. Other engines may repaint it. Traces differ with setup: in one headless Chromium 159 run here, `background-color` in shared `@keyframes` with `transform` painted every element every frame, while QA's Chromium 159 run of keyframe variants showed no recurring Paint, only raster. Both saw a single burst for a CSS `transition` beside `transform`.
 
 ### CSS Variable Animations — Always C-Tier Minimum
 
