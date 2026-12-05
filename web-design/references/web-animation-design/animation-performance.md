@@ -41,7 +41,7 @@ Source: Emil Kowalski's `animation-performance` skill and performance cheatsheet
 | Choppy animated shadow | `filter: drop-shadow()`, or fade a pre-rendered shadow layer (see Scoped conflicts) |
 | Many elements animate `transform` plus a shadow, radius, or color, and the CSS version drops frames | Take the paint property out of the animation, or, if the main thread is free while it plays, drive both from JS with no layer (see Layers) |
 | A JS loop writes only `transform` and the element still repaints every frame | `will-change: transform` on the moving element; `translateZ(0)` is not a substitute in Chrome |
-| Jank only during navigation, loading, hydration | Move that animation to CSS or WAAPI so it leaves the main thread |
+| Jank only during navigation, loading, hydration | Move that animation to CSS or WAAPI so it leaves the main thread; if it also animates a paint property, keep that out of the transform's `@keyframes` (Layers, step 4) |
 | Motion `x`/`y` drops frames | Upgrade Motion (upstream: 14.2+), or animate the full `transform` string |
 | Hand-rolled animation drops frames in React | Write to `ref.current.style` or a motion value, not state |
 | Drag gets laggier as the list grows | An inherited CSS variable is being written per frame; set `transform` on the element |
@@ -101,7 +101,7 @@ Only `transform` and `opacity` are composited reliably across engines. Chrome al
 A browser accelerates an animation by cutting the element out of the page into a layer, a snapshot uploaded to the GPU. Moving (`transform`) or fading (`opacity`) the snapshot needs no new paint. Changing what is on it does: the layer is repainted, rasterized, and uploaded again, which costs more than the same paint without a layer.
 
 - **Accelerated means steadier, not faster.** A composited animation does not reach a higher frame rate than a main-thread one; it keeps its rate when the main thread is busy. Perry's Chrome test added 25ms of main-thread work per frame and counted position updates per second (not frames): the CSS `transform` + `border-radius` animation kept about 68 updates per second at 4,000 elements, much as without the load, while the same animation driven from `requestAnimationFrame` stayed under 40 from the first element count (32 at 4,000). The compositor keeps moving the layer on its own; the `border-radius` repaint still waits on the main thread, so a composited paint animation can move smoothly while its painted part lags.
-- **`transform` plus a paint property on one element is the worst case.** A CSS or WAAPI `transform` animation promotes the element; animating `box-shadow`, `border-radius`, or a color alongside it then repaints and re-uploads that layer every frame. For `background-color`, that holds when it shares `@keyframes` with `transform`; as a CSS `transition` beside `transform`, Chromium 159 composited it with no per-frame paint here, so check a trace before blaming it. Perry's numbers (medians, Chrome):
+- **`transform` plus a paint property on one element is the worst case.** A CSS or WAAPI `transform` animation promotes the element; animating `box-shadow`, `border-radius`, or a color alongside it then repaints and re-uploads that layer every frame. Chromium can composite `background-color`, so before blaming it, check a trace for main-thread Paint that recurs while it animates (raster work alone is not a repaint). Perry's numbers (medians, Chrome):
   - `transform` + `border-radius`, CSS vs the same values written from a `requestAnimationFrame` loop: 70 vs 120fps at 4,000 elements on a high-end machine; 21 vs 60fps at 500 elements on a low-end phone.
   - `transform` + `box-shadow` at 500 elements on the low-end phone: `transform` alone 60fps, `box-shadow` alone 47, both from JS with no layer 47, both in CSS as two `@keyframes` 12, both in one `@keyframes` 6.
   - Checked here (headless Chromium 159, 300 elements, 2s): with a CSS `transform` animation or `will-change` on each element, Chromium painted every element every frame (13,000–16,500 paints); from JS with no layer it made about 90 whole-page paints, and main-thread paint time was about 4x lower. Frame rates and GPU upload were not measured.
@@ -146,7 +146,7 @@ No. Main-thread animation suffers only when the page is busy during it, which is
 Inventory first: one row per animation in scope — element, driver, properties, and *what else is happening while it plays*. Expand `transition: all` and library shorthands into what they really animate. Then work down, most frequent cause first:
 
 1. Which properties animate? Anything beyond `transform`/`opacity` is the first suspect — layout properties, then `box-shadow` and `border-radius`.
-2. Does the jank coincide with the page being busy (navigation, fetch, hydration, long task)? Move the animation to CSS/WAAPI.
+2. Does the jank coincide with the page being busy (navigation, fetch, hydration, long task)? Move the animation to CSS/WAAPI, with any animated paint property out of the transform's `@keyframes` (Layers, step 4).
 3. Is React re-rendering per frame?
 4. Does it worsen as content grows? Inherited variable, too many nodes animating at once, or many layers each repainting a paint property.
 5. Is a CSS variable animated at all, or an old-Motion shorthand in use?
