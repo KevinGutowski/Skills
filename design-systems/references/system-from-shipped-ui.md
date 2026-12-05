@@ -27,6 +27,7 @@ Use this when the app already ships UI and the complaint is drift: hardcoded col
 | Move every screen onto a system that already exists, a rollout, an adoption audit | [migration.md](migration.md) |
 | Review one named screen or flow before shipping | `interface-review` |
 | Seed starter tokens from someone else's public website | starter only, not this method: [field-notes](field-notes.md#skillssh-design-topic-code-side-composition-persisted-systems-third-party-extraction) |
+| Write or refresh a DESIGN.md (from the repo, or a reconstructed draft from a public URL) | [field-notes](field-notes.md#writing-a-designmd-from-evidence-repo-mode-vs-url-mode) |
 
 ## Match the ask before doing anything
 

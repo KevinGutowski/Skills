@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: poster-pieces-follow-medium
+expected_outcome: |
+  A taste canvas of a gig poster whose pieces come from the poster's medium: palette, lettering, marks, grain and crop, a drawn signature, and a print application such as a ticket or tote. No buttons, inputs, hover states or interface motion pieces.

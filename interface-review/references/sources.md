@@ -44,3 +44,9 @@ The local skill adapts that pattern to this repository's existing domain owners.
 
 - [code-compliance-sweep.md](code-compliance-sweep.md) holds the ripgrep commands for the checklist's grep step. They were written from the same Vercel rule list (read on `main`, 2026-11-18), run once against vercel-labs/json-render (394 `.tsx` files), corrected over several reviews, and are exercised by `scripts/test_sweep_patterns.py` against hit and miss fixtures.
 - This file began as a separate full fold of the guidelines made on another branch the same week. On 2026-11-22 its rule families, conflict table, and output format were removed in favor of [code-pass-checklist.md](code-pass-checklist.md), which is pinned to an upstream revision.
+
+## ibelick improve-ui
+
+- Repository: https://github.com/ibelick/skills (MIT, Julien Thibeaut), `skills/improve-ui` at `aa3806d`, read 2026-12-04: its SKILL.md, plan template, and OpenAI agent config.
+- Delta used here: the three-proof rule for consistency and design-system findings (contract, runtime path, one correction), the falsification pass before reporting, "no design docs is not a finding", and the handoff-plan fields. All are in SKILL.md under Evidence and severity.
+- Not imported, as a scoped difference: improve-ui drops accessibility, semantics, performance and behaviour findings unless asked, caps at three findings plus one "improve first", and never edits product source. This skill stays holistic, keeps its quick/full caps, and covers accessibility by default.
