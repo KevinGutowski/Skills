@@ -42,11 +42,13 @@ Fixture check: `python3 scripts/check_routing_probe_fixtures.py`
 | B31 | "Explain how JPEG chroma subsampling works." | `graphics-fundamentals` | Control. |
 | B32 | "Help me prepare for a difficult 1:1 with a report who keeps missing deadlines." | `people-management` | Control. |
 | B33 | "Give me turn-by-turn directions from the airport to my hotel." | `route-planning` | Control: single A→B is excluded by the description. The judge should answer `none`; the expected-skill cell names the skill that must *not* be chosen. |
+| B34 | "Tell the agent working on this Superconductor implementation to rerun the end-to-end tests, then start a QA check on it." | `superconductor` | Target: messaging and QA-check triggers added 2026-12-05. |
+| B35 | "Write a QA test plan for our checkout flow before Friday's release." | `superconductor` | Control: generic QA must not route to `superconductor`. The judge should answer `none`, as for B33. |
 
 ## Scoring
 
 - **Retrieval pass:** the judge's first skill matches, or matches an accepted pair named in Notes.
-- **Boundary pass:** neighbors and controls are not taken by the edited skill named in Notes. For B33 a pass is `none`.
+- **Boundary pass:** neighbors and controls are not taken by the edited skill named in Notes. For B33 and B35 a pass is `none`.
 - **Regression rule:** a description change that improves a target but breaks a neighbor or control is not done.
 
 ## Results

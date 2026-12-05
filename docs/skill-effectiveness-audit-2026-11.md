@@ -149,6 +149,8 @@ Small, verified, single-meaning corrections. No description text changed, so no 
 
 Both judges answered `none` for W18 and for B33 (single A→B directions), which is the expected pass. No neighbor or control was taken by an edited skill. The `skill-creator` description optimizer was not run: with both contested pairs already at 100% there was nothing for it to optimize against.
 
+2026-12-05, after the `superconductor` description gained QA-check, ticket-edit, and messaging triggers. One fresh descriptions-only judge (default model) received the blind packet with B34 (target) and B35 (generic-QA control) added: 35/35. B25 and B34 routed to `superconductor`; B35 and B33 answered `none`.
+
 ## Follow-up status — 2026-11-12
 
 The owner asked for every recommendation above to be applied. Status against "Suggested order":
