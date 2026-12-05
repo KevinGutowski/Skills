@@ -48,11 +48,13 @@ Fixture check: `python3 scripts/check_routing_probe_fixtures.py`
 | B37 | "Check this React component's code against web interface best practices and give me file:line findings." | `interface-review` | Target: the code-pass-checklist reference added 2026-11-22 (Vercel Web Interface Guidelines). Added before any description change; the first judge sent it to `web-design`, so the `interface-review` description gained "UI-code/PR audits" and the `web-design` boundary points code reviews here (results in skill-effectiveness-audit-2026-11.md). |
 | B38 | "Review the UI changes in this PR before I merge — accessibility, focus states, forms." | `interface-review` | Target: PR-scoped code pass. `web-design` is an accepted second skill. |
 | B39 | "Build a settings form component with proper labels, autocomplete, and validation." | `frontend-design` | Neighbor: building must not move to `interface-review`. `web-design` (form-design) is an accepted first skill. |
+| B40 | "Tell the agent working on this Superconductor implementation to rerun the end-to-end tests, then start a QA check on it." | `superconductor` | Target: messaging and QA-check triggers added 2026-12-05. |
+| B41 | "Write a QA test plan for our checkout flow before Friday's release." | `superconductor` | Control: generic QA must not route to `superconductor`. The judge should answer `none`, as for B33. |
 
 ## Scoring
 
 - **Retrieval pass:** the judge's first skill matches, or matches an accepted pair named in Notes.
-- **Boundary pass:** neighbors and controls are not taken by the edited skill named in Notes. For B33 a pass is `none`.
+- **Boundary pass:** neighbors and controls are not taken by the edited skill named in Notes. For B33 and B41 a pass is `none`.
 - **Regression rule:** a description change that improves a target but breaks a neighbor or control is not done.
 
 ## Results

@@ -155,6 +155,8 @@ Both judges answered `none` for W18 and for B33 (single A→B directions), which
 
 **2026-11-22 post-merge run.** After merging `origin/main` (which added the `design-craft` "edges don't line up" trigger and fixture G1–G10), one fresh descriptions-only judge on the combined 86-probe packet routed every probe to its expected skill: W 18/18, B 39/39 (B15 back to `user-research`), X 19/19, G 10/10.
 
+**2026-12-05 run.** The `superconductor` description gained QA-check, ticket-edit, and messaging triggers, and B40 (target) and B41 (generic-QA control) were added. One fresh descriptions-only judge (default model), after merging `origin/main`, on the combined 128-probe packet: every probe routed to its expected skill (W 18/18 with `none` for W18, B 41/41, X 21/21, G 10/10, R 24/24, TC 14/14). B25 and B40 went to `superconductor`; B41 (generic QA test plan) answered `none`.
+
 ## Follow-up status — 2026-11-12
 
 The owner asked for every recommendation above to be applied. Status against "Suggested order":
