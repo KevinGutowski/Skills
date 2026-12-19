@@ -44,19 +44,7 @@ find . -maxdepth 2 -name SKILL.md | sort
 Validation before committing:
 
 ```bash
-python3 scripts/validate_all.py
-python3 scripts/check_xrefs.py
-python3 scripts/check_reference_hygiene.py
-python3 scripts/check_vercel_overhaul.py
-python3 scripts/check_vercel_routing_probes.py
-python3 scripts/check_routing_probe_fixtures.py
-python3 scripts/check_skill_smoke_tests.py
-python3 scripts/check_application_fixtures.py
-python3 scripts/check_find_skill.py
-python3 scripts/check_eval_cases.py                                            # eval case lint; the runner's $0 load is the authority
-python3 -B -m unittest discover -s scripts -p 'test_*.py'
-node --test taste-canvas/scripts/preflight.test.mjs
-python3 -B -m unittest discover -s browser-verification/scripts -p 'test_*.py'   # needs node
-python3 -B -m unittest discover -s interface-review/scripts -p 'test_*.py'     # needs ripgrep
-git diff --check
+bash scripts/check.sh
 ```
+
+It runs every validator and every test that needs no browser, and is the same file CI runs, so a check added there runs everywhere. It needs python3, node, and ripgrep. The browser and setup-command tests run in CI only (jobs `browser-tests` and `setup-commands` in `.github/workflows/validate.yml`).

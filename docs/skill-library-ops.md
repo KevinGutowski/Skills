@@ -37,7 +37,7 @@ This is the operating guide for maintaining this repository as a large skill dat
 5. **Verify quotes in batch.** Use `scripts/verify_quotes.py`. A MISS means fix the wording by rereading the source or drop the quote.
 6. **Patch close to the owning skill.** Keep edits in the reference file that owns the task. Update the parent `SKILL.md` only when routing changes.
 7. **Update docs.** Add source-map entries for processed books and a ledger note for folds, skips, parked candidates, conflicts, and rechecks.
-8. **Validate.** Run `python3 scripts/validate_all.py`, `git diff --check`, and targeted greps for renamed skills or moved references.
+8. **Validate.** Run `bash scripts/check.sh` and targeted greps for renamed skills or moved references.
 9. **Probe routing when needed.** Description changes, new skills, and consolidations require routing probes, including controls that must not route to the edited skill.
 
 ## High-Touch Source Mining Protocol
@@ -186,18 +186,8 @@ The source map is the anti-duplication tool.
 ## Standard Commands
 
 ```bash
-python3 scripts/validate_all.py
-python3 scripts/check_xrefs.py
-python3 scripts/check_reference_hygiene.py
-python3 scripts/check_vercel_overhaul.py
-python3 scripts/check_vercel_routing_probes.py
-python3 scripts/check_routing_probe_fixtures.py
-python3 scripts/check_skill_smoke_tests.py
-python3 scripts/check_application_fixtures.py
-python3 scripts/check_find_skill.py
-python3 scripts/check_eval_cases.py
+bash scripts/check.sh        # the gate: validators and tests that need no browser; CI runs this file, so add checks there
 scripts/plugin_validate.sh   # optional: `claude plugin validate` on a skills-only copy; skips without the CLI
-git diff --check
 rg -n "old-skill-name|dangling-reference" .
 python3 scripts/verify_quotes.py SOURCE... <<'EOF'
 quote one

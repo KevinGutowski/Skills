@@ -109,9 +109,10 @@ Before editing:
 Before committing:
 
 ```bash
-python3 scripts/validate_all.py
-git diff --check
+bash scripts/check.sh
 ```
+
+This is the one gate: every validator and every test that needs no browser. CI runs the same file, plus browser and setup-command jobs.
 
 Run targeted validation too when diagnosing one skill:
 

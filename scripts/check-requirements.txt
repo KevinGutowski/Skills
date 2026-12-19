@@ -1,0 +1,9 @@
+# Python packages scripts/check.sh needs: PyYAML for the validators; fontTools, numpy and pillow
+# for the make-font tests. Pinned so the gate installs the same code everywhere. CI installs from
+# this file, and check.sh does when no Python on the machine has the packages.
+# Versions checked on Python 3.11 and 3.14 (2026-12-19). Raise them together with the Python
+# version in .github/workflows/validate.yml.
+pyyaml==6.0.5
+fonttools==4.69.1
+numpy==2.4.6
+pillow==13.0.0

@@ -17,7 +17,7 @@ Rules for UIKit code that is correct, fast and current on iOS 18 and later (note
 
 1. Read the project first: deployment target, Swift version and default actor isolation (or ARC/nullability/prefix style in Objective-C), architecture, naming. Match them; guard newer APIs with `if #available` / `@available`, including `super` calls into OS-new overrides.
 2. Change the least code that fixes the problem. Do not migrate working code to a new pattern unless asked or the old pattern is the bug.
-3. UIKit only: do not bring SwiftUI (or `UIHostingConfiguration`) into a UIKit codebase to fix a UIKit problem unless the project already mixes them on purpose.
+3. UIKit only: do not bring SwiftUI (or `UIHostingConfiguration`) into a UIKit codebase to fix a UIKit problem unless the user asks for it or the project already mixes them on purpose.
 4. Review order: crashes and data races / retain cycles, main-thread stalls, layout and accessibility bugs, deprecated APIs, then style. Quote the line.
 5. After touching scrolling, layout or images, say how it was checked (device/simulator, Instruments or hitch test, which scenarios).
 6. Rules here say how to build; they are not a list of tests to write. Check each behaviour once, rerun only failing tests by name (`-only-testing:`), set per-test time limits, close simulators you started.

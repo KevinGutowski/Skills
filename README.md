@@ -174,9 +174,10 @@ Alongside it: `motion` (the Motion AI Kit umbrella — encapsulates animate best
 ## Validation
 
 ```
-python3 scripts/validate_all.py
+bash scripts/check.sh              # the gate: validators and tests that need no browser; CI runs this file
+python3 scripts/validate_all.py    # one part of it, for quick iteration
 ```
 
-Runs the repo validator plus strict skill-creator-compatible frontmatter checks. It verifies every `*/SKILL.md` for strict-YAML frontmatter, required `name`/`description`, description ≤1024 chars, body ≤500 lines, resolvable local references, allowed frontmatter keys, and descriptions that avoid angle brackets. Runs in CI on every push.
+`validate_all.py` runs the repo validator plus strict skill-creator-compatible frontmatter checks. It verifies every `*/SKILL.md` for strict-YAML frontmatter, required `name`/`description`, description ≤1024 chars, body ≤500 lines, resolvable local references, allowed frontmatter keys, and descriptions that avoid angle brackets. Runs in CI on every push.
 
 It also runs the **cross-reference guard** (`scripts/check_xrefs.py`), which catches the routing-fabric bug a 2026-06 manual audit found by hand: a reference *file* cited in prose as if it were a top-level skill (e.g. `` `oklch-skill` `` instead of `` `web-design` (oklch-skill) ``), or a `` `cluster (member)` `` whose cluster isn't a real skill. Reference names are distinctive, so false positives stay near zero; descriptive prose that names the owning skill on the same line is exempt. Run it alone with `python3 scripts/check_xrefs.py` (add `--strict` to also fail on advisory warnings).

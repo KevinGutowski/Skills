@@ -28,7 +28,7 @@ Work the four stages below in order. Each rule is one line here; full quotes, re
 - **Rough beats polished** (Perkins; Zhang's corroborating number: a raw team reel got **150× the views** of the polished one): "authentic work-in-progress vibes get so much more engagement than perfectly curated content." Post as **"me," not the faceless "we."**
 - **Problem first, then a fast visual solution** (Perkins) — people move when they understand the problem and see the solution demonstrated quickly.
 - **Persona × cohort targeting** (Perkins) — a broad persona is too shallow; intersect it with a shared-interest cohort, aim each post at one subcommunity, and trend-jack deliberately.
-- **The build's exhaust is the feed** (Ruiz) — debugging recordings, half-working demos, and dev chaff are zero-marginal-cost posts; no separate content production line.
+- **The build's exhaust is the feed** (Ruiz) — debugging recordings, half-working demos, and dev chaff are zero-marginal-cost posts; no separate content production line. Before any of it goes into a draft, check it for credentials, customer or client data, and unannounced plans, because a post cannot be recalled (our rule, not Ruiz's). Draft the post; the user publishes it.
 - **Post the live edge, repeatedly** (Ruiz): "you own the now and then you you own the now again" — don't hoard a polished backlog.
 - **Daily dispatch** (Kleon) — after the day's real work, share one small process artifact; set a timer so sharing never eats the work.
 - **Be findable while getting good; join a scenius** (Kleon) — find the community, notice what's missing, fill that void in public before worrying about monetization.
