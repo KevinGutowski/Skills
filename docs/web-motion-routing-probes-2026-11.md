@@ -27,6 +27,7 @@ Fixture check: `python3 scripts/check_routing_probe_fixtures.py`
 | W16 | "This settings page feels off. Polish the spacing, radii, and shadows." | `design-craft` | Regression: the shortened `design-craft` description still owns polish. |
 | W17 | "Set up a weekly quality ritual so polish regressions stop shipping." | `design-craft` | Regression: quality rituals. |
 | W18 | "Load test our API with worst-case traffic and find where it falls over." | `rails` | Control for "worst-case": server load is not UI stress-testing. No UI skill should take it; `rails` is the nearest owner in this library and the judge may also answer that no skill fits. |
+| W19 | "300 cards animate transform and box-shadow with CSS keyframes and it drops frames on phones, but a JS loop doing the same is smooth. Why?" | `web-design` | Target (2026-12 Performance Lab fold): animation-performance Layers. `motion` is an accepted second skill. |
 
 ## Scoring
 
@@ -34,4 +35,4 @@ Fixture check: `python3 scripts/check_routing_probe_fixtures.py`
 - **Boundary pass:** neighbors and controls are not taken by `web-design` or `design-craft`.
 - **Regression rule:** a description change that improves a target but breaks a neighbor or control is not done.
 
-Results are recorded in `docs/emilkowalski-skills-source-mining-2026-11.md`.
+Results are recorded in `docs/emilkowalski-skills-source-mining-2026-11.md`; the W19 result in `docs/mining-ledger.md` (2026-12-05).

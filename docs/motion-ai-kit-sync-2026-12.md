@@ -28,8 +28,9 @@ Local edits to vendored text:
 - Frontmatter dropped and `SKILL.md` renamed to `index.md`, so nested files are not discovered as separate skills.
 - Trailing whitespace stripped, and `## Contents` blocks added to `animate/react.md` and `docs/index.md` (house rule for files over 100 lines).
 - The kept Base UI note.
+- A dated Performance Lab note under `will-change` in `animate/index.md` (2026-12-05: `translateZ(0)` is not `will-change` in Chrome, and the mixed-paint exception; owner: `web-design` animation-performance).
 
-Nothing else was edited, so a future sync is a plain diff.
+Nothing else was edited, so a future sync is a plain diff apart from these notes.
 
 ## `performance-audit`: kept as is
 

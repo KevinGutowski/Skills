@@ -95,6 +95,13 @@ Modern browsers are already good at optimizing on their own. Only add `will-chan
 
 The second legitimate trigger is **positional jitter**: if an element randomly shifts by 1–2px while it animates, add `will-change: transform` to that element. Krehel (Interfaces Cheat Sheet) flags this as "especially useful in Safari on iOS," where the un-promoted element is rasterized at slightly different subpixel offsets between frames. Treat the jitter as the diagnostic; don't add the hint to elements that animate cleanly.
 
+### When It Is the Default: JavaScript-Driven Transforms
+
+The skip rule above is for CSS transitions, keyframes, and WAAPI, which the browser sees and promotes on its own. A transform written to `element.style` every frame (a `requestAnimationFrame` loop, GSAP, Motion layout animations, drag) is invisible to the browser: no layer is created and the element repaints every frame. Set `will-change: transform` on that element from the start (exception below). Two traps (Matt Perry, Motion Performance Lab, 2026-12; measurements and a headless Chromium re-run in `web-design` (web-animation-design → animation-performance)):
+
+- **`translateZ(0)` is not `will-change` in Chrome.** Chrome re-rasterizes a 3D-transformed layer whenever it lands on a fractional pixel, which an animation does nearly every frame, so the old hack costs about as much as no layer. WebKit still treats it like `will-change`.
+- **Layers and animated paint.** `will-change` (or a CSS `transform` animation) on an element that also animates `box-shadow`, `border-radius`, or a color means a repaint and re-upload of that layer every frame — on many elements, slower than the same animation with no layer. Exception: when many elements also animate a shadow, radius, or color while the main thread is free, leave them without a layer. If the main thread will be busy, run the transform as its own CSS or WAAPI animation instead, not in the same keyframes as the paint; `will-change` on a JavaScript loop does not keep it moving. The `will-change` Motion sets on its own layout animations stays.
+
 ## Perceived Performance: Spinner Choice Assigns Blame
 
 A branded/custom loading indicator makes users attribute the wait to *your product*; the platform's system spinner makes them attribute it to *the device or OS*. Field datum from Facebook (~2014, relayed by Paul Stamatiou, ex-Twitter design — https://x.com/Stammy/status/1940938534212260012):
