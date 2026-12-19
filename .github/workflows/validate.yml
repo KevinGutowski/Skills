@@ -23,7 +23,9 @@ jobs:
       - run: bash scripts/check.sh
 
   oldest-python:
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: that is Ubuntu 26.04 now, and setup-python offers no Python 3.9 for it
+    # (the job failed there on 2026-12-19). 24.04 is the newest image that still has 3.9.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
