@@ -19,7 +19,7 @@ Use the official Superconductor REST API through `scripts/sc_api.py` (Python sta
 
 The helper reads the token from the device's secure store via `scripts/sc_credentials.py`, keeps it in memory, and sends it only as the bearer header to `https://www.superconductor.com/api/v1`.
 
-- macOS: login Keychain generic password, service `com.superconductor.api`, account `$USER`. The helper runs the equivalent of `security find-generic-password -a "$USER" -s "com.superconductor.api" -w` without echoing the result.
+- macOS: login Keychain generic password, service `com.superconductor.api`, account `$USER`. The helper reads the item itself and captures the output; do not read the Keychain item from the shell, because the read prints the token into the transcript, where it cannot be taken back.
 - Never print, log, cache, commit, or place the token in tickets, prompts, command arguments, fixtures, or artifacts. Never ask the user to paste it into chat. Do not `curl` with the token yourself; use the helper.
 - If the item is missing (exit 3), relay the helper's setup message and stop. The user runs it in their own terminal; the trailing `-w` gives a hidden prompt:
 
@@ -28,7 +28,7 @@ The helper reads the token from the device's secure store via `scripts/sc_creden
   ```
 
   The token comes from Superconductor → Account Settings → Developer → Personal access tokens. Name it for the device so it can be revoked alone.
-- Never delete or rotate credentials during normal use. Other platforms have no adapter yet: add one to `ADAPTERS` in `sc_credentials.py` backed by that platform's secure store, not by env files.
+- Leave the Keychain item alone: it is the user's per-device token, and other sessions on the device use it. On a 401, give them the `add-generic-password -U` command above to run themselves; do not delete or replace the item. Other platforms have no adapter yet: add one to `ADAPTERS` in `sc_credentials.py` backed by that platform's secure store, not by env files.
 
 ## Workflow
 

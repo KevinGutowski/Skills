@@ -15,7 +15,7 @@ Use this skill any time you encounter a public X/Twitter status URL, e.g.:
 
 Triggers include: "read this tweet", "what does this post say", "summarize this thread", "draft a reply to this", "quote tweet this", or any pasted status URL.
 
-Do NOT scrape x.com directly — it requires JS and login walls. Use VxTwitter's JSON endpoint instead.
+x.com itself needs JavaScript and a login, so a plain fetch of it returns nothing useful. Use VxTwitter's JSON endpoint instead.
 
 ## Path health (probed 2026-11-12)
 
@@ -130,7 +130,7 @@ EOF
 ```
 
 Caveats (first noted June 2026; endpoint re-probed 2026-11-12):
-- Returns ~100 tweets sorted roughly by **engagement (top tweets), not recency** — the pinned tweet comes first. Good for finding someone's best content; it does NOT answer "what did they post this week" on its own. Sort the entries by `created_at` to pull the recent ones out of the ~100; if the week's posts are not among them, use Path B, or Path C if a Nitter mirror has come back.
+- Returns ~100 tweets sorted roughly by **engagement (top tweets), not recency** — the pinned tweet comes first. Good for finding someone's best content; it does not answer "what did they post this week" on its own. Sort the entries by `created_at` to pull the recent ones out of the ~100; if the week's posts are not among them, use Path B, or Path C if a Nitter mirror has come back.
 - Each tweet object includes `full_text`, `favorite_count`, `in_reply_to_screen_name`, and nested `retweeted_status`/`quoted_status` — usually no VxTwitter enrichment needed.
 - `cdn.syndication.twimg.com/timeline/profile?screen_name={handle}` (the older JSON variant) returns an empty 200 — use the `syndication.twitter.com` HTML endpoint above.
 - A plain `curl/8.x` User-Agent may be rejected; send a browser UA (on 2026-11-12 both were accepted). This is the opposite of VxTwitter, which rejects the browser UA.
@@ -146,7 +146,7 @@ Use the WebSearch tool with this query shape:
 {handle} {topic keywords} site:x.com
 ```
 
-Concrete example for the user's "PixelJanitor shadows" case:
+Example (finding one account's posts about shadows):
 
 ```
 PixelJanitor shadows site:x.com

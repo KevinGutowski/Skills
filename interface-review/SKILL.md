@@ -26,7 +26,7 @@ Default to `full`. A cap is a ceiling, not a quota.
 
 Add **scored** to either mode when the user wants a rating, a persona or cognitive-load walk-through, or a baseline to re-run after fixes. It layers a design-specificity verdict, Nielsen 0–4 scores (with `n/a` renormalization), a cognitive-load count, persona red flags, and an optional five-dimension technical audit onto the same report: [references/critique-scoring.md](references/critique-scoring.md).
 
-Treat review requests as read-only. Edit code only when the user also asks to implement the findings.
+Treat review requests as read-only for the project's source: the user asked for a judgment, and an unrequested diff has to be found and reverted. Edit code only when the user also asks to implement the findings. Running the app, its tests and the probes, and saving evidence outside the source tree, is part of the review.
 
 ## Recon before judgment
 

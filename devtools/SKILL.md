@@ -5,7 +5,7 @@ description: "Build products for developers: devtool interface design, CLI/panel
 
 # Developer Tools
 
-Read exactly one reference file below; each carries the full distillation for its area (sources and extras live in a same-named subdirectory next to it).
+For a focused question, read the single reference file below that matches it; each carries the full distillation for its area (sources and extras live in a same-named subdirectory next to it). A tool that is both a product surface and a go-to-market or open-source question reads each relevant reference; the one-file rule keeps lookups cheap and is not a limit on wider work.
 
 - **Devtool interface design** — workbenches not funnels: the five UI zones, control-flow rule, panel layout, CLI progress/output and clean-log rules, the CLI contract for scripts and agents (modes, consent, `--json`, exit codes), command palettes, devtool onboarding to the a-ha moment, agent experience (AX): [references/devtool-interface-design.md](references/devtool-interface-design.md) (AX, agent-readable API docs and dev-data-viz depth: [references/devtool-interface-design/data-viz-and-agents.md](references/devtool-interface-design/data-viz-and-agents.md); CLI depth: [references/devtool-interface-design/cli-for-humans-and-agents.md](references/devtool-interface-design/cli-for-humans-and-agents.md))
 - **Developer go-to-market** — earning adoption and revenue for a *commercial* devtool: landing-page anatomy and hero/CTA choices, the five conversion killers, devtool copywriting, the PMF Compass (TTFV/retention/NRR), free-to-paid: [references/developer-tool-gtm.md](references/developer-tool-gtm.md)

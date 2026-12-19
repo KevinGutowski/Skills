@@ -15,7 +15,7 @@ User hands you a list of addresses with a starting point and asks for an optimiz
 
 **Input:** a list of address strings, start first. **Output of this step:** `stops`, a list of dicts `{"address", "lat", "lon", "display_name"}` in input order (floats for `lat`/`lon`), plus `D` and `M`, N×N matrices of driving seconds and meters indexed by position in `stops`. If the user already has coordinates, build `stops` directly and skip geocoding.
 
-Nominatim's public endpoint works without a key — send a real `User-Agent` with a real contact (anonymous or placeholder UAs get blocked with `403 Access denied`; replace the example contact below) and keep to ~1 request/second as a courtesy. The address must be URL-encoded; from the shell, let curl do it:
+Geocoding sends every address to Nominatim's public endpoint, and routing sends the resulting coordinates to the public OSRM server. Say so before the first request when the addresses are other people's homes. Nominatim's public endpoint works without a key — send a real `User-Agent` with a real contact (anonymous or placeholder UAs get blocked with `403 Access denied`). Ask the user which contact to put there and replace the example below; do not take an email address from git config or the environment, because it would be sent to a third party without their say. Keep to ~1 request/second as a courtesy. The address must be URL-encoded; from the shell, let curl do it:
 
 ```bash
 curl -sS -G -A "route-planner/1.0 (contact: you@example.com)" \

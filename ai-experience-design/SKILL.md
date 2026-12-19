@@ -19,7 +19,7 @@ Boundary for agent-standard work: product AI and agent surfaces live here when u
 4. **Do not default to chat.** Put AI inside the user's workflow or a purpose-built workbench; keep direct manipulation cheaper than prompting for small edits.
 5. **Autonomy is a ladder, not a switch.** Each level needs visibility, reversibility, and opt-in scope; a human stays accountable.
 6. **Protect consent.** Interrupt only for consequential actions; Apply/Revert is the user's final say; keep what the AI can perceive legible.
-7. **Never rely on the model for facts or math;** safety lines live in instructions and never come from user input.
+7. **Don't rely on a small on-device model for facts or math** (compute in code); with any model, put verified facts in the prompt. Safety lines live in instructions and never come from user input.
 8. **Evaluate** with use-case and adversarial prompts, and re-run when the prompt or model changes.
 
 ## Route by decision
@@ -65,7 +65,7 @@ See `references/patterns.md` for the worked examples (Portrait mode data, Hopper
 
 The on-device model is ~3B parameters: great at summarization, classification, conversation, composition, tags — **never math** ("non-AI code is much more reliable"), not code generation, limited world knowledge. **Don't rely on it for facts** — feed verified information into the prompt; fact-check outputs. Use **guided generation** to constrain outputs to your data structures.
 
-**Prompting:** ask for length ("in three sentences"); assign roles; one clear command; <5 few-shot examples in the prompt; all-caps "DO NOT" suppresses ("like talking to it in a stern voice"). **Instructions vs. prompts:** instructions are session-level, persist across prompts, and the model is *trained to obey instructions over prompts* — so safety lines go in instructions, and **instructions must only come from you, never user input.** Iterate in Xcode `#Playground`.
+**Prompting the on-device model** (Apple's advice for this ~3B model only): ask for length ("in three sentences"); assign roles; one clear command; <5 few-shot examples in the prompt; all-caps "DO NOT" suppresses ("like talking to it in a stern voice"). Hosted frontier models differ: Anthropic's 2026-12 guidance for Claude is that capitals get over-applied, so state the rule and its reason plainly. **Instructions vs. prompts:** instructions are session-level, persist across prompts, and the model is *trained to obey instructions over prompts* — so safety lines go in instructions, and **instructions must only come from you, never user input.** Iterate in Xcode `#Playground`.
 
 **Generative interaction patterns (HIG Generative AI, June 2026):**
 - **Refine, revert, acknowledge:** surface "controls like Edit, Undo, Retry, or Adjust near generated content" — and when people adjust output, "provide a clear signal that their action had an effect." This is the Corrections pattern extended to generation; it "helps people build an accurate mental model… and fosters trust."

@@ -43,7 +43,10 @@ Guide: [description-writing.md](description-writing.md).
 - [ ] **No time-sensitive information** — Or dated, with a staleness note
 - [ ] **Consistent terminology** — Same terms throughout
 - [ ] **Examples are concrete** — Not abstract or theoretical
-- [ ] **Workflows have clear steps** — Numbered or bulleted
+- [ ] **Real procedures have numbered steps; judgment work states the goal** — a fragile order or an external tool earns steps, and steps a capable model would pick itself are cut
+- [ ] **Rules are plain sentences with their reason and scope** — no capitals for force, no "think hard" or "be thorough"; a body line that compresses a reference's rule keeps its condition and reason (rule 21)
+- [ ] **Hard limits ship with something that runs** — a rule about credentials, sending, deleting or copying third-party work has a script that refuses, a check, or a deny rule or hook the skill tells the user to adopt (rule 21)
+- [ ] **No patch for a past incident without a test behind it** — a rule earned by one old failure is re-run on the current model, or moved to `sources.md`
 - [ ] **Nothing Claude already knows** — every line earns its tokens (rule 8)
 
 ## References and files
@@ -96,15 +99,12 @@ Guide: [description-writing.md](description-writing.md).
 Run from the repository root before committing:
 
 ```bash
-python3 scripts/validate_all.py
-python3 scripts/check_xrefs.py
-python3 scripts/check_reference_hygiene.py
-python3 scripts/check_vercel_overhaul.py
-python3 scripts/check_routing_probe_fixtures.py
-git diff --check
+bash scripts/check.sh
 ```
 
-Outside this repository: `claude plugin validate` for structure, `/doctor` for the listing budget, `/skill-doctor` for usage and context cost.
+`scripts/check.sh` is the one gate: every validator and every test that needs no browser, the same file CI runs. To iterate on one skill, run the single validator that failed.
+
+Outside this repository: `claude plugin validate` for structure, `/doctor` for the listing budget, `/doctor prompt-audit` for instructions the current model no longer needs, `/skill-doctor` for usage and context cost.
 
 ## Final review
 

@@ -13,7 +13,7 @@ For a focused question, read the single reference file that matches it — each 
 - **Naming features & labels** — crafting and critiquing names for features, settings, buttons, tabs, modes, plan tiers; descriptive vs clever/branded; candidate generation and elimination: [references/naming-features-and-labels.md](references/naming-features-and-labels.md); full case studies (Apple Cash, Visited Places, Memories, Enhance Dialogue, AutoMix): [references/naming-features-and-labels/worked-examples.md](references/naming-features-and-labels/worked-examples.md)
 - **Sources and gaps** — provenance and parked candidate rules: [references/sources.md](references/sources.md), [references/coverage-gaps.md](references/coverage-gaps.md)
 
-**Internal deference chain (route between references the same way the original skills deferred):**
+**Internal deference chain (which reference owns a question the others touch):**
 - Voice/tone sets the overall register; when the task is choosing the actual *word* for a feature, button, value, or plan, route from ui-voice-and-tone to naming-features-and-labels.
 - Voice/tone sets where the serious/clinical dial sits in general; any "write/review an error" task routes from ui-voice-and-tone to error-messages, which owns the failure-state ruleset.
 - Settings work composes both ways: pick the word with naming-features-and-labels, then place it and write the row with linear-settings-copy; keep its quiet register consistent with ui-voice-and-tone.
