@@ -15,7 +15,7 @@ The article's argument: models now run for hours, so the practice moved "from th
 - **Rules about things that cannot be taken back are prose.** Scripts in this library gate outputs well. Rules about actions (reading a token, sending, overwriting, publishing, installing third-party code) are sentences, and in three skills the sentence was missing from the body.
 - **Six test files were run by nothing.** Wiring one of them into the gate found a real bug the same hour: `make-font/scripts/font_book.py` did not parse on Python 3.9 to 3.11, which the skill says it supports.
 - **The list of checks was kept by hand in five places and they disagreed.** There is now one gate, `scripts/check.sh`, which CI runs.
-- **`main` is unprotected, and a merge to `main` is a publish**, because the installers read `main`. This is the one setup gap only the owner can close.
+- **`main` is unprotected, and a merge to `main` is a publish**, because the installers read `main`. Only the owner can close this gap, and on 2026-12-19 they chose to leave it open for now: they merge every PR themselves, with CI green.
 
 Verdicts: 4 clean, 39 minor, 5 needs work (`x-post-reader`, `route-planning`, `logo-design`, `write-clear-prose`, `building-in-public`). No skill is broken. "Needs work" here means a missing safeguard or a procedure kept as retyped prose, not bad guidance.
 
@@ -183,13 +183,13 @@ Against the ten points in the article's closing prompt. This repository is unusu
 | 5 | Cloud environment with limited network and scoped secrets | Superconductor's workspace plays this part. The gate needs python3, node and ripgrep and installs its Python packages into `.venv/` | Works: the gate passes in a fresh clone |
 | 6 | Acceptance tests, a verify skill, a check script | `scripts/check.sh` added. "Running the project" for a skill means using it on a task, so the with/without evals are this repo's verify step; ten skills have them | Check script done; evals cost money and stay manual |
 | 7 | Stop hook that runs the check script | None | Missing; see the caveat |
-| 8 | CI runs the check script on every PR; CODEOWNERS; protected default branch | CI ran a hand-kept list, now runs the gate. `main` is unprotected and there are no rulesets. No CODEOWNERS | CI done. Branch protection is the owner's to set |
+| 8 | CI runs the check script on every PR; CODEOWNERS; protected default branch | CI ran a hand-kept list, now runs the gate. `main` is unprotected and there are no rulesets. No CODEOWNERS | CI done. Branch protection deferred by the owner (below) |
 | 9 | A fresh reviewer and a short `REVIEW.md` | Superconductor's QA checks are the fresh reviewer. No `REVIEW.md` | Missing |
 | 10 | Project instructions say what done means and what is off limits | Tickets carry the task; `AGENTS.md` now carries the one command that defines done | Good |
 
 **The three riskiest gaps.**
 
-1. **`main` is unprotected, and merging publishes.** `npx skills add KevinGutowski/Skills` and the Codex installer read `main`, so a merged PR reaches every later install with nothing in between. GitHub reports `protected: false` and no rulesets. The last twelve PRs were merged by the owner with CI green and no GitHub review, which is fine for a solo repository, but nothing would stop an agent session with a write token from merging a red PR or pushing to `main`. Require a pull request and three CI jobs by name (`validate`, `oldest-python`, `setup-commands`), with no bypass for admins. Leave `browser-tests` running but not required (item 3 under "Open" says why). The repository is public, so this is free.
+1. **`main` is unprotected, and merging publishes.** `npx skills add KevinGutowski/Skills` and the Codex installer read `main`, so a merged PR reaches every later install with nothing in between. GitHub reports `protected: false` and no rulesets. The last twelve PRs were merged by the owner with CI green and no GitHub review, which is fine for a solo repository, but nothing would stop an agent session with a write token from merging a red PR or pushing to `main`. **Deferred by the owner on 2026-12-19.** With one person merging by hand, a ruleset would change nothing day to day, and it has upkeep: a required job that breaks for an outside reason blocks every merge (the runner image did this to `oldest-python` on this PR). It becomes worth it once something else can merge: auto-merge, an agent with merge rights, or a second contributor. The last item under "Open" has the ruleset to start with.
 2. **Operational skills guard irreversible actions with sentences.** Section 1, pattern 2. The token read, the self-attested write flag, the database helper with no dry run, and the unpinned `npx` installs are the ones to do first.
 3. **Checks that nothing runs.** Five browser tests are still outside every gate (`design-craft` gridlines and optical-nudge, `ui-fx` hold-to-confirm and snippet-checks, `web-design` stagger-check). The sixth, `make-font`'s suite, was in no gate and skips itself when its libraries are missing; the first time it ran on Python 3.11 it failed to import. `scripts/test_check_sh.py` now fails when a new check file is added and no gate runs it, and lists these five by name so they cannot be forgotten.
 
@@ -258,78 +258,21 @@ Two bodies (`design-craft`, `ai-experience-design`) sit within a few tokens of t
 
 ## Open, in priority order
 
-1. **Protect `main`** (owner; steps below).
-2. **Give the irreversible rules something that runs.** In order: `superconductor` (drop the flag from copyable examples; have `run-qa-check` look for a running check first), `research-cataloging` (dry-run default in `nocodb_helper.py`; a wrapper that refuses to overwrite an original; a cost-and-consent line before the first transcription chunk), `taste-canvas` (font-file check in preflight; refuse a non-local target under `--no-sandbox`), `faux-ui` (`contact-sheet.mjs` refuses a non-loopback host and an existing `--out` without a flag), `browser-verification` (`--allowed-domains` from the target by default).
-3. **Pin or gate the `npx` installs** in `taste-canvas`, `faux-ui`, `interface-review` and `react`: ask first, and compare the installed commit with the one that was read. `motion`'s pinned `npx motionscore` is the pattern. CI's `browser-tests` job has the same gap: it installs the newest `playwright` on every run. On 2026-12-19 that was 1.66.1, released two days earlier, whose WebKit build animates the CSS `d` property; the `svg-css-check` sentence saying it does not failed this PR, which had not touched it. Recommendation: leave it unpinned and do not make `browser-tests` a required check. A pin has to be raised by hand, and noticing browser changes is what these fixtures are for. Unpinned and required with no bypass is the combination to avoid: a Playwright release could then block every merge until the doc is corrected.
-4. **Wire the five browser checks into the `browser-tests` job** and empty the list in `scripts/test_check_sh.py`. When a second skill states a Python floor, add its scripts to the `oldest-python` job.
-5. **Ship scripts for `x-post-reader` and `route-planning`**, then cut the bodies to the judgment that is left.
-6. **Finish the scope-and-reason pass** on the open R7 rows in the verdict table. `write-clear-prose` and `rails` need a decision, not only wording: what "fingerprint level" means, and whether the default school follows the codebase.
-7. **Re-run the old patches on the current model** before cutting them: `ux-writing` error-message "Non-negotiables", `faux-ui` "Faults that come back every round", `write-clear-prose` voice matching (which has no eval), `web-design` "Most agent reviews start at step 8".
-8. **One inventory pass:** opening source counts, file counts, rule-number references, and relationship sections that describe a neighbour's contents.
-9. **Check the `user-onboarding` quote** against *Writing Is Designing*, ch. 5.
-10. **Add a negative control to the lookup trials.**
+1. **Give the irreversible rules something that runs.** In order: `superconductor` (drop the flag from copyable examples; have `run-qa-check` look for a running check first), `research-cataloging` (dry-run default in `nocodb_helper.py`; a wrapper that refuses to overwrite an original; a cost-and-consent line before the first transcription chunk), `taste-canvas` (font-file check in preflight; refuse a non-local target under `--no-sandbox`), `faux-ui` (`contact-sheet.mjs` refuses a non-loopback host and an existing `--out` without a flag), `browser-verification` (`--allowed-domains` from the target by default).
+2. **Pin or gate the `npx` installs** in `taste-canvas`, `faux-ui`, `interface-review` and `react`: ask first, and compare the installed commit with the one that was read. `motion`'s pinned `npx motionscore` is the pattern. CI's `browser-tests` job has the same gap: it installs the newest `playwright` on every run. On 2026-12-19 that was 1.66.1, released two days earlier, whose WebKit build animates the CSS `d` property; the `svg-css-check` sentence saying it does not failed this PR, which had not touched it. Decided 2026-12-19: leave it unpinned. A pin has to be raised by hand, and noticing browser changes is what these fixtures are for. If `main` is ever protected, do not make this job a required check while it is unpinned: a Playwright release could then block every merge until the doc is corrected.
+3. **Wire the five browser checks into the `browser-tests` job** and empty the list in `scripts/test_check_sh.py`. When a second skill states a Python floor, add its scripts to the `oldest-python` job.
+4. **Ship scripts for `x-post-reader` and `route-planning`**, then cut the bodies to the judgment that is left.
+5. **Finish the scope-and-reason pass** on the open R7 rows in the verdict table. `write-clear-prose` and `rails` need a decision, not only wording: what "fingerprint level" means, and whether the default school follows the codebase.
+6. **Re-run the old patches on the current model** before cutting them: `ux-writing` error-message "Non-negotiables", `faux-ui` "Faults that come back every round", `write-clear-prose` voice matching (which has no eval), `web-design` "Most agent reviews start at step 8".
+7. **One inventory pass:** opening source counts, file counts, rule-number references, and relationship sections that describe a neighbour's contents.
+8. **Check the `user-onboarding` quote** against *Writing Is Designing*, ch. 5.
+9. **Add a negative control to the lookup trials.**
+10. **Protect `main`, when something other than the owner can merge.** Deferred (section 3, gap 1). Start light: a branch ruleset that requires a pull request and the `validate` check, with admin bypass left on and "branches up to date" off. Leave `browser-tests` unrequired while Playwright is unpinned (item 2). Creating a ruleset needs the owner's login; the session token was refused on 2026-12-19.
 
 ## For the owner to do
 
 These need your machine, your account, or a decision.
 
-- **GitHub:** Settings → Rules → new branch ruleset for `main`: require a pull request, require status checks `validate`, `oldest-python` and `setup-commands` (pin them to GitHub Actions; `browser-tests` stays unrequired, as above), require branches to be up to date, no bypass. Then open a PR with a failing check and confirm it cannot merge. Skip required reviews while you work alone. All four jobs passed on this PR's second run (2026-12-19).
-  The same ruleset as a file, for the API or for Settings → Rules → Rulesets → New ruleset → Import a ruleset. Written from GitHub's ruleset format and not run: this session's token cannot change repository settings. `15368` is the GitHub Actions app, read from this PR's check runs. Save it as `main-ruleset.json`, then run `gh api -X POST repos/KevinGutowski/Skills/rulesets --input main-ruleset.json` with your own login.
-
-  ```json
-  {
-    "name": "Protect main",
-    "target": "branch",
-    "enforcement": "active",
-    "conditions": {
-      "ref_name": {
-        "include": [
-          "~DEFAULT_BRANCH"
-        ],
-        "exclude": []
-      }
-    },
-    "bypass_actors": [],
-    "rules": [
-      {
-        "type": "deletion"
-      },
-      {
-        "type": "non_fast_forward"
-      },
-      {
-        "type": "pull_request",
-        "parameters": {
-          "required_approving_review_count": 0,
-          "dismiss_stale_reviews_on_push": false,
-          "require_code_owner_review": false,
-          "require_last_push_approval": false,
-          "required_review_thread_resolution": false
-        }
-      },
-      {
-        "type": "required_status_checks",
-        "parameters": {
-          "strict_required_status_checks_policy": true,
-          "required_status_checks": [
-            {
-              "context": "validate",
-              "integration_id": 15368
-            },
-            {
-              "context": "oldest-python",
-              "integration_id": 15368
-            },
-            {
-              "context": "setup-commands",
-              "integration_id": 15368
-            }
-          ]
-        }
-      }
-    ]
-  }
-  ```
 - **On a machine where the skills are installed:** run `/doctor prompt-audit` and compare its proposals with the verdict table. It measures against the model you run; this audit could not. Re-run it at each model change.
 - **`/permissions`:** remove allow rules you no longer need; a specific one such as `Bash(git push *)` skips the classifier and also matches a force push.
 - **Decide** whether to commit the deny rules above, and whether a `REVIEW.md` is worth having given how Superconductor's QA checks are configured.
@@ -338,7 +281,7 @@ These need your machine, your account, or a decision.
 
 - **`/doctor prompt-audit` and `/skill-doctor`.** Both need installed skills and usage history. This audit is a read against the article's rubric by a current model, which is the same idea with less evidence.
 - **Behaviour.** No skill was run with and without a change. Every "over-applies" in this document is a prediction. Where a finding says to cut an old patch, the with/without eval is the test.
-- **CI, for the record, was checked.** The PR's first run (2026-12-19) failed two jobs: `oldest-python`, because GitHub offers no Python 3.9 for the Ubuntu 26.04 image (it now runs on `ubuntu-24.04`), and `browser-tests`, on one WebKit check (item 3 under "Open"). The second run passed all four jobs.
+- **CI, for the record, was checked.** The PR's first run (2026-12-19) failed two jobs: `oldest-python`, because GitHub offers no Python 3.9 for the Ubuntu 26.04 image (it now runs on `ubuntu-24.04`), and `browser-tests`, on one WebKit check (item 2 under "Open"). The second run passed all four jobs.
 - **The five browser tests.** Chromium did not start in this sandbox, so whether they pass today is unknown.
 - **Whether repo-level settings load in Superconductor sessions.** Inferred from the article's rule and this session's start folder.
 - **Classic branch protection details.** The branch API reports `protected: false`; the detailed endpoint was not readable with this session's token.

@@ -1102,4 +1102,4 @@ Ticket: "Take a look at the current skills and this article and audit them pleas
 - **Not folded:** the article's own numbers (89% against about 14%), its settings JSON, its hook script, and its product notes on plans and betas. Link out instead: https://code.claude.com/docs/en/best-practices.
 - **Audit side:** 22 skills edited for form (no descriptions changed, so no routing probes). `scripts/check.sh` replaces five hand-kept check lists and is what CI runs; `scripts/test_check_sh.py` fails when a check file is run by no gate.
 - **Found by running an unrun test:** `make-font/scripts/font_book.py` needed Python 3.12 for one f-string while the skill says 3.9+. Fixed; the suite is now in the gate.
-- **Open:** branch protection on `main`, enforcement code for the irreversible-action rules, five browser checks still outside CI. Listed in priority order in the audit.
+- **Open:** enforcement code for the irreversible-action rules, five browser checks still outside CI. Listed in priority order in the audit. Branch protection on `main` was deferred by the owner (2026-12-19) until something other than the owner can merge.
