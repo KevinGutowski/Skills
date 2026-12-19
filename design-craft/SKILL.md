@@ -7,7 +7,7 @@ description: "Raise design quality via craft method (noticing, range vs depth, f
 
 How to raise design quality and make interfaces feel right, at two altitudes: a **quality methodology** (this body) for evaluating work and deciding how far to push it, and **execution values** (references) for the concrete recipes. Decide *how good* and *how far* here; drop into the references to make the pixels right.
 
-*Provenance: [references/sources.md](references/sources.md) maps the craft corpus (read before citing a source); [references/coverage-gaps.md](references/coverage-gaps.md) tracks candidate exemplars and checks (read before promoting a rule). Quote sparingly, always attribute.*
+*Provenance: [references/sources.md](references/sources.md) maps the craft corpus (read before citing a source); [references/coverage-gaps.md](references/coverage-gaps.md) tracks candidate exemplars and checks (read before promoting a rule).*
 
 The methodology is one loop: **notice → explore wide → pick → push deep → evaluate against your facets → care past good-enough** — with live tuning and separation of concerns as the working mechanics. *(Header slugs like `/library/noticing` are article paths on Josh Puckett's Interface Craft, interfacecraft.dev — the primary source.)*
 
@@ -138,7 +138,7 @@ Minor's below-noticing variant: corrections nobody can point at are still the st
 
 ## Industry standards (`/library/industry-standards`)
 
-Daily-driver apps (iOS, Linear, Figma, Instagram…) set an **invisible bar**; below it, people silently discount your work and never tell you why. The bar is the **floor, not the goal**. Shortcut: **"start with how iOS would design it, then improve"** (web equivalent: default shadcn + Tailwind, then improve) — never from scratch. Exemplars: Family and Raycast. Your own bar drifts down without exposure (MDS) — keep seeing fantastic work. And AI-generated imagery is never ship-ready (Katie Dill): hand-rework it.
+Daily-driver apps (iOS, Linear, Figma, Instagram…) set an **invisible bar**; below it, people silently discount your work and never tell you why. The bar is the **floor, not the goal**. Shortcut: **"start with how iOS would design it, then improve"** (web: the project's own kit, else default shadcn + Tailwind, then improve) — not a blank page. Exemplars: Family and Raycast. Your own bar drifts down without exposure (MDS) — keep seeing fantastic work. Generated imagery is a draft, not ship-ready (Katie Dill): rework or replace what looks off.
 
 ## Recreate everything (`/library/recreate-everything`)
 

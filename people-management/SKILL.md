@@ -92,6 +92,7 @@ Zhuo's intersection rule: "spend your time and energy on the intersection of 1) 
 - [ ] Career conversations (3×45min) done for each report this year? → [growth-and-careers.md](references/growth-and-careers.md)
 - [ ] Feedback solicited before given; ≥50% positive; delivered direct, no sandwich? → [feedback-and-guidance.md](references/feedback-and-guidance.md)
 - [ ] Underperformer: expectations stated *explicitly*, early — or are you saving it for the review?
+- [ ] PIP or termination wording: drafted only as a starting point, with a note that HR or employment counsel edits it before it is sent? It goes to a person and becomes a record, and the rules depend on the jurisdiction and contract. → [hiring-and-firing.md](references/hiring-and-firing.md)
 - [ ] Delegating at the intersection rule, with at least one messy-project gift in flight?
 - [ ] Voltron staffed; skip-levels and comms plans run by protocol? → [meetings-and-comms.md](references/meetings-and-comms.md)
 

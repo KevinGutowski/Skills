@@ -669,7 +669,13 @@ def main():
         rows += f"<tr><td class='mono'>{esc(os.path.basename(p))}</td><td>{esc(s)}, desktop</td><td class='n'>{os.path.getsize(p) / 1024:.0f} KB</td></tr>"
         if wp:
             rows += f"<tr><td class='mono'>{esc(wp)}</td><td>{esc(s)}, web</td><td class='n'>{os.path.getsize(os.path.join(fdir, wp)) / 1024:.0f} KB</td></tr>"
-    css_snip = "\n".join(f'@font-face {{\n  font-family: "{family}";\n  src: url("{('webfonts/' + wp) if wp else ('ttf/' + os.path.basename(p))}");\n  font-weight: {w};\n  font-display: swap;\n}}'
+    # Local change (KevinGutowski/Skills): the path is built outside the f-string. It used to be an
+    # expression with single quotes inside this single-quoted f-string, which is a SyntaxError before
+    # Python 3.12, so the script did not load on the 3.9 to 3.11 that SKILL.md supports.
+    def face_src(p, wp):
+        return "webfonts/" + wp if wp else "ttf/" + os.path.basename(p)
+
+    css_snip = "\n".join(f'@font-face {{\n  font-family: "{family}";\n  src: url("{face_src(p, wp)}");\n  font-weight: {w};\n  font-display: swap;\n}}'
                          for p, (s, w), wp in zip(a.fonts, styles, web))
     checks = ""
     if check:

@@ -257,7 +257,7 @@ The wrong workflow infers the artist from visual style, declares non-matches "ne
 
 - **Never write a Japanese kanji artist name unless you can cite the source.** Before writing 森前武明 or any other name, grep all canonical sources for it. If zero hits, the name doesn't exist — do not write it.
 - **Never write a wrong kanji variant.** 池田晃将 ≠ 池田輝政; 坪島悠貴 ≠ 壺島誠; 田口義明 ≠ 田口善昭; 植葉 ≠ 上羽. Romanizations may coincide while kanji differ. Always grep the canonical TSV for the *kanji*, not the romanization.
-- **Visual style matching is evidence for grouping pieces, NEVER proof of who made them.** Two pieces that look like the same artist's hand → label as "by same artist, name TBD." Don't promote the inference to "by artist X."
+- **Visual style matching is evidence for grouping pieces, never proof of who made them.** Two pieces that look like the same artist's hand → label as "by same artist, name TBD." Don't promote the inference to "by artist X."
 - **A piece marked "unattributed" in the canonical source stays unattributed.** Don't infer-then-promote.
 
 The catalogued visual-labeling failure modes (silhouette confusion, crop-vs-wide-shot blindness, wrong-reference comparison, composition misreading, texture-to-medium inference) are in `archival-research/checklists-and-templates.md` — review them before any vision-labeling pass.

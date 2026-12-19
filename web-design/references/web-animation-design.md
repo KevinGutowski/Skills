@@ -9,7 +9,7 @@ A comprehensive guide for creating animations that feel right, based on Emil Kow
 - Scope: requested effects are exempt
 - Theme Note
 - Quick Start
-- Review Format (Required)
+- Review Format
 - Review Method: Flag Triggers, Fix Order, Verdict
 - The Easing Blueprint
 - Timing and Duration / Duration Guidelines
@@ -64,27 +64,15 @@ Every animation decision starts with these questions:
 
 Naming an effect someone can only describe → [animation-vocabulary.md](web-animation-design/animation-vocabulary.md). More than one element moving on the same event → [choreography.md](web-animation-design/choreography.md). Dropped frames → [animation-performance.md](web-animation-design/animation-performance.md).
 
-## Review Format (Required)
+## Review Format
 
-When reviewing animations, you MUST use a markdown table. Do NOT use a list with "Before:" and "After:" on separate lines. Always output an actual markdown table like this:
+Report animation review findings as one markdown table, one row per issue, because before and after are easier to compare side by side than in stacked "Before:" / "After:" lines. Add a third **Why** column when the reader needs the reason (one clause per row), and cite `file:line`. A single finding, or a surface that does not render tables (a commit message, a code comment), gets a sentence.
 
 | Before                            | After                                           |
 | --------------------------------- | ----------------------------------------------- |
 | `transform: scale(0)`             | `transform: scale(0.95)`                        |
 | `animation: fadeIn 400ms ease-in` | `animation: fadeIn 200ms var(--ease-out)`       |
 | No reduced motion support         | `@media (prefers-reduced-motion: reduce) {...}` |
-
-Wrong format (never do this):
-
-```
-Before: transform: scale(0)
-After: transform: scale(0.95)
-────────────────────────────
-Before: 400ms duration
-After: 200ms
-```
-
-Correct format: A single markdown table with | Before | After | columns, one row per issue. Add a third **Why** column when the reader needs the reason (one clause per row), and cite `file:line`.
 
 ## Review Method: Flag Triggers, Fix Order, Verdict
 
@@ -438,7 +426,7 @@ Frame budget: 16.7ms at 60Hz, about 8ms at 120Hz — design against the smaller.
 <motion.div animate={{ x: 100 }} />
 ```
 
-An earlier revision of this file said the shorthands are never hardware accelerated; per Kowalski's 2026 skills that stopped being true at Motion 14.2. Check the installed version before flagging it. Layout animations (`layout`, `layoutId`), `onUpdate`, and drag-driven motion values stay on the main thread in every version.
+Per Kowalski's 2026 skills, the shorthands are hardware accelerated from Motion 14.2 on. Check the installed version before flagging it. Layout animations (`layout`, `layoutId`), `onUpdate`, and drag-driven motion values stay on the main thread in every version.
 
 ### CSS vs. JavaScript
 

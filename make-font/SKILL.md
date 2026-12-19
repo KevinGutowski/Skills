@@ -24,7 +24,7 @@ Scripts live in this skill's `scripts/`. Every script answers `--help`.
 
 - Python 3.9+ with `fonttools`, `brotli`, `uharfbuzz`, `numpy`, `pillow`, and `skia-pathops` (overlap removal). `fontbakery` is optional; when absent, its gate reports "not run". When present, the gate fails only on problems the base did not already have.
 - Node 18+ with Playwright and a Chromium for the specimen PDF only (`npm i -D playwright && npx playwright install chromium`; on a bare Linux box also `npx playwright install-deps chromium`).
-- Run Python as `python3 -I <skill>/scripts/<name>.py` and pass paths. Work in a scratch folder outside the skill.
+- Run Python as `python3 -I <skill>/scripts/<name>.py` and pass paths. `-I` keeps Python from importing a module out of the working folder, which holds downloaded files, or from user site-packages; if a library is missing under it, install it into a virtual environment and keep the flag. Work in a scratch folder outside the skill.
 - **Network:** only step 4 goes online, and only to fetch the font catalogue and candidate font files (`api.fontsource.org`, `cdn.jsdelivr.net`, `api.github.com`, `raw.githubusercontent.com`). It sends no reference data. `--offline` with `--local <dir>` skips it. Downloaded fonts go in the cache folder and are parsed, never executed.
 
 ## Steps
