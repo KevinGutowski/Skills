@@ -1,3 +1,6 @@
+# Batuhan Karasakal's design skills — 2026-12-22
+Screened all 30 [catalog entries](https://www.itsbatu.com/skills/) and matched their downloads to GitHub revision `63f63a8`. Folded selected methods into `web-design`, `design-craft`, `frontend-design`, `data-viz` and `ux-writing`. [Coverage, decisions and parked material](itsbatu-source-mining-2026-12.md).
+
 # Motion AI Kit re-sync — DONE 2026-12-01
 Re-vendored the free `motion` skills from `motiondivision/ai-kit` `293de53` (MIT, kit 8.0.0). New layout `animate/ docs/ add-component/ upgrade/ css-spring/ transition-preview/`, mirroring upstream names. The 14.2 library notes were dropped now that upstream states them; the Base UI note was kept. `performance-audit/` was not synced, because upstream gates the methodology behind Motion+; kept as is by owner decision, with a note on the current route. Details: `docs/motion-ai-kit-sync-2026-12.md`.
 

@@ -41,6 +41,7 @@ A spring or transition during tracking makes the element trail the finger. A fix
 - **Capture the pointer.** `pointerdown` → `el.setPointerCapture(e.pointerId)`, so tracking survives the pointer leaving the element. Ignore additional pointers once a drag has started.
 - **Keep the grab offset.** Record where inside the element the pointer landed and preserve it; never recentre the element under the finger.
 - **Keep a short history.** Store the last few `pointermove` positions with timestamps. Release velocity comes from that window, not from total distance ÷ total time (which under-reports a drag that paused and then flicked).
+  - **Try two opposite releases** (Karasakal). Flick, hold still, then lift. Age the samples at release so a pause cannot replay an old throw. For projected snap points, drag past the midpoint then flick back and release immediately. A strong enough reverse velocity should bring the projected landing back across the midpoint.
 - **Write `transform` straight onto the dragged element** (or a Motion value bound to it). Two things to avoid, both measured failures in Vaul/Sonner: a React state update per move event (a render per frame), and a CSS variable set on an ancestor (inherited, so every descendant restyles — the drag went laggy past roughly 20 list rows).
 - **Rubber-band past limits.** Either a library constant (Motion `dragElastic` ≈ 0.2) or progressive resistance, where each extra pixel of overshoot moves the element less:
 

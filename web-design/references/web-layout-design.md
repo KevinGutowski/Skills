@@ -2,7 +2,7 @@
 
 *Scope: Structure and adapt web layouts through grouping, shared edges, content-driven breakpoints, container queries, logical properties, safe areas, reflow, and discoverable overflow. Visual polish → `design-craft`; type measure/wrapping → web-typography; interaction strategy → `design-principles`; accessibility mechanics → web-accessibility.*
 
-**Sources:** Current platform mechanics come from MDN and W3C/WAI; interface heuristics are adapted from Jakub Krehel's `better-layout` skill and stay explicitly subordinate to project evidence and standards.
+**Sources:** Current platform mechanics come from MDN and W3C/WAI; interface heuristics are adapted from Jakub Krehel's `better-layout` skill and [Karasakal](sources.md) and stay explicitly subordinate to project evidence and standards.
 
 ## Contents
 
@@ -10,6 +10,7 @@
 - Grouping and alignment
 - Flow-relative layout and RTL
 - Adapt at the owning boundary
+- Resizable panels and split panes
 - Reflow and content stress
 - Safe areas and stable controls
 - Discoverable overflow and disclosure
@@ -93,6 +94,14 @@ Choose a breakpoint where the content stops working, not because a framework nam
 
 Test the smallest and largest supported sizes first, then the transition points. A breakpoint is good when the layouts on both sides are valid and the switch happens before clipping, crowding, or unreadable measure begins.
 
+**Watch nested breakpoints together** (Karasakal). Shrink the window slowly with the sidebar open. If a table becomes cards, switches back to a table when the rail collapses, then becomes cards again, collapse the rail earlier. Measure the required content width plus open rail, gutters and padding with the longest labels. Test both directions, including a manually resized rail.
+
+## Resizable panels and split panes
+
+- **Constrain both sides** (Karasakal). Start with the widths at press time. For a group that redistributes space, limit travel to the least of requested distance, spare width above the shrinking panes' minima and available growth below the expanding panes' maxima. Transfer that amount nearest first on each side. A request for 80px with 50px to spare and room to grow 30px moves the divider 30px. Solve a nested split inside the space its parent gives it.
+- **Track directly.** Give the thin line a wider hit area clear of adjacent controls and scrollbars. Remove size transitions during drag. Escape restores the snapshot. Save committed sizes by layout, recheck them against the current container on restore and offer reset. If the minima won't fit, switch to a compact layout. Keep a way to reopen a collapsed pane. Move focus out before hiding it and remove hidden controls from keyboard navigation. A visible icon rail stays operable.
+- **Make it operable.** For a movable splitter, follow the [APG window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) as a design starting point. Use a focusable separator named for the primary pane with orientation, controlled pane, current value and bounds. Arrow keys move the divider along its travel axis. For a collapsible pane, Enter can collapse and restore. Offer a non-drag size control too. Test focus after collapse and which way the pane grows in RTL.
+
 ## Reflow and content stress
 
 WCAG 2.2 Reflow requires vertically scrolling content to work at a width equivalent to `320 CSS px` without losing information/functionality or requiring two-dimensional scrolling, except where two-dimensional layout is essential.
@@ -120,7 +129,11 @@ Stress-test with:
 - Store Persian ی/ک (U+06CC/U+06A9) and Arabic ي/ك (U+064A/U+0643) as typed, but treat them as equivalent for search and validation. Rejecting one form locks out users whose keyboard sends the other.
 - Format digits and dates with the locale: `Intl.NumberFormat('fa-IR')` gives ۱٬۲۳۴, and `Intl.DateTimeFormat('fa-IR')` uses the Solar Hijri calendar. Never hard-code Western digits or the Gregorian calendar.
 
-Locale mechanics for every language (Vercel, Web Interface Guidelines; formatting failures and plural rules are in `design-craft` (worst-case-data)): build dates, numbers, and currency with `Intl.DateTimeFormat` / `Intl.NumberFormat` rather than hand-assembled strings; choose the language from `Accept-Language` or `navigator.languages`, never from IP geolocation; and mark brand names, code tokens, and identifiers `translate="no"` so browser auto-translation leaves them intact.
+Locale mechanics for every language (Vercel, Web Interface Guidelines; formatting failures and plural rules are in `design-craft` (worst-case-data)): build dates, numbers, and currency with `Intl.DateTimeFormat` / `Intl.NumberFormat` rather than hand-assembled strings; honor the chosen locale, falling back to `Accept-Language` or `navigator.languages` instead of IP geolocation; and mark brand names, code tokens, and identifiers `translate="no"` so browser auto-translation leaves them intact.
+
+**Separate the value from its presentation** (Karasakal). Carry the resolved locale and relevant time zone from server render through hydration. Currency comes from the amount. Changing the viewer's language can change separators and symbol placement without converting USD to EUR. On a mixed-currency screen, disambiguate shared symbols and avoid combining amounts without an explicit conversion. Follow the amount's storage scale for conversion and its currency and task for displayed precision. Compare JPY and a three-decimal currency such as KWD with [Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat).
+
+Test a real zero beside missing data, a negative delta that rounds to zero, and two different values that abbreviate to the same label. Keep exact values available for inspection, sorting and export. Copy a styled negative number into its destination and check that it still parses. Keep typography substitutions out of commands, identifiers and editable data. For columns see [data-tables.md](data-tables.md).
 
 The external source's `30–40%` translation expansion is a useful test stimulus, not a safe sizing formula. Real expansion varies by source language, target language, string length, and context.
 

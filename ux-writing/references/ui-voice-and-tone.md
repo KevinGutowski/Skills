@@ -16,6 +16,7 @@ Sten adds the designer-process reason: writing is also a way to think before UI 
 - Dial the tone for the moment
 - Write the screen — PACE
 - Simplify — four small edits with big impact (2025)
+- UI casing and terminology audit
 - Localization-ready writing (2017 global-audience layer)
 - Keep it useful (the guardrail both talks share)
 - Checklist
@@ -107,6 +108,15 @@ This is not documentation theater. It is a cheap coherence test. If the brain du
 Two boundaries on the simplify pass (Metts & Welfle ch. 3):
 - **When words can't fix it, the module is wrong.** From Welfle's impasse over an overloaded notification string: "We either need to be concise, or we need to simplify the functionality." Escalate to design/product rather than writing around complexity.
 - **Strategy before writing.** Kristina Halvorson: "strategy tells you what to do . . . and, by default, what not to do" — align on a directional statement first; it's the cheapest copy-review filter you'll ever get.
+
+## UI casing and terminology audit
+
+For a consistency pass, take the word list into the product (Karasakal, [sources.md](sources.md)).
+
+1. Group visible strings by **locale and role**. Compare buttons with buttons, page titles with page titles. Sample multiword labels. “Export” alone gives no evidence for sentence case versus title case. For a shared string, inspect where it appears before changing it.
+2. Record the split, representative exceptions and proposed fix. If nine buttons read like “Export report” and one reads “Import Report”, check the product guide and whether Report is a name. A majority is a lead. On the web the fallback here is sentence case. Respect the platform, locale and protected names.
+3. For each concept list its meaning, preferred term, variants to review and exclusions. “Team” and “workspace” might have different permissions. Compare what each controls before merging the names. Exclude quoted customer text, legal language and generated files from automatic changes.
+4. Correct the authored string in its source locale. Treat visual styling separately. Recheck the initiating action, confirmation, success and recovery together. “Remove member” followed by “Account deleted” may reveal a different operation, even if both labels follow the casing rule.
 
 ## Localization-ready writing (2017 global-audience layer)
 

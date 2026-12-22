@@ -4,6 +4,8 @@ This is a top-level provenance map for the web-design router.
 
 ## Reference map
 
+- [Batuhan Karasakal’s skills](https://github.com/batuhankarasakal/Skills/tree/63f63a8ae0d8cafcf26c31509aab0cf95c485395/skills) (MIT, screened 2026-12-22) supplied interaction examples and failure cases. [canvas-interactions.md](canvas-interactions.md) covers the board geometry and marquee selection, and [data-tables.md](data-tables.md) covers row identity and query scope. Both link independent examples. Smaller additions cover sizing and formatted values in web-layout-design, date input in form-design, keyboard and player behavior in web-accessibility, loading and rollback in web-performance, and interruptions in choreography and gestures. The source's presets are optional. Full inventory in `docs/itsbatu-source-mining-2026-12.md`.
+
 - `web-typography.md` covers typography, font loading, scale, line length, OpenType, and related web type craft.
 - `web-layout-design.md` covers grouping, alignment, logical properties/RTL, container queries, reflow, safe areas, and discoverable overflow. Platform mechanics are grounded in current MDN/W3C guidance; interface heuristics are attributed to Jakub Krehel's external skill collection.
 - `apple-installed-web-apps.md` covers iOS/iPadOS Home Screen and macOS Add to Dock behavior. It adapts Joe Bell's production-oriented `apple-web-app` skill at revision `3c875dd53150e763d82da3516a8a0dde21adc8c7`, retaining current WebKit/Apple sources as authority and treating private device observations, community-derived Safari 26 thresholds, and version workarounds as re-test candidates. https://github.com/joe-bell/skills/tree/main/skills/apple-web-app

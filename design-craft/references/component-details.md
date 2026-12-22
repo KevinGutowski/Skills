@@ -1,6 +1,6 @@
 # Component Details
 
-*Scope: Exact, component-scoped decisions for small recurring UI parts: how wide a dropdown menu is, how its rows are built, how long a tooltip waits, how an empty state is built and sized. Use when building or reviewing one of these components and the question is "what value, and why". Not a theme: these apply under any of the craft themes unless the theme states its own value.*
+*Scope: Exact, component-scoped decisions for small recurring UI parts: how wide a dropdown menu is, how its rows are built, how long a tooltip waits, how a preview stays open, how an empty state is sized and how selection survives editing. Use when building or reviewing one of these components and the question is "what value, and why". Not a theme: these apply under any of the craft themes unless the theme states its own value.*
 
 **How this file relates to its neighbours.** A rule that belongs to one mechanism and applies to many components stays with the mechanism (hit areas in [surfaces.md](surfaces.md), motion in `web-design` (web-animation-design), stress data in [worst-case-data.md](worst-case-data.md)). This file is organized by component: it holds what is specific to that component and points to the mechanism rules it depends on. Add a component here when a source gives a complete, measured answer for it.
 
@@ -11,6 +11,7 @@
   - Rows
   - Keyboard
   - How design systems size menus
+- Submenu aim and hover previews
 - Tooltips
   - Timing: delay the first, skip the rest
   - When not to wait
@@ -114,6 +115,14 @@ All four size menus from their content and bound them; only the numbers differ. 
 | Dukkon | 132px | 240px |
 
 When a project already uses one of these systems, keep its numbers. The structure (hug, floor, ceiling) is the rule; 132/16/240 is the default when nothing else decides.
+
+## Submenu aim and hover previews
+
+For web surfaces that people can enter, distinguish passing over the trigger from deliberately opening it (Karasakal).
+
+- **Diagonal travel.** When the pointer leaves a row for its submenu, form a corridor from departure to the two near corners of the open panel. Use the actual edge after a placement flip. While movement heads through it toward the panel, keep the owning row highlighted even across siblings. Release the hold on reversal or after a short stall over another row. Test a slow diagonal, a direct move down the list and a panel opening to the left. Compare [Floating UI's safe polygon](https://floating-ui.com/docs/usehover#safepolygon).
+- **Passive preview.** A brief pass over a cover cancels the pending preview. On dwell, keep the source in place and open a separate surface without moving focus. Bridge the gap and keep it open while either surface has pointer or focus. Escape dismisses without requiring pointer travel. Suppress immediate reopening under a stationary pointer. See [WCAG content on hover or focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
+- **Explicit activation.** A dedicated preview button works by keyboard, click or tap. If hover already opened it, activation pins it. Keep a destination link's ordinary navigation. For an interactive reader use a labelled nonmodal surface, move focus inside on explicit open, keep Close reachable and restore focus to the trigger on Escape or Close, including a click on Close. Let an outside press focus its own target. Check the last card at high zoom, limit the reader to the visible viewport and scroll its body.
 
 ## Tooltips
 
@@ -338,6 +347,8 @@ Either way:
 - Announce the count for screen readers (ours): `aria-multiselectable="true"` on the listbox and `aria-selected` on each option carry the state; the count is a live-region message.
 - **Listbox only when the rows hold nothing else interactive** (APG). The listbox pattern assumes options with no interactive content inside them. Matter's row checkboxes fit only as indicators: draw them with `aria-hidden="true"` and let `aria-selected` carry the state. If a row holds its own buttons, links or real checkboxes (Matter's hover archive and ⋯ buttons, for example), use the APG grid pattern, where each cell can take focus, or a plain list of focusable controls. Don't nest controls inside a listbox option.
 
+For selection across pages see `web-design` (data-tables). For a drag rectangle that shrinks and scrolls with the pointer see `web-design` (canvas-interactions).
+
 ## Text selection toolbar
 
 A toolbar that appears over selected text (highlight, note, share) has to wait until the selection is finished. Matter's 2026 redesign of this toolbar (single source: post and video) shows where it goes wrong.
@@ -348,6 +359,10 @@ A toolbar that appears over selected text (highlight, note, share) has to wait u
 - **Label each action with its key.** Matter's toolbar sits above the selection and reads "Highlight H · Add note N · Copy ⌘C · Share quote Q · Ask Co-Reader A". The mouse path teaches the keyboard path, as in [linear-product-craft.md](linear-product-craft.md) → Interaction Details.
 - **Turn the toolbar into the note field.** Choosing "Add note" changes the toolbar into a text field in the same place, anchored to the same selection. A second popover would cover the text the note is about. Matter's field says "Add a note…" and its Submit button, marked with ↩, stays disabled until something is typed. The saved note sits in the margin beside the highlight.
 - Keyboard path (ours): a selection made with Shift and the arrow keys needs the same actions, either on a shortcut or from the toolbar reached by keyboard.
+
+**In a rich-text editor** (Karasakal), keep the selection in the editor's model while focus visits the toolbar. Position from the selected range, including a keyboard selection. Recompute after scroll, reflow or remote edits. Map the range through intervening changes or dismiss if its target vanished. Test by selecting backwards across a line break, opening the toolbar by keyboard and applying a mark. Escape should return to the text with the intended selection intact.
+
+**Slash commands and mentions.** Anchor suggestions to the trigger character so the menu stays put as the query grows. A stationary pointer over a reranked list should leave the keyboard choice alone. Keep focus in the editor as the active suggestion changes. Suspend shortcuts, menu opening and acceptance during IME composition. Have the editor replace the trigger and query together in one undoable change. Try typing a second query before the first search returns and reject stale results. Compare [Tiptap suggestions](https://tiptap.dev/docs/editor/api/utilities/suggestion).
 
 ## Position marks on the scroll edge
 

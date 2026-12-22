@@ -2,7 +2,7 @@
 
 *Scope: the relationships between animations that answer the same event — what moves, in what order, how much they overlap, and what stays still. Use for staggered lists, hero entrances, view swaps inside a container, multi-step flows, removals where siblings close a gap, morphs between rich states, and icon/background/accent sequences. A single animation's easing, duration, and origin stay in [web-animation-design](../web-animation-design.md); the file-structure pattern for sequenced code (storyboard comment, `TIMING` object, `stage` integer) stays in [PRACTICAL-TIPS.md](PRACTICAL-TIPS.md).*
 
-Source: Emil Kowalski's `choreograph` skill and its recipes (emilkowalski/skills, MIT, rev `715c180`, 2026-11), adapted. Values belong to the Kowalski motion theme this cluster already uses.
+Adapted from Emil Kowalski's `choreograph` skill and its recipes (emilkowalski/skills, MIT, rev `715c180`, 2026-11). The surface morph, page transition, list update and changing text examples draw on [Batuhan Karasakal’s skills](../sources.md). Motion values follow the Kowalski theme.
 
 ## Contents
 
@@ -15,6 +15,8 @@ Source: Emil Kowalski's `choreograph` skill and its recipes (emilkowalski/skills
 - Step 3 — Hook secondary motion to a moment
 - Step 4 — Scale timing to the size of the change
 - Step 5 — Direction and exits
+- Page transitions and scroll restoration
+- List updates and changing text
 - Worked example: a gesture-driven card carousel (Briggs)
 - Interruption checks
 - Attention loops
@@ -114,8 +116,21 @@ Fixed timing is wrong when the size of the change varies.
 - **Direction follows the mental model.** Forward: new content enters from the right, old leaves left. Back: the reverse. Sibling-menu content enters from the side of the trigger the user came from.
 - **Exits read their direction when they start.** In Motion, pass direction through `custom` on *both* `AnimatePresence` and the child, or the leaving element uses the direction it mounted with.
 - **Exits are simultaneous, shorter, simpler.** Never reverse-stagger a group out; the user already decided to leave. Demos that stagger the exit in reverse (`ui-fx` control-patterns, the `sibling-count()` tip [above](#css-stagger-with-sibling-index)) are showing an effect. In product UI the exit stays simultaneous.
-- **An exit matches its entry** — what slid in from the right leaves to the right, not by fading.
+- **An exit matches its entry** when the spatial relationship still holds. For a surface morph, measure the trigger again on close. If it moved, return to its current position. If it disappeared or scrolled out of sight, fade in place and choose a visible focus destination ([web-accessibility.md](../web-accessibility.md)).
 - For small containers or similar views, replace a full-width slide with a crossfade plus an ~8px shift and light blur: the eye barely travels and the change still reads.
+
+## Page transitions and scroll restoration
+
+When a route change warrants motion, match the parts that persist (Karasakal). Test the same task with movement removed.
+
+- **Direction.** Keep shared chrome still. Skip the slide if the browser already animates navigation. A breadcrumb up the hierarchy can be a return even when it adds history. For sibling tabs use their visual order. In a split view swap the detail pane alone.
+- **Shared elements.** If sharing an avatar between list and detail, pair the opened record alone when both endpoints are visible. On Back restore scroll for that history entry before capturing the destination and return focus to the originating item if available without undoing the scroll restoration. Keep focus on a tab for tab changes. On a slow route favor a ready page over a delayed slide. Try A → B → C with B arriving last. It should neither replace C nor claim focus.
+
+## List updates and changing text
+
+- **Live lists.** When the reader has scrolled away from the newest edge, queue incoming items behind a count button. If inserting above them, save a visible row's ID and offset within the scroller. After layout correct any remaining offset difference so the same line stays put. Test variable-height rows. Undo during exit should cancel removal for that ID and leave one interactive row. Avoid moving the whole feed for each new item.
+- **Changing numbers.** If a counter warrants motion, align by place value from the decimal separator, keeping signs, units and grouping separate. In 99 → 109 the units digit stays put. Reserve the larger width and expose the actual result once, without announcing intermediate frames. Keep dashboard conventions in `data-viz` (editorial-interaction).
+- **Streaming text.** Keep completed blocks stable. Update the unfinished tail in readable chunks and flush at completion. Test a long URL and scripts without spaces so waiting for a word boundary cannot stall the reply. Let people scroll away, select and copy earlier text without being pulled back to the bottom.
 
 ## Worked example: a gesture-driven card carousel (Briggs)
 
