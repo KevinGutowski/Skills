@@ -96,6 +96,8 @@ Prefer visual ideas that can be implemented faithfully, then inspect the live re
 ## Field tactics
 
 - Strong imagery multiplies the design; source or create it deliberately.
+- **Make a small object recognizable** (Karasakal). For a line illustration, name the nearest lookalike and the part that rules it out. A bare rectangle with a slot could be a scanner. Give a printer a sheet emerging from the output tray. Hide the caption and inspect at final size. Remove incidental detail before sacrificing that feature.
+- **Check dimensional icons as a set.** Use one approved example for angle, lighting and material. Compare silhouettes at the same display size. If the example's object keeps showing up in unrelated subjects, use a different approved member for comparison. Inspect cutouts over light and dark fills. A mug handle needs a transparent opening while the white glaze and highlights stay intact. For interface glyph systems see `design-systems` (icon-systems).
 - For an image fade into a section, sample the boundary color and blend with a matching gradient rather than leaving a visible band.
 - For a light band around an image, raising highlights and testing a multiply blend can remove the seam; verify the result across the actual image set.
 - Bring a concrete end state and iterate one concern at a time; a one-shot request with no product vision produces arbitrary styling.

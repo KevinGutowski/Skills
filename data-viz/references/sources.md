@@ -16,6 +16,8 @@ Use this as provenance for `data-viz`. It is not a quote bank.
 
 ## Editorial And Interactive Craft
 
+- [Batuhan Karasakal’s skills](https://github.com/batuhankarasakal/Skills/tree/63f63a8ae0d8cafcf26c31509aab0cf95c485395/skills) (MIT, screened 2026-12-22). The chart-motion range change and interrupted sort cases informed the update checks. Compare [D3 keyed joins](https://d3js.org/d3-selection/joining) for record identity.
+
 - Hyperagent public skill `nyt-data-viz` from `alexmcdonnell-airtable/hyperagent-public-skills` — practitioner source for NYT/Upshot-style production patterns and D3 failure cases. Treat as source material, not as scripts or house style to import wholesale.
 - Kevin Dukkon, *How to design empty states* (https://www.kevdu.co/reads/empty-states, 2026-11-18) — missing-is-not-zero rule under Product Dashboard Conventions. It cites Datawrapper Academy *Patchy data* and Grafana's No value option; not re-read.
 - Local distilled reference: `editorial-interaction.md`.

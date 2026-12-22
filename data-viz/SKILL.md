@@ -17,7 +17,7 @@ Read the reference that matches the task:
 
 - **Choosing a chart** (which type fits the data and question; building dashboards, reports, decks, frontend visuals): [references/chart-selection.md](references/chart-selection.md); deep dive: chart-decision-matrix (full prefer/use-when/avoid-when table)
 - **Critiquing or redesigning** (graphical integrity, data-ink ratio, chartjunk, small multiples, dense displays, visual encodings): [references/tufte.md](references/tufte.md); deep dives: tufte-principles (critique vocabulary), analytical-design (sparklines, layering, dense dashboards)
-- **Editorial and interactive chart craft** (NYT/Upshot-style chart pages, dashboard polish, direct labels, annotations, hover hit testing, tooltip behavior, mobile prepublish checks): [references/editorial-interaction.md](references/editorial-interaction.md)
+- **Editorial and interactive chart craft** (NYT/Upshot-style chart pages, dashboard polish, direct labels, annotations, chart motion across range changes, hover hit testing, tooltip behavior, mobile prepublish checks): [references/editorial-interaction.md](references/editorial-interaction.md)
 - **Sources and gaps** — provenance map and parked candidate standards: [references/sources.md](references/sources.md), [references/coverage-gaps.md](references/coverage-gaps.md)
 
 Typical flow: select the type first (chart-selection), refine integrity/density with the critique principles (tufte), then use editorial-interaction when the chart must ship as a polished page, dashboard, or interactive artifact. For the *in-app experience* around a chart — platters, progressive disclosure, Swift Charts, Audio Graphs, accessibility labels — use `apple-design` (chart-experience-design) instead.

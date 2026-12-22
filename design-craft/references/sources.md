@@ -5,6 +5,7 @@ and reference files. Other inline-cited sources (Stammy, Practical UI, MDS,
 Hollick, Jhey Tompkins, etc.) carry their citations in the body files.
 
 ## Contents
+- Batuhan Karasakal
 - Adam Wathan and Steve Schoger
 - Impeccable (Paul Bakaus)
 - Kosta — *Tactile design*
@@ -21,6 +22,10 @@ Hollick, Jhey Tompkins, etc.) carry their citations in the body files.
 - Kevin Kold / @kvnkld
 - Emil Kowalski — open skills (aiforui.dev)
 - Emil Kowalski — animations.dev installer skills
+
+## Batuhan Karasakal
+
+- [Batuhan Karasakal’s skills](https://github.com/batuhankarasakal/Skills/tree/63f63a8ae0d8cafcf26c31509aab0cf95c485395/skills) (MIT, screened 2026-12-22). Blended strokes and liquid glass inform [surfaces.md](surfaces.md). Hover intent, hover picture-in-picture and editor craft inform [component-details.md](component-details.md). The in-page preview is a separate control from a destination link.
 
 ## Adam Wathan and Steve Schoger
 

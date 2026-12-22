@@ -338,6 +338,8 @@ Production values from his "Contrast borders" CodePen (sources.md):
 | Elements on varied backgrounds | Hairline separators in dense UI |
 | Hover/focus states for lift effect | |
 
+For a **decorative outer edge** in the translucent ring style (Karasakal), compare the same card over white, tinted and dark backgrounds with elevation on and off. Try translucent dark ink on light surfaces and light ink on dark ones. Put the edge first in the shadow stack and change the lift layers on hover. If trying a half-pixel hairline, compare 1× and 2× output and use a full pixel where the edge disappears. Check for clipping on the outer wrapper. Keep the focus indicator and any required field boundary independent of this decoration.
+
 ## Natural Shadow Stacks
 
 When a surface needs richer elevation than a single shadow, build a stack with internally consistent geometry. Briggs' production recipe (CodePen in [references/sources.md](sources.md)):
@@ -521,6 +523,7 @@ Web port of Apple's material rules, for floating chrome built with `backdrop-fil
 - **Bigger surfaces read as thicker.** A sheet gets more blur and a deeper shadow than a chip. Shadow can be heavier over busy content and lighter over plain backgrounds.
 - **Scrim means modal.** A blocking task pairs the surface with a dimming scrim and pushes the background back. A parallel, non-blocking panel uses translucency and offset with no scrim. Stacked sheets dim and push back each parent in turn.
 - **Text over blur needs help.** Flat gray text washes out over changing content: raise contrast and weight slightly, and put color on a solid layer rather than the translucent one.
+  - **Stress the backdrop** (Karasakal). For a liquid glass effect, keep refraction behind the controls. Scroll a bright patch, a dark image and a hard light–dark edge under the same label. Inspect contrast under the letters at the weakest point. An average tint across the pane can miss a bright patch under a single word. Use the opaque fallback if the content behind it is unpredictable and legibility cannot be established.
 - **Scroll-edge fade instead of a hard divider.** Where content passes under floating chrome, fade a small blur or gradient mask at the overlap instead of drawing a 1px border, and only where chrome actually overlaps content.
 - **Materialize, don't just fade.** Animate blur radius and scale together on enter and exit so the surface arrives as a material. Blur is paint-heavy; check the cost in `web-design` (web-animation-design)'s animation-performance member before animating it on large surfaces.
 - **Honor the preference queries.** Under `prefers-reduced-transparency: reduce`, raise the background opacity and drop the blur; under `prefers-contrast: more`, go near-solid with a defined border. See `web-design` (web-accessibility).

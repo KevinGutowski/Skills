@@ -65,7 +65,7 @@ The list is adapted from Vercel's Web Interface Guidelines (`vercel-labs/web-int
 - Full-bleed layouts respect `env(safe-area-inset-*)`.
 - No accidental horizontal scroll: fix the overflowing content rather than hiding it everywhere.
 - Layout uses flex or grid, not JavaScript measurement.
-- Dates and numbers go through `Intl.DateTimeFormat` / `Intl.NumberFormat`, never hardcoded formats. Language comes from `Accept-Language` / `navigator.languages`, not IP. Brand names, code tokens, and identifiers carry `translate="no"` so browser translation does not garble them.
+- Dates and numbers go through `Intl.DateTimeFormat` / `Intl.NumberFormat`, never hardcoded formats. Honor the user’s chosen locale first. Fall back to `Accept-Language` or `navigator.languages` instead of IP geolocation. Brand names, code tokens, and identifiers carry `translate="no"` so browser translation does not garble them.
 
 ### `web-design` (web-performance)
 

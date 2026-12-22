@@ -2,13 +2,14 @@
 
 *Scope: Design web forms — the Dannaway method: single column, field types, 3 button weights, destructive friction. Use for web forms, confirm dialogs, or buttons. Failure copy → ux-writing; signup → user-onboarding; Apple forms → apple-design. Triggers: form layout, radio vs dropdown, checkbox vs toggle, disabled button, destructive action, multi-step form.*
 
-Form structure, field selection, buttons, validation, and destructive-action friction from Adham Dannaway, *Practical UI*, 2nd ed. (2024) — a single-source method skill: attribute guidance to Dannaway. Fuller rationale, the nine button failure modes, and validation tradeoffs live in [references/practical-ui-details.md](form-design/practical-ui-details.md).
+Form structure, field selection, buttons, validation, and destructive-action friction from Adham Dannaway, *Practical UI*, 2nd ed. (2024) unless another source is named. Fuller rationale, the nine button failure modes, and validation tradeoffs live in [references/practical-ui-details.md](form-design/practical-ui-details.md).
 
 ## Contents
 
 - Platform scope — read first
 - 1. Form architecture
 - 2. Field-type selection
+  - Date range pickers and time zones
 - 3. Validation
 - 4. Buttons
 - 5. Destructive-action friction ladder
@@ -56,6 +57,14 @@ Dannaway's conventions are **web-scoped**. Two known conflicts with Apple platfo
 - **Login must not be a memory test** (WCAG 2.2 SC 3.3.8 Accessible Authentication (Minimum), Level AA). A step that relies on recalling or transcribing something (a password typed from memory, a code copied by hand, a puzzle) needs an alternative or a helping mechanism. Letting password managers fill the field and allowing paste satisfies it for passwords; passkeys, OAuth, email links, and `autocomplete="one-time-code"` for OTPs are the other routes. The criterion applies to *every* step. In multi-factor login, each step on the path must either avoid a cognitive function test or provide one of the four exceptions: an alternative method, a helping mechanism, object recognition, or personal content. A password step that supports password managers does not excuse a later OTP that blocks paste, or a text CAPTCHA. Blocking paste or autofill in an authentication field fails the criterion (W3C failure F109) unless another method is available for that step. Audit the whole path, step by step (W3C, Understanding SC 3.3.8).
 - **Enter-to-submit must not fire during IME composition.** Korean, Japanese, and Chinese input methods use Enter to confirm a candidate. A custom Enter handler (chat composer, search box, inline add) works in this order. When the key is Enter and the product's newline modifier (usually Shift) is not held, call `event.preventDefault()` first, so native implicit submission or a textarea newline cannot run alongside your handler. Then return early if `event.isComposing` is true or `event.keyCode === 229` (Safari can report composition late; keep this check under the Enter test, because some mobile keyboards send 229 for ordinary keys). Then return if `event.repeat` is set. Only then submit, through `form.requestSubmit()` so validation and submit handlers still run. Keep a visible `<button type="submit">` for virtual keyboards. Never submit from `compositionend`. Native implicit submission from a plain `<input>` with no custom handler needs none of this, because browsers suppress it while an IME consumes Enter. Test with a real IME in Safari as well as Chromium; a synthetic event test does not prove it (W3C UI Events, composition key events).
 - **16px field text on any touch screen, gated on pointer, not width** (Kosta, tactile-design). iOS zooms into a field set below 16px and stays zoomed. Gate the rule on `(pointer: coarse)`, not only a phone breakpoint, so an iPad's wider layout gets it too. Desktop fields can match the body size.
+
+### Date range pickers and time zones
+
+Decide what the value means before choosing a picker (Karasakal).
+
+- An all-day deadline stays a calendar date when the viewer changes zones. For an appointment show the time zone, and show the day change when converting it. Test a missing spring hour and a repeated autumn hour. Surface the ambiguity before committing. See Adobe’s [calendar date](https://react-spectrum.adobe.com/internationalized/date/CalendarDate.html) and [zoned date and time](https://react-spectrum.adobe.com/internationalized/date/ZonedDateTime.html) examples.
+- If accepting free text, echo the interpreted date with the month spelled out while preserving the input. For “03/04” let the person resolve March 4 versus April 3. Keep the echo distinct from validation. Avoid silently guessing a year, time or date order for a consequential action.
+- For a range, distinguish the proposed end from the committed one. Make the preview available on keyboard focus too and allow two taps. State which days count. For an inclusive March 7–9 report, an API using an exclusive end needs the start of March 10 in the report zone. Advance by a calendar day at the boundary. Check the count across daylight saving and month changes.
 
 ## 3. Validation
 

@@ -4,6 +4,8 @@ Use this as provenance for the `ux-writing` router and its references. It is not
 
 ## Core Voice And Microcopy
 
+- [Batuhan Karasakal’s skills](https://github.com/batuhankarasakal/Skills/tree/63f63a8ae0d8cafcf26c31509aab0cf95c485395/skills) (MIT, screened 2026-12-22). The ui-casing role audit and ux-writing terminology fixture inform the consistency pass in [ui-voice-and-tone.md](ui-voice-and-tone.md). The local product's language guide takes precedence.
+
 - Apple WWDC 2024 session 10140, "Add personality to your app through UX writing" — product voice, personality, and voice documentation.
 - Apple WWDC 2022 session 10037, "Writing for interfaces" — PACE, interface-writing clarity, tone, and small-screen wording.
 - Apple WWDC 2025 session 404, "Make a big impact with small writing changes" — small copy changes, simplification, and screen-level editing.

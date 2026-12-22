@@ -4,6 +4,8 @@ Use this file for web-design claims that need current docs, project evidence, or
 
 ## Candidate gaps
 
+- **Canvas and table interactions.** The snap distances are a worked example from Karasakal. Calibrate on the product's input devices. Check transformed and virtualized content, and test grid edit mode and splitter controls with the target keyboard and screen reader combinations. The upstream checkers and demo movies cannot verify those behaviors.
+
 - **Browser/API drift:** Core Web Vitals thresholds, CSS features, browser support, Tailwind syntax, and media-query behavior need current verification before exact advice.
 - **Installed Apple web apps:** Re-test Safari point-release behavior for status-bar color sampling, safe-area timing, viewport units, fixed overlays, iPad window controls, icon candidate selection, cookie handoff, and startup-image caching. Joe Bell's device observations are valuable leads but not browser contracts; Safari 26's official SVG-icon support conflicts with the source's PNG-only wording.
 - **Layout fixtures:** Add accepted examples for container-vs-viewport query selection, RTL mirroring, safe-area/virtual-keyboard behavior, pseudo-localization, and carousel alternatives. Keep numeric spacing/peek/translation heuristics advisory until project evidence or another source supports them.

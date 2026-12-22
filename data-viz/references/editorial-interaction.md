@@ -37,7 +37,7 @@ g.append("rect")
   });
 ```
 
-2. **Proximity, not pixel hunting.** Do not require the pointer to land on a 2-3px dot. Build a Delaunay/Voronoi hit field over plotted points and snap to the nearest valid datum.
+2. **Proximity, not pixel hunting.** Do not require the pointer to land on a 2-3px dot. For a scatterplot, build a Delaunay/Voronoi hit field over plotted points and snap to the nearest valid datum. For a time crosshair comparing series, choose the nearest sampled time along x and report the values for that time. Preserve missing readings and name the time when sampling is irregular.
 
 ```js
 const points = data.map((d) => [x(d.key), y(d.value), d]);
@@ -55,6 +55,14 @@ const y = d3.scaleLinear().domain([0, maxValue]).nice().range([innerHeight, 0]);
 ```
 
 5. **Interaction is not the explanation.** Hover states can reveal exact values and secondary context, but the main comparison, outlier, or trend must be legible before interaction.
+
+## Chart motion during range changes and sorting
+
+When movement helps someone track the same observation through an update (Karasakal), decide what still represents the same thing before interpolating.
+
+- **Range change.** When Monday–Friday becomes Wednesday–Sunday, match Wednesday–Friday by series and timestamp. Pairing by array position would turn Monday into Wednesday. Keep missing runs separate throughout. If daily totals replace hourly samples, use a cut or fade where the aggregation changed.
+- **Rescale or sort.** Key categories by stable ID and ticks by value. Move the scale, marks and labels together. If interrupted, resume from the displayed positions. Try reversing a sort halfway and check that a bar, its name and its tooltip still describe one record.
+- **When to cut.** Show the final state directly under reduced motion. Keep the dashboard conventions below for product bars and figures. A mark should not appear to pass through zero because its data refreshed.
 
 ## Product Dashboard Conventions
 
