@@ -1,3 +1,16 @@
+# gwevans/skills — 2026-12-24
+
+Shallow Git clone to `/workspace/gwevans-upstream` at [245764e](https://github.com/gwevans/skills/tree/245764e1c96afdbc2876e6caf2bfa5d4bef48848). Read both tracked files in full. The README (low density) lists one install command. [skills/deslop-ui/SKILL.md](https://github.com/gwevans/skills/blob/245764e1c96afdbc2876e6caf2bfa5d4bef48848/skills/deslop-ui/SKILL.md) (medium) gives six groups of checks and defers to project rules. No scripts, examples directory, tests, assets or licence file. Paraphrased selected checks into existing skills. No install, new skill or blanket trigger for UI work.
+
+| Upstream section | Decision and boundary |
+| --- | --- |
+| Text | Extend the `frontend-design` (anti-slop-catalog) cover test across the page. Work through a contact import in `ux-writing` (ui-voice-and-tone), including technical terms the customer needs, repeated sublabels, literal headings, decorative numbering and separators. Keep the existing terminology audit and button grammar. Required hints stay visible under `web-design` (form-design, web-accessibility), even before an error. Reserve tooltips for optional detail. Leave marketing voice and product-specific casing to their own guidance. |
+| Less UI | Fold redundant metrics and routine status badges into the same catalog. Compare [GOV.UK tags](https://design-system.service.gov.uk/components/tag/) for when both states matter. Distinguish irrelevant sections from empty, locked and promotional ones in `working-with-ai` (ai-ui-direction). Leave decoration to the brief and theme. The book map's *Refactoring UI* supports fewer borders but also uses accent borders. |
+| Layout | Check the shared container before truncating generated UI. Keep reading measure and compact forms. Use real target widths over a laptop diagonal. Alignment and grouping already live in `design-craft`. Test selection and hover there (polish-principles) instead of banning weight changes. |
+| Behavior | Extend `design-craft` (polish-principles) with a visible row cue and staged loading check. Preserve independent row controls, preload and cached refresh. URL state already lives in `web-design` (web-accessibility). Prefer existing disclosure, primary action and modal guidance over fixed list caps and blanket bans. |
+| Consistency | Fold isolated readings into `data-viz` (editorial-interaction), cross-checked against [D3 lines](https://d3js.org/d3-shape/line#line_defined). Park square marks, mandatory straight segments, logo substitution and a universal monospace restriction as style choices. |
+| Process | Trace removals through shared components and their callers in `working-with-ai` (ai-ui-direction). Keep changes in scope. Structural exploration already lives in `design-craft`. Leave the suggested three options, design tools and wait for a choice to the project workflow. |
+
 # Batuhan Karasakal's design skills — 2026-12-22
 Screened all 30 [catalog entries](https://www.itsbatu.com/skills/) and matched their downloads to GitHub revision `63f63a8`. Folded selected methods into `web-design`, `design-craft`, `frontend-design`, `data-viz` and `ux-writing`. [Coverage, decisions and parked material](itsbatu-source-mining-2026-12.md).
 

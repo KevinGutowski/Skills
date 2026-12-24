@@ -5,6 +5,7 @@ and reference files. Other inline-cited sources (Stammy, Practical UI, MDS,
 Hollick, Jhey Tompkins, etc.) carry their citations in the body files.
 
 ## Contents
+- gwevans
 - Batuhan Karasakal
 - Adam Wathan and Steve Schoger
 - Impeccable (Paul Bakaus)
@@ -22,6 +23,10 @@ Hollick, Jhey Tompkins, etc.) carry their citations in the body files.
 - Kevin Kold / @kvnkld
 - Emil Kowalski — open skills (aiforui.dev)
 - Emil Kowalski — animations.dev installer skills
+
+## gwevans
+
+- [gwevans, *Deslop UI*](https://github.com/gwevans/skills/blob/245764e1c96afdbc2876e6caf2bfa5d4bef48848/skills/deslop-ui/SKILL.md) (2026-12-24). Row affordances, skeleton changes and selection stability in [polish-principles.md](polish-principles.md) §§16–17. The delayed requests and tab checks are local examples.
 
 ## Batuhan Karasakal
 

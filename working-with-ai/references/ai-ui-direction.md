@@ -10,6 +10,7 @@ The task shape: an AI produced UI and you have to make it *right* — which is a
 - Speak in primitives
 - Recognize the failure modes
 - Name the tell, then pick the move
+- Deslop a busy product screen
 - Escape the model's defaults
 - Ask before building only when the answer changes the build
 - Direct the loop (generate and prompt · prompt vs edit · when words are the wrong tool · evaluate, apply review, and finish)
@@ -47,16 +48,25 @@ The task shape: an AI produced UI and you have to make it *right* — which is a
 
 Diagnosis has a second vocabulary beside layout primitives: **named generation tells** and **directional moves**. The two map onto each other.
 
-- **Name the tell.** Generated UI clusters on recognizable defaults: tracked kicker labels above every heading, side-stripe card borders, gradient text, purple or neon-on-dark palettes, reflex cream grounds, glow halos, icon tiles above headings, nested cards, identical card grids, bounce easing, fake "live" pulsing dots, buzzword copy, and aphoristic "Not X. Y." cadence. `frontend-design` (anti-slop-catalog) lists each tell with Impeccable's deterministic detector IDs (`npx impeccable detect`), so "it looks AI-made" becomes "`side-tab` ×6, `kicker-above-heading` ×4, `cream-palette`". The brief still wins: a tell the user pinned is not a defect.
+- **Name the tell.** Generated UI clusters on recognizable defaults: tracked kicker labels above every heading, side-stripe card borders, gradient text, purple or neon-on-dark palettes, reflex cream grounds, glow halos, icon tiles above headings, nested cards, identical card grids, bounce easing, fake "live" pulsing dots, buzzword copy, and aphoristic "Not X. Y." cadence. `frontend-design` (anti-slop-catalog) lists the tells and, where available, Impeccable's detector IDs (`npx impeccable detect`), so "it looks AI-made" becomes "`side-tab` ×6, `kicker-above-heading` ×4, `cream-palette`". The brief still wins: a tell the user pinned is not a defect.
 - **Pick the move, and name it.** "Make it pop" is not an instruction, but "bolder on the pricing cards, everything else stays" is. The verbs, each with its own playbook in `design-craft` (refinement-moves): *bolder* (amplify the system's own strongest moves, not more effects), *quieter* (restraint that is not generic gray-on-white), *distill*, *delight*, *polish* (classify drift, then triage), *harden*. Scope is sovereign: name the target and what must stay untouched.
 - **For over-explained output, subtract to zero and re-admit.** Wroblewski's own prompt was "remove the 75% of this UI that's agent slop." That works when the agent can tell which 75%. A scoped version is more reliable than "simplify" or "make it cleaner", which tend to restyle the same content:
   1. "On [surface], remove all supporting copy: descriptions, helper text, captions, footnotes, tooltips, and icons inside labeled buttons. Keep the title and the actions I asked for. Remove actions I did not ask for and list them."
   2. "If anything is now unclear, fix the title or label, not by adding a sentence."
-  3. "Add back at most one line per surface, only if it states a consequence, limit, expiry, or who can see it. Use the exact value."
+  3. "Restore essential instructions and consequences beside the relevant control. Aim for one line per surface. Keep required formats, costs, limits, expiry and access details exact."
   4. "List every line and action you removed, so I can restore any I need."
 
   Prevent it at generation with the same order in the brief: "no supporting copy in the first pass; I will ask for additions." The full rule (`copy-budget`), cut list, and exceptions live in `frontend-design` (anti-slop-catalog). Copy the user supplied is out of scope unless they name it.
 - **Know which outputs are refinement and which are redesign.** A refinement keeps identity, copy, and everything out of scope. If the concept itself is wrong, redesign through `frontend-design`; never polish a look you meant to discard.
+
+## Deslop a busy product screen
+
+For wording alone, use the contact import example in `ux-writing` (ui-voice-and-tone). When a generated screen still feels busy after the copy pass, try the task again with less UI (adapted from gwevans’ `deslop-ui`). Start with the project's shared components and respect the brief.
+
+1. **Name the decision.** On an import history page, the job might be to find and retry failures. Use the checks for redundant metrics and badges in `frontend-design` (anti-slop-catalog). Put Retry beside the failed run. Can you find it before hovering?
+2. **Check the space before shortening the data.** If a filename truncates beside a wide blank gutter, trace the wrappers back to the shared page container. Remove a redundant inner width cap or doubled padding. Keep reading measure and deliberate limits on short forms and standalone cards. Try a long filename at laptop and narrow widths.
+3. **Separate irrelevant from empty.** Drop a generated sidebar about schedules if this import type cannot run on a schedule. Keep a relevant first-use prompt, a way to clear a filter or a permission explanation (`user-onboarding` (empty-states)). For an intentional upsell, the locked feature can stay visible, use color and repeat an upgrade action. Explain the benefit and the access requirement. Show a setup button only when the viewer can actually start setup.
+4. **Follow the deletion into the code.** Trace a removed tile through its props, calculation and data request. Delete code that no longer has a consumer. If the failure filter still uses the count, keep it. Check sibling pages using the shared component and rerun the task. Can someone still filter to failures, retry one and see the result?
 
 ## Escape the model's defaults
 
@@ -112,7 +122,7 @@ Ten numbered moves in working order, grouped by what they are for. The numbers r
    - read it literally, and ask one short question only if it is ambiguous;
    - find the neighbour and the existing recipe (role constants, a sibling component) and match it exactly before inventing a value;
    - make the smallest change in the system's units (2px, one ink or token step, 5% of opacity or scale), and don't bundle unrequested changes;
-   - apply it to every instance of that pattern in the same change, because a decided rule is global;
+   - apply an agreed system rule to matching instances in scope. For a local request, check sibling pages for side effects and leave unrelated instances alone.
    - leave the other theme alone unless it is named, and never let a theme change alter sizes;
    - preview empty, loading, error, shortest and longest data in both themes, at 4–8× zoom;
    - report in plain bullets: what changed, where, and anything that conflicts with an earlier rule.
@@ -149,9 +159,9 @@ Every design correction the user makes is taste the agent lacked. Unless it is w
 - [ ] Known Figma properties and component states were listed explicitly, and live use surfaced any missing states?
 - [ ] Taste/auditor rules traced to visible source evidence, not borrowed from a different reference corpus?
 - [ ] Value tweaks edited directly; prompts reserved for structure/behavior?
-- [ ] Review notes applied literally, matched to the existing recipe, in the smallest unit, to every instance, and reported with any rule conflicts?
-- [ ] Generation tells named by catalog ID and each fix chosen as a named move (bolder/quieter/distill/polish/harden) with an explicit scope?
-- [ ] Supporting lines and actions counted per surface, and over-explained surfaces stripped to zero before one line was re-admitted?
+- [ ] Review notes applied literally, matched to the existing recipe, in the smallest unit, to matching instances in scope, and reported with any rule conflicts?
+- [ ] Generation tells named, with catalog IDs where available, and each fix chosen as a named move (bolder/quieter/distill/polish/harden) with an explicit scope?
+- [ ] Supporting copy and actions justified, essential instructions still visible, and removed UI checked for orphaned code and shared consumers?
 - [ ] For a new direction, did something other than the generating model pick from its shortlist, and was the concept committed before the clarity pass?
 - [ ] Questions asked only where the answer changes direction, structure, or format: one batch of five or fewer, defaults prefilled, brand values extracted from the source and said back in one sentence?
 - [ ] Independent fresh-context judge run before calling it done?

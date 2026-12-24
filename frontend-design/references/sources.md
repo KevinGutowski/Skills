@@ -11,6 +11,8 @@ Derek Briggs (PixelJanitor; ex-PlanetScale/Campsite/Clerk/Notion, now Design+Cod
 
 Kevin Kold / @kvnkld — X Article 2064972712729292800, "The 10 rules to ship truly polished UI with Claude" (2026-06-16). Folded for numeric polish prompts, token-first constraints, and state-driven UI generation.
 
+[gwevans, *Deslop UI*](https://github.com/gwevans/skills/blob/245764e1c96afdbc2876e6caf2bfa5d4bef48848/skills/deslop-ui/SKILL.md) (2026-12-24). The page-wide duplication check, routine badges and metadata separators in [anti-slop-catalog.md](anti-slop-catalog.md) are manual judgments. Compare [GOV.UK Tag](https://design-system.service.gov.uk/components/tag/) on showing one or both statuses.
+
 Impeccable (Paul Bakaus; https://impeccable.style, repo https://github.com/pbakaus/impeccable, Apache-2.0) — read at commit `b3ced85` (2026-11-09) plus the live site's Designing, Slop, Docs, and Research pages. Adapted (paraphrased, not copied) into [surface-modes.md](surface-modes.md) and [anti-slop-catalog.md](anti-slop-catalog.md):
 
 - the skill source (`SKILL.src`) — brief-wins, refine-vs-redesign semantics, loaded symbols, the four visitor modes.

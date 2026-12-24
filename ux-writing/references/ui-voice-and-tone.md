@@ -15,6 +15,7 @@ Sten adds the designer-process reason: writing is also a way to think before UI 
 - Document the voice — and know where it recedes
 - Dial the tone for the moment
 - Write the screen — PACE
+- Deslop UI copy on task screens
 - Simplify — four small edits with big impact (2025)
 - UI casing and terminology audit
 - Localization-ready writing (2017 global-audience layer)
@@ -95,9 +96,30 @@ Use this short Sten-inspired prewriting pass before opening Figma for a new flow
 
 This is not documentation theater. It is a cheap coherence test. If the brain dump cannot become a coherent narrative, users will likely struggle to understand the product too.
 
-## Simplify — four small edits with big impact (2025)
+## Deslop UI copy on task screens
 
-**First, ask whether the line should exist.** The four edits below shorten copy that has already earned its place. Before running them, start the surface with no supporting copy and admit one line at a time, only for what the title and controls cannot show (a consequence, limit, expiry, or who can see it). This matters most when an AI agent drafted the screen, because it will have explained every control. The rule (`copy-budget`), its cut list, and its exceptions live in `frontend-design` (anti-slop-catalog); source: Luke Wroblewski's 2026-11 share-sheet exhibit, 39 supporting words cut to 11.
+**First, ask whether the line should exist.** Read the heading, labels and actions together. Can a first-time user tell what to enter and predict what happens next? Fix the labels first. Then restore the facts the controls cannot convey. Check the whole page for repeated facts using `copy-budget` in `frontend-design` (anti-slop-catalog), including its exceptions for supplied copy and high-stakes decisions.
+
+### Contact import example
+
+This example applies the Text section of gwevans’ *Deslop UI* ([sources.md](sources.md)). Assume the importer accepts CSV files up to 10 MB and opens a preview before adding contacts.
+
+| Part | Draft | Revision |
+| --- | --- | --- |
+| Eyebrow and heading | “01 · DATA TOOLS” above “Give your network a boost” | “Import contacts” |
+| Field label | “Ingestion source” | “Contacts file” |
+| Sublabel | “Choose the file you want to import” | Delete. The file picker already says this. |
+| Requirements | “CSV · 10 MB” in a tooltip | “CSV files up to 10 MB” beside the field |
+| Button | “Submit” | “Review contacts” on the first step, “Import contacts” on the step that adds them |
+
+### What to keep when editing UI copy
+
+- **Use the customer's vocabulary.** Keep CSV because the person has to choose a file type. Drop an internal job name they never see elsewhere. Check the same noun in the picker, preview, confirmation and recovery message.
+- **Remove repeated sublabels.** Start with one clear field label. Keep a hint visible before input if it prevents a predictable mistake. A tooltip can carry optional background. If a file is too large, say how to fix it (“This file is 12 MB. Choose a file up to 10 MB.”). See `web-design` (web-accessibility) for tooltip limits and [error-messages.md](error-messages.md) for recovery.
+- **Name the task directly.** Replace slogans, cute headings and rhetorical contrasts with the action or outcome. Keep meaningful distinctions such as who can view a file and who can edit it. Marketing copy has its own [voice and device guidance](ui-voice-and-tone/marketing-page-copy.md).
+- **Let layout separate independent facts.** If a row reads “contacts.csv · 8 MB | Ready”, give the filename, size and status separate slots that can wrap. Preserve punctuation in filenames, numbering that shows a real sequence, and the casing of acronyms and IDs. Drop decorative numbering and all-caps labels unless the product specifies them.
+
+## Simplify — four small edits with big impact (2025)
 
 "UX writing is all about economy of language." Fast passes over existing copy:
 1. **Remove fillers** — adverbs like *easily/quickly/simply* (test: does each word add value?), interjections (*oops/hooray*), empty pleasantries (*we're sorry* in an alert "sounds insincere"), decorative punctuation. Keep a modifier only when it clarifies behavior ("feed your pets **automatically**").
@@ -130,7 +152,7 @@ Extends PACE's Empathy point — write so the copy survives translation, partial
 
 ## Keep it useful (the guardrail both talks share)
 
-Personality serves the experience, never the reverse — look for the **special moments** where it can shine, and don't trade away usefulness for it. Then **read it aloud** and ask: *does this sound like the best version of this app?* Avoid jargon; write inclusively.
+Personality serves the experience, never the reverse — look for the **special moments** where it can shine, and don't trade away usefulness for it. Then **read it aloud** and ask: *does this sound like the best version of this app?* Use the audience’s terms, including specialist words they need for the task. Write inclusively.
 
 **Delight-layer ground rules** (Walter ch. 4 — Freddie the mascot, designed as the anti-Clippy): the personality layer never carries function. "He's not there to help. He's simply a layer of fun that enhances a usable workflow, and above all, he has to stay out of the way" — no feedback, no stats, no error delivery through the fun layer. And "Blocking a busy user's workflow is always a bad idea."
 
@@ -153,7 +175,7 @@ From Andy Welfle's "Writing is designing" (Config 2025):
 - [ ] For unclear flows, did you write the problem, assumptions, key feelings, and scenario before polishing screens?
 - [ ] Tone dialed to the moment — and **no dial fully off**?
 - [ ] Each screen has one clear purpose; everything else cut or moved?
-- [ ] Supporting copy started at zero, with each surviving line stating something the controls cannot show?
+- [ ] Repeated sublabels cut, required hints visible without hover, and the next action clear from its label?
 - [ ] Buttons specific and understandable on their own (no Yes/No, no Confirm/Cancel)?
 - [ ] Alerts reserved for a real choice; destructive action clearly marked?
 - [ ] Empty states educate or guide (not just decorate)?

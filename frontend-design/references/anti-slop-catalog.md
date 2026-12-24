@@ -5,6 +5,7 @@
 - How to use this catalog
 - Craft floor: checks on the rendered result
 - Copy budget: start with none, add one line at a time
+- Redundant metrics and status badges
 - Page-scaffold tells
 - Surface and material tells
 - Type and copy tells
@@ -16,7 +17,9 @@
 - Saturated looks: the calibration check
 - Running a deterministic pass
 
-This reference serves `frontend-design` when building and `working-with-ai` (ai-ui-direction) and `interface-review` when diagnosing. It is adapted from Impeccable (Paul Bakaus, Apache-2.0; [sources.md](sources.md)), except the copy budget, which comes from Luke Wroblewski's November 2026 exhibit, a few rows marked *OD*, which come from Open Design's artifact lint (Apache-2.0; its rules are adapted from refero_skill, MIT), and the rows marked (A) or (T): (A) is Anthropic's `frontend-design` skill and (T) is the `copy-tells` reference in Leon's tasteskill 2.5.1 (both screened from the skills.sh Design topic, 2026-11; [sources.md](sources.md)). Impeccable's `craft-floor` and its 62-rule detector (`npx impeccable detect`) supply the evidence. Rule IDs in backticks are the detector's IDs, so a finding can be traced to a check.
+Use this catalog with `frontend-design` when building and with `working-with-ai` (ai-ui-direction) or `interface-review` when diagnosing. Most checks come from Impeccable (Paul Bakaus, Apache-2.0). Its `craft-floor` and 62-rule detector (`npx impeccable detect`) supply the baseline. The detector columns give rule IDs where a check exists.
+
+Other sources include Luke Wroblewski’s November 2026 exhibit for the copy budget and gwevans for redundant metrics and status badges. Rows marked *OD* come from Open Design's artifact lint (Apache-2.0, adapted from refero_skill, MIT). Rows marked (A) come from Anthropic's `frontend-design` skill and (T) from the `copy-tells` reference in Leon's tasteskill 2.5.1. Both were screened from the skills.sh Design topic in November 2026. See [sources.md](sources.md).
 
 ## How to use this catalog
 
@@ -58,7 +61,7 @@ The one line that survived is the only one stating something the controls cannot
 2. **Fix clarity in the labels first.** If the surface is unclear without a sentence, change the title, the button label, the order, or the grouping. A sentence is the last repair. Drop words the container already says: inside "Share Workspace", "Send Link" beats "Send Invite Link".
 3. **Then add a little.** Add one line at a time, and only a line that passes the admission test: it states something the user needs before acting that the title and controls cannot show. That means a consequence, a limit, a cost, an expiry, who can see or join, irreversibility, or a required format. Put it beside the control it qualifies and give it the exact value.
 4. **Hold the budget.** A small surface (sheet, dialog, popover, card, form section, empty state, settings group) gets at most one supporting line by default. A second line needs a named fact of its own, not a rewording of the first.
-5. **Run the cover test before finishing.** Hide each supporting line in turn. If a first-time user could still complete the task and predict the result, delete the line.
+5. **Run the cover test before finishing.** Hide each supporting line in turn. If a first-time user could still complete the task and predict the result, delete the line. For a worked edit of a heading, field label, hint and button, see `ux-writing` (ui-voice-and-tone).
 
 **Cut on sight:**
 
@@ -79,6 +82,14 @@ The one line that survived is the only one stating something the controls cannot
 - **Supplied copy is not yours to cut.** A refinement preserves the user's copy. Propose the cuts and list them. The budget governs copy you author.
 
 Why models do this is our reading, not Wroblewski's: the model writes for the person who prompted it, so the brief's explanation leaks into the product, and each sentence looks harmless alone. Hence the budget is counted per surface rather than judged line by line. This rule rests on one exhibit plus the library's existing economy rules (`ux-writing` (ui-voice-and-tone): PACE "know what to leave out" and the Simplify pass). It is a default, and the brief still wins.
+
+## Redundant metrics and status badges
+
+On task screens, extend the cover test across the page (gwevans). These checks need judgment.
+
+- **Remove duplicate facts.** A summary tile, tab count and sentence above a list can all say how many imports failed. Keep the count on the filter if it helps people decide to open it. Retain repetition where it serves a separate decision, such as confirming what will be deleted.
+- **Question standalone numbers.** What does the reader do differently after seeing the count or timestamp? Keep the last sync time when freshness matters. Drop a generated KPI tile that answers no question.
+- **Remove unnecessary badges.** Use plain text for routine metadata. If the ordinary state is unambiguous, emphasize the exception in words, such as “Failed” on an import. If users compare states or a blank could mean unknown, label both.
 
 ## Page-scaffold tells
 
@@ -138,7 +149,7 @@ Why models do this is our reading, not Wroblewski's: the model writes for the pe
 | A sentence explaining how a standard control works, or pointing to a feature elsewhere | — | Delete it. Fix the label if the control is unclear. |
 | Leading icon on every labeled button | — | Text label alone. An icon earns its place where it is the only label or distinguishes siblings. |
 | One word or phrase in a headline picked out in italic, bold, or an accent color (A) | — | Set the headline in one voice. If a word matters that much, the sentence should be built around it. |
-| Template chrome strings (A, T): meta joined with middle dots (`A · B · C`), labels built as `WORD — fragment` with a spaced em dash, `→` appended to every link and button label | `em-dash-overuse` (partial) | Plain labels. An arrow belongs only on a link that really moves the reader somewhere (next page, external site), and then consistently. |
+| Template chrome strings (A, T): meta joined with middle dots (`A · B · C`), labels built as `WORD — fragment` with a spaced em dash, `→` appended to every link and button label | `em-dash-overuse` (partial) | Use layout to separate independent values, including those joined with pipes (gwevans). Use plain labels. An arrow belongs only on a link that really moves the reader somewhere (next page, external site), and then consistently. |
 | Tinted near-black (`#0B0B0B`, `#111`) standing in for black by reflex (A) | — | Pick the dark from the palette's own hue, or use black. Either is fine when it is a choice. |
 
 ## Copy tells, second generation

@@ -4,6 +4,7 @@ Use this as provenance for the `ux-writing` router and its references. It is not
 
 ## Core Voice And Microcopy
 
+- [gwevans, *Deslop UI*, Text](https://github.com/gwevans/skills/blob/245764e1c96afdbc2876e6caf2bfa5d4bef48848/skills/deslop-ui/SKILL.md#text) (read 2026-12-24). Customer terminology, redundant sublabels, task headings and separator-heavy metadata inform the contact import example in [ui-voice-and-tone.md](ui-voice-and-tone.md). The example and file limit are illustrative. Required hints follow `web-design` (form-design, web-accessibility).
 - [Batuhan Karasakal’s skills](https://github.com/batuhankarasakal/Skills/tree/63f63a8ae0d8cafcf26c31509aab0cf95c485395/skills) (MIT, screened 2026-12-22). The ui-casing role audit and ux-writing terminology fixture inform the consistency pass in [ui-voice-and-tone.md](ui-voice-and-tone.md). The local product's language guide takes precedence.
 
 - Apple WWDC 2024 session 10140, "Add personality to your app through UX writing" — product voice, personality, and voice documentation.
