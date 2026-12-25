@@ -113,6 +113,7 @@ The on-device model is ~3B parameters: great at summarization, classification, c
 ## Waiting and progress
 
 - **Show real progress but curate focus** (Ryo Lu): no twin spinners, no vanity status lines — complements the HIG's specific-progress rule in the generative layer.
+- **Write the turn with `ux-writing` (ui-voice-and-tone).** While “Draft reply” runs, one “Drafting reply…” is enough. Show the editable draft with “Send reply”. Use “Queued” if the reply is waiting to go out and “Sent” only after the service confirms sending. Keep approval, sources and relevant uncertainty visible. Cut decorative sparkles, repeated narration and counters that nobody can act on. Keep usage visible when it affects cost or limits.
 - **Choreograph latency into an interaction the user wants anyway** (CapWords): the confirm step *is* the API wait.
 - **Use load time as an education surface** (Xantos).
 - **The indicator itself** (thinking orbs, a beam on the working element, voice glow, agent avatars) and how to make it striking → `ui-fx`. This skill decides what the wait should say; the effect must follow real state and never be the only signal. An orb plus an edge beam for one wait counts as one indicator, not the twin spinners ruled out above.

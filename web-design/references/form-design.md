@@ -134,7 +134,8 @@ Corroborated by Wathan & Schoger, *Refactoring UI*: a destructive action that is
 - **The my/your rule:** "Avoid using the word 'my' on form labels" — the interface is the speaker, so "My email" reads as *its* email. "Your" is clearer "but unnecessary in most cases" — just "Email". Never mix my and your.
 - **Button text = verb + noun**, meaningful out of context: "Save post", "Discard message", "Edit article" — never "Ok". Screen-reader users jump straight to buttons.
 - No instructional verbs in labels ("Type your email" → "Email").
-- Broader voice system → `ux-writing` (ui-voice-and-tone); this skill's copy rules stop at form labels and button text.
+- Read the label, hint and action together. Under “Team name”, remove “Enter your team name”. If names must be unique, keep “Choose a name no other team uses” visible before input. Group the field and hint with spacing before adding a bordered panel.
+- Match the button to the step. “Review order” opens a preview. “Place order” commits it. Check the resulting messages with `ux-writing` (ui-voice-and-tone, error-messages), especially when payment status is unknown.
 
 ## Checklist
 

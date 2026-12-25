@@ -259,7 +259,7 @@ Only the area where content would be changes. An empty table keeps its header, a
 
 ### Charts: missing is not zero
 
-If nothing was measured, draw no line and leave the number out. A line at zero says something happened and the value was zero. Leave gaps for missing points instead of joining across them (Datawrapper and Grafana both do). The rule for charts generally lives in `data-viz` (editorial-interaction → Product Dashboard Conventions).
+If nothing was measured, draw no line and leave the number out. A line at zero says something happened and the value was zero. Leave gaps for missing points instead of joining across them (Datawrapper and Grafana both do). For partial series see `data-viz` (editorial-interaction → Gaps and isolated points in line charts).
 
 ### One action, or none
 

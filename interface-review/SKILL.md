@@ -49,7 +49,7 @@ Read and apply only the references needed for the requested surface:
 1. `web-design` (web-accessibility and form-design) — semantics, keyboard/focus, screen readers, forms, zoom, and web accessibility.
 2. `web-design` (web-layout-design) — grouping, reading/source order, responsive structure, RTL, container queries, reflow, safe areas, and overflow.
 3. `design-principles` — hierarchy, agency, simplicity, responsibility, and whether the interaction should work this way.
-4. `ux-writing` — labels, voice, errors, settings copy, and naming.
+4. `ux-writing` (ui-voice-and-tone, naming-features-and-labels, error-messages) — compare action labels with actual outcomes and recovery. For settings rows use `ux-writing` (linear-settings-copy).
 5. `web-design` (web-typography) — measure, type scale, font use, wrapping, and numeric alignment.
 6. `web-design` (oklch-skill) — color usage, contrast, palettes, gamut, and theming.
 7. `web-design` (web-performance and web-animation-design) — responsiveness, loading, motion values, and reduced motion.
@@ -57,6 +57,8 @@ Read and apply only the references needed for the requested surface:
 9. `rails` (optimizing-rails, perceived-speed) — only when the interface under review is a Rails/Hotwire app: spinners on navigation, row-by-row pop-in, prefetch/morph/optimistic-update mechanics, and the `ps-…` checklist names. Browser budgets still go to item 7.
 
 For a motion-only pass across an app (what should animate, what to remove, or a roadmap of motion fixes as handoff plans), use `web-design` (web-animation-design)'s motion-audit member instead of a full review. To specify one animation before it is built, or diagnose one that feels wrong, use its motion-diagnosis member. Inside a full review, use its gate and removal hazards for the motion slice and report on this skill's severity scale.
+
+In every mode, try covering repeated instructions, duplicate metrics, badges, decorative icons and extra borders one at a time. What gets harder to find, predict or fix? Recommend a cut only when it removes a distraction without losing meaning, grouping or an accessible cue. On web task screens use `frontend-design` (anti-slop-catalog) for the full cover test.
 
 For AI-generated UI, also read `working-with-ai` (ai-ui-direction) and check the named tells in `frontend-design` (anti-slop-catalog). Respect the brief and the surface's mode (Persuade, Operate, Read, Experience): a tell the brief pinned or the world earned is not a finding. An effect the user asked for, subtle or showy, or one chosen through `ui-fx` for an effects request, is such a pin: review it against the shipping floor in `ui-fx` (honest about results and fired on click, a reduced-motion path, no rapid flashing, automatic motion that stops within five seconds or has a visible, keyboard-operable pause, stop or hide control, a visible still cue and a status announcement for any state it conveys, legible text, a fallback, focus not clipped or covered, holds frame rate) instead of flagging its presence, its boldness, its frequency or its length, including under a theme's never-ship list. A missing floor item is a finding to fix in shipped work (in a prototype, list it as open; only the flash limit always applies), not a reason to remove the effect. If you cannot tell whether an effect was requested, ask or check the change description before treating it as a finding. The motion-audit gate in `web-design` (web-animation-design) carries the same exemption. For a native Apple-platform interface, replace web-specific rules with `apple-design` and `swiftui`; do not cross-apply web conventions. A website installed to the iOS/iPadOS Home Screen or macOS Dock remains web work and adds `web-design` (apple-installed-web-apps).
 
@@ -72,6 +74,10 @@ Every finding must:
 - explain the user impact and owning rule;
 - where practical, state the fix as a check that fails on the current build, so it can be verified;
 - distinguish observed facts from inferences.
+
+Review meaning and appearance together. On the render, note which words draw the eye first, where phrases break and whether hints still belong to the right control. For a visual finding, cite the state and the available viewport evidence. A short last line alone proves little.
+
+Quote the affected text. If the wording works, keep it and specify the layout fix. Otherwise supply the exact edit or deletion. If “Invite member” only sends an invitation, change “Member added” to “Invitation sent”.
 
 Use one severity scale:
 

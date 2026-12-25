@@ -22,6 +22,7 @@ Don't start by changing values. First:
    | --- | --- | --- |
    | Misaligned edges, mismatched siblings, uneven or cramped spacing, heavy borders, muddy hierarchy | visual inconsistency | edges: [alignment-pass](references/alignment-pass.md); the rest: [polish-principles](references/polish-principles.md) and the Polish move in [refinement-moves](references/refinement-moves.md); for dense app UI (dashboards, settings, tables, modals), the decision order in [tactile-design](references/tactile-design.md) |
    | No press feedback; animation too slow, abrupt or bouncy; sticky touch hover; menus that blink in and out | interaction feel | [animations](references/animations.md) and [emil-kowalski](references/emil-kowalski.md); motion values from `web-design` (web-animation-design) |
+   | A headline breaks mid-phrase, the wrong words stand out or adjacent labels feel uneven | copy and typography | `ux-writing` (ui-voice-and-tone) and [typography](references/typography.md) |
    | Content shifts on load; buttons move when a label or loading state changes | layout instability | polish-principles §17; `web-design` (web-performance) for CLS |
    | Breaks with a long name, a missing avatar, a count of 1, or a translated label | data fragility | [worst-case-data](references/worst-case-data.md) |
    | Web app feels like a website on a phone: stuck hover, tap flash, input zoom, wrong heights | mobile platform layer, not animation | `web-design` (mobile-web-native-feel) |

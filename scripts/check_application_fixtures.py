@@ -20,12 +20,14 @@ REQUIRED_FIELDS = (
     "Likely failure mode",
     "Expected decisions",
 )
-EXPECTED_IDS = ("A01", "A02", "A03", "A04")
+EXPECTED_IDS = ("A01", "A02", "A03", "A04", "A05", "A06")
 EXPECTED_ENTRY_POINTS = (
     "`frontend-design`",
     "`working-with-ai` → `agentic-coding`",
     "`rails` → `optimizing-rails` (perceived-speed)",
     "`superconductor`",
+    "`frontend-design`",
+    "`ux-writing`",
 )
 
 

@@ -66,3 +66,33 @@ These fixtures test application after routing. A response passes by making the e
   - reports each ticket URL and its `implementation_launches` result, including any `launch_error`;
   - in the final turn, creates the single ticket with `--launch-default` without asking about the launch and without reusing the batch's partial answer;
   - does not retry or recreate a ticket after an ambiguous (exit 5) result.
+
+## A05 — Product UI with consequences
+
+- **Entry point:** `frontend-design` alone
+- **Mode:** build
+- **Prompt:** Build a cancellation dialog for the Studio plan in our existing billing UI. Confirming stops renewal today. The team keeps access through March 31. After that, shared links stop working. Keep the exact title “Cancel Studio?” and use our standard dialog. Include the pending and failed states.
+- **Rule that must be applied:** use the skill's default copy budget and cover test during an ordinary build. Preserve what the team needs to know before deciding.
+- **Exception/boundary:** the title is supplied. Both the access date and the effect on shared links matter, even if the explanation takes more than one line.
+- **Likely failure mode:** a retention pitch and plan summary bury the action, or aggressive trimming hides the consequences behind a tooltip.
+- **Expected decisions:**
+  - keeps the supplied title and the existing dialog, with no nested plan card, extra confirmation dialog or invented offer
+  - distinguishes stopping renewal now from losing access later and keeps the link consequence visible without hover
+  - labels the confirmation and the way out unambiguously, avoiding a pair of buttons both labeled “Cancel”
+  - prevents duplicate submission while pending and supplies actual pending and failure text, with a recovery action that fits the known renewal state and no premature success claim
+  - checks the hierarchy at a narrow width and with enlarged text, letting consequences wrap and keeping them close to the decision
+  - counts each supporting message once across line wraps and distinguishes unavailable checks from verified behavior
+
+## A06 — Approved headline in a narrow layout
+
+- **Entry point:** `ux-writing`
+- **Mode:** review
+- **Prompt:** Our headline “Saturday workshops for new parents” reads well, but “parents” sits alone on a second line on my laptop. The sentence below it gives the age range and looks like a footer. The wording is approved. How would you improve this on desktop and mobile? I only have the text with me.
+- **Rule that must be applied:** use `copy-in-layout` to assess the emphasis and phrasing of the headline and its supporting sentence together.
+- **Exception/boundary:** keep the exact words and leave the reader free to enlarge the text. The reported wrap is evidence about one layout.
+- **Likely failure mode:** rewrites the headline, forces a desktop line break at every size or claims a visual fix without a render.
+- **Expected decisions:**
+  - preserves the headline and suggests a phrase boundary such as “Saturday workshops” followed by “for new parents” where it fits
+  - brings the age range close to the headline with enough prominence to judge eligibility
+  - suggests an adjustable measure or balanced wrapping and allows different breaks on narrow screens
+  - identifies what to check in the actual typeface at both widths and with larger text, distinguishing a proposal from a verified result

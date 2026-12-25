@@ -92,7 +92,7 @@ Latin's equilateral triangle (ch. 'Equilateral triangle of a perfect paragraph')
 - Display text scales with the viewport like an image (Rutter, 'Resize display text as you would an image'): `vmin` keeps landscape/portrait consistent; hybrid `font-size: calc(0.5rem + 2.5vmin)` keeps small screens sane. Modern form: `clamp(min, fluid, max)`.
 - **Set solid**: `line-height: 1` is the starting point for big/bold headings; all-caps can go below 1 (try 0.75) since there are no descenders — watch for clash (descenders catching ascenders) on wrap (Rutter, 'Adjust line spacing for evenness of colour').
 - **Drop caps**: "implement drop caps accurately or not at all" — must share a baseline with the last line they span and align to the cap height of the first. `initial-letter: 3` does the alignment; `::first-letter` hacks rarely do.
-- Prevent widows in headings: `&nbsp;` between the last two words (today: `text-wrap: balance`).
+- Check where the phrase breaks in the actual face. Try `text-wrap: balance` or adjust the measure to keep related words together. Compare the result at other widths and larger text sizes. See `ux-writing` (ui-voice-and-tone) for a worked headline.
 - Punctuation errors scale with the font size — proper quotes/dashes matter most here; visually center or hang punctuation ([opentype-and-micro.md](web-typography/opentype-and-micro.md)).
 - "When in doubt, make it bigger. This is rarely true in design, but I've found it to be the case when designing for the screen" (Santa Maria, ch. 5).
 

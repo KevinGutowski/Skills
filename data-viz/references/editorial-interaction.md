@@ -56,6 +56,12 @@ const y = d3.scaleLinear().domain([0, maxValue]).nice().range([innerHeight, 0]);
 
 5. **Interaction is not the explanation.** Hover states can reveal exact values and secondary context, but the main comparison, outlier, or trend must be legible before interaction.
 
+## Gaps and isolated points in line charts
+
+**Missing is not zero.** Break the line where readings are missing and omit their numeric values. Keep a measured zero at zero. If a run contains just one reading, draw a visible marker there even when the rest of the line has no dots (gwevans). Check again after filtering or changing the range. The first or last reading can become isolated too.
+
+Try `[4, 6, null, 0, null, 8]` at regular intervals. Before hover you should see one segment from 4 to 6 and separate marks at 0 and 8. Check the zero against the baseline and the last mark at the plot edge. A tooltip can still report a value whose mark is missing.
+
 ## Chart motion during range changes and sorting
 
 When movement helps someone track the same observation through an update (Karasakal), decide what still represents the same thing before interpolating.
@@ -74,7 +80,7 @@ For in-app dashboard charts (usage, sessions, health), not editorial pages. Sour
 - **Quiet frame:** dotted gridlines over a hairline baseline, a right-hand axis scale in tabular or mono figures so the numbers line up (mono is for the chart axis only; the same theme keeps table columns in the sans with tabular figures, never a mono column), and small rounded bar tops. Add no hue unless it means status.
 - **Hover highlights one bar and dims the rest** (to about 35%), with its value on a small label. Bars fade in on a range change; they never sweep left to right or grow on load for style, and figures never animate. The latest bar may pulse to mean "now".
 - **In a table, status is a coloured dot with its label, not a badge.** A column of pills competes with the data.
-- **Missing is not zero.** If nothing was measured, draw no line and show no number; leave gaps for missing points instead of joining across them. A line at zero claims a measurement of zero. A chart with no data at all keeps its axes and says so in the plot area ("No requests this week"). Source: Kevin Dukkon, *How to design empty states* (2026), citing Datawrapper and Grafana; the empty-state component is `design-craft` (component-details → Empty states).
+- **No observations.** Keep the axes and explain the absence in the plot area ("No readings available"). For partial data see Gaps and isolated points above. For the empty component see `design-craft` (component-details → Empty states).
 - **One strong figure** with a small label under it beats a grid of small stat tiles; fold secondary numbers into the card they belong to.
 
 ## Prepublish Pass

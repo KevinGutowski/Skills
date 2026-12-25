@@ -126,14 +126,17 @@ Only for `transform`, `opacity`, `filter` — properties the GPU can composite. 
 
 Interactive elements need at least 40×40px hit area. Extend with a pseudo-element if the visible element is smaller. Never let hit areas of two elements overlap. In menus and lists, never let them gap either: rows sit flush and only the hover fill is inset, so no pixel between rows is dead (see [surfaces.md](surfaces.md) → Contiguous Rows).
 
+**Make a row's action recognizable before hover** (gwevans). For a single destination, let its link fill the row and show a cue at rest, such as a chevron for drill-down. On a row with several actions, keep the link, checkbox and menu as separate targets. Check that selecting the row or opening its menu doesn't navigate away.
+
 The inverse rule: **decorative layers get `pointer-events: none`** — glows, gradient washes, grain overlays, and blurred halos that sit above a control will otherwise swallow the click meant for it (Krehel, Interfaces Cheat Sheet). The grain recipe in [surfaces.md](surfaces.md) already does this; apply it to every purely visual layer.
 
-### 17. Layout Stability Over Skeletons
+### 17. Prevent layout shift during loading, hover and selection
 
 (Dennis Brotzky, Fey — animations.dev interview.) "When you open a page, things don't move around. There aren't loaders. And if you can achieve that, I think you'll be in the top, top 1% of web apps."
 - **Preload over placeholders**: have the data ready before the click whenever possible — a burst of spinners/skeletons on navigation "completely ruins the experience."
-- If a skeleton is unavoidable, the loaded content must land **exactly where the skeleton was** — no shift.
+- If a skeleton is unavoidable, the loaded content must land **exactly where the skeleton was** — no shift. Use one stable frame for the region as data arrives (gwevans). Test by delaying the page and list requests separately. Watch for a page skeleton giving way to a different list skeleton before the rows appear. See `web-design` (web-performance) for refresh and [component-details.md](component-details.md) for a genuine empty result.
 - A skeleton for content of *unknown width* (a team name, a title) is a design smell — "an engineering solution thinking first." Redesign so the unknown isn't load-bearing (lead with an icon or fixed-size element instead).
+- **Check for layout shift on hover and selection.** Move across the tabs and select the longest label. Watch the edges of the adjacent tabs. If a heavier label or a new border pushes them sideways, reserve that space at rest or use a selection indicator that leaves the layout intact.
 - **Motion as wayfinding**: animate things *toward where they live* (Linear's composer minimizes into the sidebar, teaching you where drafts go) — the animation is the tutorial.
 
 ### 18. Modern CSS Primitives (Jhey Tompkins, Config 2024)

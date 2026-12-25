@@ -25,6 +25,7 @@ For a focused question, read the single reference file that matches it — each 
 
 **Boundary splits to respect:**
 - **Building distinctive UI → `frontend-design`** — generating creative, production-grade components and pages lives there; this skill carries the craft rules they should obey.
+- **Form and table copy → `ux-writing`** (ui-voice-and-tone, error-messages) — write labels, hints, results and recovery together. Check that the action names the scope it actually changes.
 - **Polish and feel → `design-craft`** — design-engineering micro-detail (optical alignment, shadows, "feels off") lives there.
 - **Visual effects, subtle to showy → `ui-fx`** — border beams, shader materials, wave or distortion transitions, particle bursts, and the libraries for them live there; whether an effect belongs is `ui-fx`'s call, not this skill's. This skill's frequency guidance sizes one (shorter and smaller for things seen often), and its reduced-motion rules apply when the effect ships.
 - **Motion/framer-motion library work → `motion`** — `motion/react`, CSS `linear()` spring generation, and MotionScore perf audits live there; motion *design values* default here (web-animation-design).
