@@ -5,6 +5,8 @@ description: "Router for UX writing: product voice, microcopy, error/validation 
 
 # UX Writing
 
+**Treat copy as design.** Give the words and their visual composition equal attention. Draft the real text in its intended hierarchy. Judge the result in place, from the first glance to a careful read. For [copy and layout](references/ui-voice-and-tone.md#compose-the-words-in-place), check emphasis, phrasing and line breaks together. If you only have text, show the proposed grouping and flag what needs a visual check.
+
 For a focused question, read the single reference file that matches it — each carries the full distillation for its area (deeper worked examples and sources live in a same-named subdirectory next to it). When a task spans areas (e.g. writing copy for a whole flow needs voice *and* naming *and* error states), follow the routing chain below and read each as needed; the one-file rule optimizes Q&A lookups, not multi-surface work.
 
 - **Voice, tone & microcopy** — defining a product's voice, dialing tone per moment, writing microcopy, cleaning up UI text (deslop UI copy), empty state copy, PACE, UI casing by role, terminology audits, localization-ready writing: [references/ui-voice-and-tone.md](references/ui-voice-and-tone.md); worked exercises, before→best ladders, tone drills: [references/ui-voice-and-tone/voice-and-tone-examples.md](references/ui-voice-and-tone/voice-and-tone-examples.md); landing/company-page copy (fact sheet, registers, page shape, device budget): [references/ui-voice-and-tone/marketing-page-copy.md](references/ui-voice-and-tone/marketing-page-copy.md); provenance: [references/ui-voice-and-tone/sources.md](references/ui-voice-and-tone/sources.md)

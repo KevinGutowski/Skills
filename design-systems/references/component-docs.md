@@ -28,7 +28,7 @@ The order follows a Geist-style component page: the job and copyable examples fi
 6. **Usage** — six fixed subsections:
    - *When to use / When not to use:* two to four lines each, phrased as a situation the designer is in, not a property of the component. Each "when not" names the other component.
    - *Rules:* states over time, input methods, focus, feedback, composition, placement, density.
-   - *Content:* per copy slot — casing, template, length, forbidden words.
+   - *Content* — for each copy slot record its purpose, whether it can be omitted, casing, template, length and forbidden words where documented. If the real default includes a description, keep it in the example. Cite a shorter call site if one exists. Check the prop contract before calling the description optional.
    - *Anti-slop:* what an agent writes by default that this app does not. Find it by giving one fresh agent a task with the component and comparing its code with the real call sites; "not applicable" with the reason when nothing differs.
    - *Limits:* a number set below a measured break, or "needs review (not measured)" and what to measure.
 7. **Accessibility** — the native element or primitive underneath, role, operating keys, where focus goes after, the accessible name in every variant, and which facts came from code versus a rendered story.

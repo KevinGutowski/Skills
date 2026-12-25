@@ -4,8 +4,9 @@
 
 - How to use this catalog
 - Craft floor: checks on the rendered result
-- Copy budget: start with none, add one line at a time
+- Copy budget for supporting messages
 - Redundant metrics and status badges
+- Worked example for a task screen
 - Page-scaffold tells
 - Surface and material tells
 - Type and copy tells
@@ -19,7 +20,7 @@
 
 Use this catalog with `frontend-design` when building and with `working-with-ai` (ai-ui-direction) or `interface-review` when diagnosing. Most checks come from Impeccable (Paul Bakaus, Apache-2.0). Its `craft-floor` and 62-rule detector (`npx impeccable detect`) supply the baseline. The detector columns give rule IDs where a check exists.
 
-Other sources include Luke Wroblewski’s November 2026 exhibit for the copy budget and gwevans for redundant metrics and status badges. Rows marked *OD* come from Open Design's artifact lint (Apache-2.0, adapted from refero_skill, MIT). Rows marked (A) come from Anthropic's `frontend-design` skill and (T) from the `copy-tells` reference in Leon's tasteskill 2.5.1. Both were screened from the skills.sh Design topic in November 2026. See [sources.md](sources.md).
+Other sources include Luke Wroblewski’s November 2026 exhibit for the copy budget and gwevans for the task-screen pass across text, layout, controls and states. Rows marked *OD* come from Open Design's artifact lint (Apache-2.0, adapted from refero_skill, MIT). Rows marked (A) come from Anthropic's `frontend-design` skill and (T) from the `copy-tells` reference in Leon's tasteskill 2.5.1. Both were screened from the skills.sh Design topic in November 2026. See [sources.md](sources.md).
 
 ## How to use this catalog
 
@@ -40,10 +41,10 @@ Verify these on the render, all in one batched look rather than one screenshot p
 - **Motion:** one authored moment, not the same entrance on every section (effects pinned through `ui-fx` are counted separately, see Precedence). Content stays visible by default, so a failed script cannot hide the page.
 - **States:** hover, focus, active, disabled, loading, error, empty, all with real content and working controls.
 - **Browser surfaces:** theme the parts you did not draw: text selection, caret, scrollbars, focus rings, underline offset, tabular numerals. Agents skip these most reliably, and doing them is the cheapest sign the page was built rather than assembled.
-- **Copy:** use the product's own language. Controls name their action, and errors name the problem and the recovery. Every supporting line passed the copy budget below; count them per surface.
+- **Copy and hierarchy.** Scan the page first. Does the strongest text deserve its weight? Check the shape of headings and the spacing between labels, controls and hints. Read the heading, fields and buttons aloud in order. Can you predict the next step without the helper text? Do the same terms carry through confirmation and recovery? Run the copy budget and page-wide checks below. For product screens, also check [Operate depth](surface-modes.md) at rest and during interaction.
 - **Coverage:** a visitor can find every requirement in the brief within seconds.
 
-## Copy budget: start with none, add one line at a time
+## Copy budget for supporting messages
 
 The most common generated-UI failure is not a visual tell. It is volume: a model explains every surface it builds. Luke Wroblewski's exhibit (X, 2026-11-17, "why designers still have jobs.") shows the same Share Workspace sheet twice, and his repair prompt for this class of output was "remove the 75% of this UI that's agent slop."
 
@@ -53,15 +54,15 @@ The most common generated-UI failure is not a visual tell. It is volume: a model
 | Actions | Three: "Send Invite Link" with an icon, "Copied" (a transient state left as the button's label), "Create Another Link" | Two: "Send Link", "Copy Link" |
 | Sheet | Tall enough to cover the conversation behind it | About half the height |
 
-The one line that survived is the only one stating something the controls cannot show (who can join, when it expires), and it got more exact ("7 days", not "next week"). Everything cut was true. That is why this failure survives self-review: check each line for whether it is needed, not whether it is accurate.
+The surviving caption is the only one stating something the controls cannot show (who can join, when it expires), and it got more exact ("7 days", not "next week"). Everything cut was true. That is why this failure survives self-review: check each line for whether it is needed, not whether it is accurate.
 
-**Rule `copy-budget` (default on every surface this skill builds):**
+**Rule `copy-budget`** applies by default on every surface this skill builds. Count a caption or hint once, however many lines it takes to render.
 
 1. **Build the first pass with no supporting copy.** Title, content, and controls only. No subtitle, intro paragraph, description under a heading, helper text, caption, footnote, tooltip, badge, or icon inside a labeled button, and no action the brief did not ask for.
-2. **Fix clarity in the labels first.** If the surface is unclear without a sentence, change the title, the button label, the order, or the grouping. A sentence is the last repair. Drop words the container already says: inside "Share Workspace", "Send Link" beats "Send Invite Link".
-3. **Then add a little.** Add one line at a time, and only a line that passes the admission test: it states something the user needs before acting that the title and controls cannot show. That means a consequence, a limit, a cost, an expiry, who can see or join, irreversibility, or a required format. Put it beside the control it qualifies and give it the exact value.
-4. **Hold the budget.** A small surface (sheet, dialog, popover, card, form section, empty state, settings group) gets at most one supporting line by default. A second line needs a named fact of its own, not a rewording of the first.
-5. **Run the cover test before finishing.** Hide each supporting line in turn. If a first-time user could still complete the task and predict the result, delete the line. For a worked edit of a heading, field label, hint and button, see `ux-writing` (ui-voice-and-tone).
+2. **Fix clarity in the labels first.** If a sentence explains a control, try changing its label, order or grouping. Use one customer term per concept. Keep technical terms the reader acts on, such as CSV in a file picker. Drop implementation details such as the name of the background job. Inside "Share Workspace", "Send Link" beats "Send Invite Link".
+3. **Then add a little.** Add one message at a time for a consequence, limit, cost, expiry, permission, required format or other fact needed before acting. Put the exact value beside the control. A field gets a clear label. Keep a hint visible if it prevents a predictable mistake, then give a specific correction if validation fails. Test without hover.
+4. **Hold the budget.** A small surface (sheet, dialog, popover, card, form section, empty state, settings group) gets at most one supporting message by default. Add another when it carries a distinct fact the person needs.
+5. **Run the cover test before finishing.** Hide each supporting message in turn. If a first-time user could still complete the task and predict the result, delete the message. See the export dialog below. For a field-by-field rewrite, see `ux-writing` (ui-voice-and-tone).
 
 **Cut on sight:**
 
@@ -77,19 +78,35 @@ The one line that survived is the only one stating something the controls cannot
 
 - **The copy is the content.** Persuade and Read surfaces exist to be read. The budget applies to their chrome and to repeated slots (a subtitle under every section heading), not to the argument or the article.
 - **High-stakes moments keep their explanation.** Destructive actions, payments, permissions, legal consent, and errors need the consequence and the recovery stated. Failure copy → `ux-writing` (error-messages).
-- **Empty states and first-run** may teach in one or two lines, because there is no content to do it → `user-onboarding`.
+- **Empty states and first-run** may teach in one or two short sentences. Explain what goes here and how to start when the person can act. A deliberate feature preview or upgrade offer can show the benefit before access and repeat an action. Make the restriction clear. See `user-onboarding` for the full flow.
 - **Accessible names are not supporting copy.** Never cut a label, `alt`, or `aria-label` to meet the budget. Icon-only buttons still need names.
 - **Supplied copy is not yours to cut.** A refinement preserves the user's copy. Propose the cuts and list them. The budget governs copy you author.
 
-Why models do this is our reading, not Wroblewski's: the model writes for the person who prompted it, so the brief's explanation leaks into the product, and each sentence looks harmless alone. Hence the budget is counted per surface rather than judged line by line. This rule rests on one exhibit plus the library's existing economy rules (`ux-writing` (ui-voice-and-tone): PACE "know what to leave out" and the Simplify pass). It is a default, and the brief still wins.
+Why models do this is our reading, not Wroblewski's: the model writes for the person who prompted it, so the brief's explanation leaks into the product, and each sentence looks harmless alone. Hence the budget is counted per surface rather than judged line by line. The numeric budget is a local default. The subtraction method draws on the exhibit, gwevans and the library's existing economy rules (`ux-writing` (ui-voice-and-tone): PACE "know what to leave out" and the Simplify pass). The brief still wins.
 
 ## Redundant metrics and status badges
 
 On task screens, extend the cover test across the page (gwevans). These checks need judgment.
 
+- **Check the remaining controls at realistic volume.** Four bookings can make a status filter look expendable. Try finding a cancelled booking among a month of records before dropping the filter. Cut the redundant greeting and keep the filter if it helps.
 - **Remove duplicate facts.** A summary tile, tab count and sentence above a list can all say how many imports failed. Keep the count on the filter if it helps people decide to open it. Retain repetition where it serves a separate decision, such as confirming what will be deleted.
 - **Question standalone numbers.** What does the reader do differently after seeing the count or timestamp? Keep the last sync time when freshness matters. Drop a generated KPI tile that answers no question.
 - **Remove unnecessary badges.** Use plain text for routine metadata. If the ordinary state is unambiguous, emphasize the exception in words, such as “Failed” on an import. If users compare states or a blank could mean unknown, label both.
+
+## Worked example for a task screen
+
+Suppose an export dialog lets a team owner filter orders and download matching rows as a CSV. The filter selects 38 orders. The file includes customer email addresses. Build from those facts.
+
+| Decision | What to ship |
+| --- | --- |
+| Heading and action | “Export orders” and “Download CSV” if the click downloads the file. If it queues work instead, use “Start export” and explain where the file will arrive when known. |
+| Scope | Show “38 orders” beside the filter. Drop the duplicate total card and the subtitle explaining how filters work. |
+| Consequence | Keep “Includes customer email addresses” visible before download. Removing it makes the dialog shorter but leaves the owner unable to predict what they will share. |
+| Composition | On a narrow dialog, let “Includes customer email addresses” wrap beside the decision. If the buttons crowd the message, stack the actions. Keep “Download CSV” intact. |
+| Hierarchy | Use the existing dialog and one filled action. Leave Cancel secondary. Skip the sparkle, the all-caps category label and the extra bordered panel around the count. |
+| Check | Change the filter. Does the count still describe the download? Try zero matches, a slow response and a failed export. Keep recovery beside the failure. |
+
+For the immediate download, report one caption explaining what the file contains. Count the order total as data and check error copy separately in the failure state.
 
 ## Page-scaffold tells
 
@@ -100,7 +117,7 @@ On task screens, extend the cover test across the page (gwevans). These checks n
 | Small rounded-square icon tile stacked above every heading | `icon-tile-stack` | Put the icon beside the heading or in the flow, with no tile. |
 | Hero-metric template: big number, small label, supporting stats, accent | — | Show the number in context with a comparison or trend, or drop it. |
 | Tiny tracked uppercase kicker/eyebrow above a heading or hero | `kicker-above-heading`, `hero-eyebrow-chip` | **Ban.** Delete the label. The heading carries its own weight, and a kicker that is really navigation becomes a breadcrumb. |
-| Numbered section labels (01 / 02 / 03) | `numbered-section-labels` | Only when the sequence itself is information the reader needs. |
+| Numbered section labels (01 / 02 / 03) | `numbered-section-labels` | Keep numbering when the sequence itself matters. Skip decorative zero padding and all-caps section labels. |
 | A long sentence set at display size, filling the first viewport | `oversized-h1` | Display size is for one or two words. Set long headlines smaller. |
 | One column of a split opening running far past the fold | `first-viewport-column-overflow` | Balance the columns, cap the tall one, or move the long content down. |
 | Modal for a task that needs neither interruption nor protected focus | — | Inline or progressive disclosure first. |
@@ -141,11 +158,11 @@ On task screens, extend the cover test across the page (gwevans). These checks n
 | Crushed tracking; wide tracking on body | `extreme-negative-tracking`, `wide-tracking` | Tighten display type optically. Reserve wide tracking for short uppercase labels. |
 | Uppercase text with no added tracking | *OD* `all-caps-no-tracking` | Open Design lints below 0.06em. Tracking values → `web-design` (web-typography), which starts caps at 0.05em. |
 | Marketing buzzwords (streamline, empower, supercharge, world-class, next-generation) | `marketing-buzzword` | A specific verb and noun for what the product literally does. A word that is literal for the trade (a seamless knit, bespoke tailoring) and the client's own name stay. |
-| Aphoristic cadence ("Not a feature. A platform.", "X. No Y.") repeated across sections | `aphoristic-cadence` | Once can be voice. As a pattern, it is the tell. |
+| Aphoristic cadence ("Not a feature. A platform.", "X. No Y.") repeated across sections | `aphoristic-cadence` | On task screens name the job directly. In marketing copy, one instance can be voice. |
 | "…is just theater" framing | `theater-slop-phrase` | Say plainly what the thing does or does not do. |
 | Em-dash saturation in body copy | `em-dash-overuse` | Advisory only. It fires on density, never on a single dash. |
 | Same literal text repeated 3+ times in one card or panel | `repeated-container-text` | Say it once, in the slot where it matters. |
-| Explanatory copy on every surface: intro paragraph under the title, description under each heading, helper line under each control, footer note | — | Rule `copy-budget` above: start with none, then admit one line per surface that states what the controls cannot. |
+| Explanatory copy on every surface, from heading intros to field sublabels | — | Apply `copy-budget` above, including its exceptions. |
 | A sentence explaining how a standard control works, or pointing to a feature elsewhere | — | Delete it. Fix the label if the control is unclear. |
 | Leading icon on every labeled button | — | Text label alone. An icon earns its place where it is the only label or distinguishes siblings. |
 | One word or phrase in a headline picked out in italic, bold, or an accent color (A) | — | Set the headline in one voice. If a word matters that much, the sentence should be built around it. |
@@ -154,7 +171,7 @@ On task screens, extend the cover test across the page (gwevans). These checks n
 
 ## Copy tells, second generation
 
-The first-generation words (delve, seamless, unlock, "In today's fast-paced world") are mostly gone from current models, and the buzzword row above still catches them. What survives review now looks like good copy. These are paraphrased from tasteskill's `copy-tells` (dated November 2026, and it says itself the list moves with each model generation). One instance proves little; a cluster, or the same device on every section, is the signal. Severity: **ban** means one is a tell, **cap** means fine once.
+The first-generation words (delve, seamless, unlock, "In today's fast-paced world") are mostly gone from current models, and the buzzword row above still catches them. What survives review now looks like good copy. The numeric caps below apply to marketing prose. Use literal headings and actions on task screens. The examples are paraphrased from tasteskill's `copy-tells` (dated November 2026, and it says itself the list moves with each model generation). One instance proves little; a cluster, or the same device on every section, is the signal. A **ban** flags a single instance. A **cap** gives the limit for the page.
 
 | Tell | Severity | Do instead |
 | --- | --- | --- |

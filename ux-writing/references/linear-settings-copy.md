@@ -30,7 +30,7 @@ Before writing copy, read the reference file when the task involves:
 
 3. Write each setting row as:
    - Title: 2-5 words, noun phrase or concise verb phrase.
-   - Description: one short sentence or fragment explaining effect, scope, or trigger.
+   - Add a short description only for an effect, scope or trigger the title and control leave unclear. Under “Time zone”, drop “Set your time zone”. Keep “Applies to everyone in this workspace” if true.
    - Control: current state, concise action, or short option label.
 
 4. Keep copy quiet and operational.
@@ -45,7 +45,7 @@ Before writing copy, read the reference file when the task involves:
    - Is the sidebar placement based on ownership/scope?
    - Does every section group a real concept?
    - Are row titles scannable without descriptions?
-   - Are descriptions shorter than the row title plus control combined?
+   - Would removing a description hide a fact someone needs before changing the setting?
    - Do option labels read as states, not instructions?
    - Would a curious user learn what is customizable by scanning this page without feeling marketed to?
 
@@ -55,7 +55,7 @@ When asked for settings copy, provide:
 
 - Suggested sidebar/page placement
 - Section names
-- Setting rows in `Title — Description — Control/options` format
+- Setting rows in `Title — Control/options` format, inserting a description between them when needed
 - Any subpage split recommendations
 - Notes for edge cases such as destructive actions, empty states, or integration ownership
 

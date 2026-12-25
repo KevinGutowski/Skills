@@ -1,6 +1,24 @@
+# gokhan (@gkurttech) — 2026-12-24
+
+[gokhan (@gkurttech), *How to unslop your UI, part 1*](https://x.com/gkurttech/status/2136014514784989589). Reviewed the post text via VXTwitter and sampled the 63-second video throughout, including the ten-item recap. The evidence here is the visual comparisons. No linked article or code. Examples below are local adaptations.
+
+| Video | Decision |
+| --- | --- |
+| 1–2 · order rows and export form | Covered by `frontend-design` (anti-slop-catalog), including decorative edge stripes and repetitive hints. Keep information needed to choose a format. |
+| 3–4 · guest picker and file manager | Show inline selection in `frontend-design` (surface-modes). Scan headings and actions separately in `ux-writing` (ui-voice-and-tone). Keep required confirmations and warnings. |
+| 5–6 · bookings and shipments | Test proposed cuts with realistic list sizes in the catalog. Existing badge guidance emphasizes exceptions and keeps routine states where comparison needs them. |
+| 7–8 · delayed photo and patient list | Test the original button position as media loads in surface modes. The existing single-destination row rule preserves independent controls. |
+| 9–10 · checkout and messages | Compare what shipped products group with the action and test a changed total in surface modes. Its existing loading check covers mismatched skeletons and a premature empty state. |
+
 # gwevans/skills — 2026-12-24
 
 Shallow Git clone to `/workspace/gwevans-upstream` at [245764e](https://github.com/gwevans/skills/tree/245764e1c96afdbc2876e6caf2bfa5d4bef48848). Read both tracked files in full. The README (low density) lists one install command. [skills/deslop-ui/SKILL.md](https://github.com/gwevans/skills/blob/245764e1c96afdbc2876e6caf2bfa5d4bef48848/skills/deslop-ui/SKILL.md) (medium) gives six groups of checks and defers to project rules. No scripts, examples directory, tests, assets or licence file. Paraphrased selected checks into existing skills. No install, new skill or blanket trigger for UI work.
+
+The `frontend-design` build contract and review now apply this pass by default. The catalog includes a worked export dialog. The Operate section of the surface modes reference covers layout and interaction for a standalone install. The user’s follow-up was “Can you be sure the front end skill heavily leverages this deslop”.
+
+The follow-up on UX writing uses `ux-writing` (ui-voice-and-tone, error-messages) to check the action against the actual result. Settings descriptions in `ux-writing` (linear-settings-copy) now depend on what the title and control leave unclear. Local applications include review findings in `interface-review`, component defaults in `design-systems`, forms and tables in `web-design`, deployment status in `devtools`, draft approval in `ai-experience-design` and first-use prompts in `user-onboarding`. The examples and state checks are local extensions.
+
+The user's preference for treating copy as design led to `copy-in-layout` in `ux-writing` (ui-voice-and-tone). This local rule connects the existing writing, typography and review guidance. The headline example uses the same words in both settings. The frontend copy budget counts messages across line wraps.
 
 | Upstream section | Decision and boundary |
 | --- | --- |

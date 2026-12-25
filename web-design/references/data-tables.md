@@ -16,7 +16,11 @@ Use a native table for reading and comparing records, including sortable reports
 3. Offer expansion explicitly. After “25 on this page selected”, offer “Select all 840 matches” if the backend supports it. For live membership retain the filter and exclusions. To freeze membership, capture IDs or use a server snapshot token. Deselect one row and the action should cover 839. State whether membership is frozen or evaluated at execution if records can change.
 4. On filter change, clear the old scope or expose it for review. An action should describe the same set it submits. Before removing focused rows choose a surviving destination per [web-accessibility.md](web-accessibility.md). Test a partial failure and retain the failed IDs for retry.
 
+Write the result for the actual selection with `ux-writing` (ui-voice-and-tone, error-messages). For a partial archive of 25 orders, replace “Done” with “23 orders archived. 2 couldn’t be archived.” Offer “Retry 2 orders” only if it targets just those failures and retry can help.
+
 ## Keep comparisons possible
+
+Let column headings carry repeated labels. Try plain status text and aligned rows before adding a badge to every cell or a border around every value. Keep exceptions easy to spot without relying on color. Hover, focus and select a row in turn. Check that revealing actions leaves values aligned and targets in place.
 
 Align numeric cells to the end with tabular figures and consistent precision for comparable values. See [web-layout-design.md](web-layout-design.md) for locale, reflow and overflow. When comparison across rows matters, try a scrolling table before breaking rows into cards.
 

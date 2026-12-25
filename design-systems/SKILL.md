@@ -63,6 +63,7 @@ Across all four: the app's own look is the source; "fix it" is never clearance t
 - **Split-the-set tests** — split if either is no: (a) is every option crystal clear on sight? (b) is every variant used interchangeably in the same use cases? Every addition raises cost and dilutes per-component value (Curtis).
 - Order props so related ones stack; action-verb booleans; expose nested instances only when key to flows — past an inflection point exposure is information overload.
 - **In code, a structural boolean is a missing variant** (Vercel): compose explicit variants from compound parts ([field-notes](references/field-notes.md)).
+- **Design the default example first.** In a new component or story, start with the shortest complete task. Make secondary descriptions, icons, badges and footers optional where the task allows. Try the example without each. Render short and long labels side by side with their peers. Check emphasis, wrapping and alignment. Keep accessible names and any hint or consequence needed to decide.
 - Spec the invisible: i18n/long-string behavior, focus-visible, tab order, ARIA, reflow — "code-only concerns designers skip" (Albaugh/Bergman).
 - **Prework before redesign** (MailChimp): harvest repeated UI into reusable patterns before the visual direction lands; keep the pattern library as both shortcut and regression test page.
 
@@ -90,7 +91,7 @@ A product's interface icon set is a governed sub-system with its own optical siz
 - **Move up the stack as you mature** (Coinbase): primitives → complex components → **product components** (co-owned with a product-team "ambassador").
 - New apps may break the rules — they're exploring the system's next version (Microsoft Loop). Respect the platform over the brand: "designing for Android: 80% Android, 20% Microsoft."
 - **Deprecation is a feature**: visual deprecation mode, migrations tested simplest → real files, merges synced with code releases. The DS moves slower than product — no riff-publishing.
-- **Words are a system layer** (Metts & Welfle): document functional patterns by *purpose*, not exact wording; make content first-class in the system's IA (Polaris); adopt an existing style guide rather than writing your own.
+- **Words are a system layer** (Metts & Welfle) — document patterns by *purpose*. Give content a place in the system's IA (Polaris) and adopt an existing style guide. Use `ux-writing` (ui-voice-and-tone, error-messages) for new examples. Pair “Send invitation” with “Invitation sent” on success. For an invalid address, show “Enter a valid email address” by the field and keep the value editable.
 - **Adoption beats perfection** (Sten): a simple system everyone uses beats a perfect library no one reaches for; treat non-use as product feedback.
 - **Drop the label** (Ouriach): reframe from "what is a component" to "the company's system of approaching acceleration."
 

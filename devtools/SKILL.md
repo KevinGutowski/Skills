@@ -16,4 +16,5 @@ For a focused question, read the single reference file below that matches it; ea
 
 **Boundary splits to respect:**
 - **Building the UI itself → `frontend-design`** — this skill decides what a devtool's UI should be; generating the components/pages lives there.
+- **Dashboard copy → `ux-writing`** (ui-voice-and-tone, error-messages) — check the action, environment, reported state and recovery against the operation. Preserve identifiers people use for diagnosis.
 - **Pricing client/creative work → `client-work` (pricing-creative-work)** — product/devtool pricing signals (PMF, free-to-paid) live here; pricing and negotiating client engagements live there.

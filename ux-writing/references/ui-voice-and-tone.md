@@ -15,7 +15,10 @@ Sten adds the designer-process reason: writing is also a way to think before UI 
 - Document the voice — and know where it recedes
 - Dial the tone for the moment
 - Write the screen — PACE
+- Write before pixels when the product is unclear
+- Compose the words in place
 - Deslop UI copy on task screens
+- Scan a list by its headings
 - Simplify — four small edits with big impact (2025)
 - UI casing and terminology audit
 - Localization-ready writing (2017 global-audience layer)
@@ -96,9 +99,30 @@ Use this short Sten-inspired prewriting pass before opening Figma for a new flow
 
 This is not documentation theater. It is a cheap coherence test. If the brain dump cannot become a coherent narrative, users will likely struggle to understand the product too.
 
+## Compose the words in place
+
+**`copy-in-layout`** applies to visible UI copy, from a headline to a single row. Use the actual typeface, size and available space. Judge the words twice.
+
+1. **Look first.** Let your eye move across the screen before reading closely. Which words stand out? Give the decision or result the strongest position. Keep its explanation close. Compare the rhythm of adjacent labels and the space around them. Parallel phrasing makes options easier to scan. Let their lengths differ.
+2. **Read next.** Does the emphasis match the meaning? Look for a break that splits a phrase, a qualification that looks detached from its claim, or a row where the distinguishing word disappears. Read the full sequence aloud.
+
+Try changing the wording and the layout separately. Two rows labeled “Choose who can view this file” and “Choose who can edit this file” bury the difference. Under “File permissions”, try “Who can view” and “Who can edit”. The verbs now line up near the start of each row. Keep the group name available to people navigating by control.
+
+Sometimes the words are right. Compare the same headline at the same width and type size.
+
+| A place name split across lines | A break between phrases |
+| --- | --- |
+| Life drawing classes in East<br>London | Life drawing classes<br>in East London |
+
+The second version gives the class and its location a line each. Try changing the measure or balancing the heading. Let it reflow elsewhere. A deliberate short line can carry emphasis. Avoid forcing a break, shrinking type or cutting a fact to match one screenshot. For supplied wording, adjust the setting and propose any copy edits separately.
+
+Recheck the result in narrow and wide containers, with enlarged text and longer translations. If the render is unavailable, distinguish intended emphasis from observed wrapping. Type and layout details live in `web-design` (web-typography, web-layout-design) and `apple-design` (apple-typography).
+
 ## Deslop UI copy on task screens
 
 **First, ask whether the line should exist.** Read the heading, labels and actions together. Can a first-time user tell what to enter and predict what happens next? Fix the labels first. Then restore the facts the controls cannot convey. Check the whole page for repeated facts using `copy-budget` in `frontend-design` (anti-slop-catalog), including its exceptions for supplied copy and high-stakes decisions.
+
+**Check the outcome (`action-outcome`).** For each task, read the [action label](naming-features-and-labels.md), confirmation, progress, result and [recovery](error-messages.md) together wherever they appear. Write the actual strings. Check each against what the product can confirm at that point. Keep the object and scope consistent. If only part succeeded, say what changed and what the person can still do. Skip messages that merely repeat a visible result.
 
 ### Contact import example
 
@@ -112,12 +136,26 @@ This example applies the Text section of gwevans’ *Deslop UI* ([sources.md](so
 | Requirements | “CSV · 10 MB” in a tooltip | “CSV files up to 10 MB” beside the field |
 | Button | “Submit” | “Review contacts” on the first step, “Import contacts” on the step that adds them |
 
+Suppose 18 of 20 contacts were added and the importer lets you correct the other two. “Import complete” hides the problem. Show “18 contacts imported. 2 need corrections.” with “Review 2 contacts”. Check that the action opens just those two records.
+
 ### What to keep when editing UI copy
 
 - **Use the customer's vocabulary.** Keep CSV because the person has to choose a file type. Drop an internal job name they never see elsewhere. Check the same noun in the picker, preview, confirmation and recovery message.
 - **Remove repeated sublabels.** Start with one clear field label. Keep a hint visible before input if it prevents a predictable mistake. A tooltip can carry optional background. If a file is too large, say how to fix it (“This file is 12 MB. Choose a file up to 10 MB.”). See `web-design` (web-accessibility) for tooltip limits and [error-messages.md](error-messages.md) for recovery.
 - **Name the task directly.** Replace slogans, cute headings and rhetorical contrasts with the action or outcome. Keep meaningful distinctions such as who can view a file and who can edit it. Marketing copy has its own [voice and device guidance](ui-voice-and-tone/marketing-page-copy.md).
 - **Let layout separate independent facts.** If a row reads “contacts.csv · 8 MB | Ready”, give the filename, size and status separate slots that can wrap. Preserve punctuation in filenames, numbering that shows a real sequence, and the casing of acronyms and IDs. Drop decorative numbering and all-caps labels unless the product specifies them.
+
+## Scan a list by its headings
+
+Cover the descriptions and buttons. Can someone find the right row from the headings alone? Then uncover the buttons. Read down each column and across each row. This example adapts gokhan’s file manager comparison ([sources.md](sources.md)).
+
+| Draft heading | Heading | Detail worth keeping | Action |
+| --- | --- | --- | --- |
+| A place for everything | Storage | 8 GB of 10 GB used | Manage storage |
+| Peace of mind | Backups | Last backup failed | View backup errors |
+| Teamwork made easy | Shared folders | 3 shared outside your team | Review sharing |
+
+The headings name destinations. The buttons name actions. Restore the details, emphasize the failed backup and check that wrapped text stays visually grouped with its row.
 
 ## Simplify — four small edits with big impact (2025)
 
@@ -175,6 +213,7 @@ From Andy Welfle's "Writing is designing" (Config 2025):
 - [ ] For unclear flows, did you write the problem, assumptions, key feelings, and scenario before polishing screens?
 - [ ] Tone dialed to the moment — and **no dial fully off**?
 - [ ] Each screen has one clear purpose; everything else cut or moved?
+- [ ] Do the most prominent words deserve the attention? Do line breaks, spacing and adjacent labels still read well as the layout changes?
 - [ ] Repeated sublabels cut, required hints visible without hover, and the next action clear from its label?
 - [ ] Buttons specific and understandable on their own (no Yes/No, no Confirm/Cancel)?
 - [ ] Alerts reserved for a real choice; destructive action clearly marked?

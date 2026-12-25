@@ -128,7 +128,8 @@ None of these is banned; each works once. Over budget is the tell. Counts are pe
 2. **Sameness across pages.** When the session wrote other pages, read their first headings side by side. A shared cadence or joke is a tic.
 3. **Read it aloud as the client.** Cut every sentence they would not say about themselves (the parent's read-aloud check, from the client's mouth).
 4. **Over-correction.** After fixes, look for the habit that replaced the removed one: "rather than" multiplying, every sentence a fragment, everything in pairs, a joke deleted with nothing in its place. The table lives in `frontend-design` (anti-slop-catalog).
-5. **A fresh reader.** When a subagent is available, give it only the page text and ask: what is this, who is it for, why this over the alternative, what does it cost, what would make it hesitate, and which three lines sound like any other website. Fix what it finds. Never iterate to beat an AI detector.
+5. **See the headline in type.** Set the hero, supporting sentence and action together at narrow and wide widths. Try a different phrase or line length if the break fights the spoken rhythm. Keep a qualification as easy to find as the claim it limits.
+6. **A fresh reader.** When a subagent is available, give it only the page text and ask: what is this, who is it for, why this over the alternative, what does it cost, what would make it hesitate, and which three lines sound like any other website. Fix what it finds. Never iterate to beat an AI detector.
 
 ## Conflicts with other sources
 

@@ -117,6 +117,7 @@ When reviewing any proposed name:
 
 - [ ] **Belongs:** sounds like this product; sits well beside sibling names; matches what users expect here?
 - [ ] **Expectation:** does it deliver on the prediction it creates? No ambiguity in a high-trust context?
+- [ ] **In place** — compare the names in the actual menu, tab bar or button group. Can you spot what differs at a glance, including when a label wraps?
 - [ ] **Travels:** holds up across languages, markets, and platforms?
 - [ ] **Audience-first:** describes what it does *for the user*, not the tech/internal function?
 - [ ] **Tone:** never reads as judgment (e.g. a "power"/"score" label at zero)? Matches the stakes of the surface?

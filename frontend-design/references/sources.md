@@ -11,7 +11,9 @@ Derek Briggs (PixelJanitor; ex-PlanetScale/Campsite/Clerk/Notion, now Design+Cod
 
 Kevin Kold / @kvnkld — X Article 2064972712729292800, "The 10 rules to ship truly polished UI with Claude" (2026-06-16). Folded for numeric polish prompts, token-first constraints, and state-driven UI generation.
 
-[gwevans, *Deslop UI*](https://github.com/gwevans/skills/blob/245764e1c96afdbc2876e6caf2bfa5d4bef48848/skills/deslop-ui/SKILL.md) (2026-12-24). The page-wide duplication check, routine badges and metadata separators in [anti-slop-catalog.md](anti-slop-catalog.md) are manual judgments. Compare [GOV.UK Tag](https://design-system.service.gov.uk/components/tag/) on showing one or both statuses.
+[gokhan (@gkurttech), *How to unslop your UI, part 1*](https://x.com/gkurttech/status/2136014514784989589) (X, 2026-12-24). The booking list, guest picker, delayed photo and checkout examples inform [the cover test](anti-slop-catalog.md) and [product UI checks](surface-modes.md). Testing with more records and a changed delivery option are local extensions.
+
+[gwevans, *Deslop UI*](https://github.com/gwevans/skills/blob/245764e1c96afdbc2876e6caf2bfa5d4bef48848/skills/deslop-ui/SKILL.md) (2026-12-24). The build and verification steps apply its subtraction method. [Anti-slop catalog](anti-slop-catalog.md) covers plain task copy, redundant facts, metadata separators and badges. [Surface modes](surface-modes.md) applies it to containers, row actions, loading and view state. The export dialog is a local example. Compare [GOV.UK Tag](https://design-system.service.gov.uk/components/tag/) on showing one or both statuses.
 
 Impeccable (Paul Bakaus; https://impeccable.style, repo https://github.com/pbakaus/impeccable, Apache-2.0) — read at commit `b3ced85` (2026-11-09) plus the live site's Designing, Slop, Docs, and Research pages. Adapted (paraphrased, not copied) into [surface-modes.md](surface-modes.md) and [anti-slop-catalog.md](anti-slop-catalog.md):
 

@@ -105,11 +105,12 @@ When deciding what to build or cut from an onboarding flow:
 
 ## Quick Copy Formulas
 
-**Empty state pattern:**
+Before writing, identify [why the view is empty](references/empty-states.md). Skip unrelated sections. For a genuine first use, apply `ux-writing` (ui-voice-and-tone) to the title and action together. “Create your first project” above “Create project” repeats the button. Try “Projects keep your team’s files together” with “Create project” if that’s the benefit. Check that the button starts creation. If access is missing, explain who can grant it and how to ask.
+
+**First-use empty state pattern**
 ```
-[What will appear here once they take action].
-[What they'll be able to do with it — paint the picture].
-[CTA button to take that action]
+[What belongs here and why it helps, in one or two short sentences]
+[Button naming the first action]
 ```
 
 **Welcome message pattern:**

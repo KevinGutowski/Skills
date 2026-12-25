@@ -163,7 +163,7 @@ Recommended structure:
 
 ```text
 Title
-Short description
+[Short description when needed]
 [control/action/state]
 ```
 
@@ -178,7 +178,7 @@ Title rules:
 
 Description rules:
 
-- Keep to one line when possible.
+- Aim for one short thought. Let it wrap when the control, translation or text size leaves less room.
 - Explain the outcome, not the UI.
 - Mention scope: your account, this workspace, this team, project members, subscribers.
 - Mention trigger when relevant: when creating issues, when hovering, when updates are due.
@@ -342,7 +342,7 @@ Do not add a section heading if the card is self-explanatory and the heading mer
 ## Good Settings Copy Checklist
 
 - The title names the setting, not the control.
-- The description explains effect or scope in plain language.
+- Each description adds a specific effect, scope or trigger the title and control leave unclear.
 - The right-side control can be understood without reading the description.
 - The setting is in the smallest appropriate IA container.
 - Personal, workspace, integration, and team settings are not mixed.
