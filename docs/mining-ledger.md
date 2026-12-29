@@ -1,3 +1,15 @@
+# Riley Hennigh’s Better Microcopy — 2026-12-29
+
+[Upstream snapshot](https://github.com/rileycx/better-microcopy/tree/f9b2acd00367720aee73ebc77cc2619f1fd75f0e) (0BSD). Inventoried 105 files via the GitHub tree API and extracted the pinned tarball to `/workspace/micro`. High value for checking what survives a cut. The library already teaches cutting. Extend `ux-writing`, keep the copy budget in `frontend-design` and selection mechanics in `web-design`. The book map points back to Metts/Welfle and the Apple writing sessions.
+
+| Material screened | Decision |
+| --- | --- |
+| README, licence, ignore file, SOURCES, skill, standalone prompt and both example images | The skill body matches the prompt and final benchmark prompt. Use the handler check and the difference between rename and export in `ux-writing` (ui-voice-and-tone). Name the immediate action in naming-features-and-labels. Skip installation, duplicate prompts and images. |
+| Research overview, 22 flow notes and 200 indexed Mobbin observations | Medium. Use the distinctions between role, seat and sign-in in linear-settings-copy. Follow selected primary links listed in the skill’s sources. Treat the screen notes as leads. No independent screen survey or inference of product policy. |
+| Earlier evals, both drafts, six input pairs and answers via the reader sheet, facilitator and scoring keys, control and desktop checks | Use the change-one-fact test and leave working copy alone. The differing permissions in the drafts show why “saved” matters. Skip the earlier prompts and scores. |
+| Benchmark README, run guide, tasks, rubric, three prompt versions, scoring and reader scripts | High. Reviewed failures across the three rounds using the maps and judgments, sampled raw answers and replayed the archive checks. Cases 9–12 and 17–18 expose missing renewal, timing, delivery and file format. Reviewers split on whether ignoring checked rows excluded them. State inclusion directly. Cases 19–20 inform conditional overwrite wording in error-messages. |
+| Implementation brief, handlers, strings, key, six answer files, checker and root checks | Preserve the string structure and check meaning separately. A valid file can still omit saved progress. Leave the English fixture parser, model rankings and test harness upstream. The development cases were reused and the reading forms are a proposed test, with no human comprehension result. |
+
 # gokhan (@gkurttech) — 2026-12-24
 
 [gokhan (@gkurttech), *How to unslop your UI, part 1*](https://x.com/gkurttech/status/2136014514784989589). Reviewed the post text via VXTwitter and sampled the 63-second video throughout, including the ten-item recap. The evidence here is the visual comparisons. No linked article or code. Examples below are local adaptations.

@@ -132,7 +132,7 @@ Use a subpage when a feature has more than one of these concepts.
 
 ### Templates, Labels, Statuses
 
-Use list/table pages. Page copy should explain availability and scope, then move quickly to the table or empty state. Empty states should be plain and object-specific, with a creation action nearby.
+Use list/table pages. Page copy should explain availability and scope, then move quickly to the table or empty state. For a new collection, name the missing object and offer creation if permitted. For filtered results, see the [empty view check](../ui-voice-and-tone.md#what-would-change-the-decision).
 
 Pattern:
 
@@ -347,6 +347,6 @@ Do not add a section heading if the card is self-explanatory and the heading mer
 - The setting is in the smallest appropriate IA container.
 - Personal, workspace, integration, and team settings are not mixed.
 - Option labels are parallel in grammar and length.
-- Empty states say what is absent and pair with the natural creation action.
+- Empty states say what is absent and offer an available action appropriate to the cause.
 - Destructive/security actions are explicit but not dramatic.
 - The page can be scanned by reading only headings and row titles.

@@ -37,10 +37,12 @@ A/E/R organizes the work; the Non-negotiables below stay binding on mechanics, a
 
 Found via blind A/B eval (2026-06-11): outputs following this skill matched bare-model tone but lost on *mechanics* — these four rules are where error copy is won or lost. They override everything below when in tension.
 
-1. **No dead-end buttons.** Never close an error with "OK" or "Got it" alone — every button is labeled for an action ("Retry payment", "Reconnect bank") and at least one button moves the user toward recovery. If the only honest action is acknowledgment, pair it with a path ("View affected transactions").
+1. **No dead-end buttons.** Design for a way out. Include at least one action that moves the user toward recovery (“Retry payment”, “Reconnect bank”). If the only option is acknowledgment, pair it with a useful path (“View affected transactions”).
 2. **Take them to the work.** When the error created a backlog or partial state, the primary action opens it — "View uncategorized", not a dismissal.
 3. **Give the 5xx page a reference ID** the user can quote to support — it converts "something broke" into a tractable conversation.
 4. **State the data's condition explicitly** (what saved, what didn't, what may look wrong until sync) — and never promise resolution timing you can't verify ("usually resolves in a few minutes").
+
+**For copy-only edits**, trace the handler first (Hennigh, [sources.md](sources.md)). If a button just dismisses the message, keep that meaning. Flag missing controls, reference IDs or support routes separately as product gaps.
 
 ## Core Philosophy
 
@@ -82,13 +84,13 @@ When the failure *is* yours, blame-shouldering builds loyalty: Slack's most popu
 
 ## The Five Essentials
 
-Every error message should have these, in order of priority:
+Check these in order. Use the examples below only when the cause, data state and recovery path are verified.
 
 ### 1. Say what happened and why
-Make it crystal clear what did or didn't happen. Use phrases like *"an issue on our end"* to make it explicit when the user isn't to blame.
+Name the failed action. Give the cause when known. A timeout alone may leave the outcome unknown (“We couldn’t confirm your payment”).
 
 ### 2. Reassure what's safe
-Tell the user what *wasn't* lost or affected.
+Tell the user what the product can confirm survived, including where. A local save can protect edits while teammates still see an older version.
 - "Your changes were saved as a draft."
 - "Your card wasn't charged."
 - "No data was lost."
@@ -108,8 +110,8 @@ If the fix is a button, label it for the action: "Retry payment" not "OK".
 
 **When the failure cost something, say what it cost — in-product.** From crypto wallet design, where a failed transaction still burns fees (Paul Stamatiou, "Crypto design challenges," 2021 — https://paulstamatiou.com/crypto-design-challenges/): "Show me how much money I just lost on gas with this failed transaction. Don't make me go to Etherscan to try to piece it all together." Generalized: state the concrete cost (money, lost data, time), and never make the user reconstruct what happened from logs or an external dashboard. If a parameter caused the failure, suggest the corrected retry ("trying again but with more gas if that was the reason it failed").
 
-### 5. Always give a way out
-If the user can't self-resolve, include a path to support. Never trap them in a dead end.
+### 5. Give a way out
+If the user can't self-resolve, point to an available support channel.
 
 ## Before/After Examples
 
@@ -126,6 +128,11 @@ If the user can't self-resolve, include a path to support. Never trap them in a 
 |---|---|
 | "Error: 500 Internal Server Error" | "We couldn't save your changes — an issue on our end. Your work is saved as a draft. [Try again]" |
 
+**Same save conflict, different recovery** (Hennigh, [sources.md](sources.md)). Start with “We couldn’t save because another editor changed the file. Your edits are only on this device.” Change just the action.
+
+- If it opens a read-only comparison, “Compare versions” suffices.
+- If it immediately overwrites the shared file, add “If you replace the shared version, the other editor’s changes will be lost immediately and can’t be recovered.” Label the action “Replace shared version”. Without the condition, the warning can sound like the overwrite happens automatically.
+
 **Payment failure:**
 
 | Bad | Good |
@@ -137,6 +144,8 @@ If the user can't self-resolve, include a path to support. Never trap them in a 
 | Bad | Good |
 |---|---|
 | "Upload failed." | "That file is over the 10 MB limit. Try compressing it or upload a smaller version." |
+
+For an offline pause with saved progress and automatic resume, try “Upload paused for {file}” with “You’re offline. Your progress is saved. Uploading will resume automatically when you reconnect.” If the button opens network settings, label it “Open network settings”. “Retry” would promise a different action.
 
 **Network failure:**
 
@@ -247,11 +256,10 @@ When reviewing error copy, walk through this:
 - Does it say specifically what happened? (not "something went wrong" if cause is known)
 - Does it fire only when its condition is true? Read it beside the code that fires it; wrong-message bugs hide there.
 - If it includes a variable, does the sentence still read correctly for every value? If not, put the value behind a label ("Current state: {state}"), provided the value reads on its own: show a readable, translated name rather than a raw code ("Building", not `BUILDING`). When the value changes the grammar (counts, gender), use the plural or select forms of your message format instead of a label.
-- Does it explain *why* in plain language? (no jargon, no error codes alone)
+- Does it explain the known cause in plain language and distinguish failure from an unconfirmed outcome?
 - Does it avoid blaming the user or third parties?
-- Does it reassure what wasn't lost or affected?
-- Does it give a concrete next step?
-- Does it offer a way out (support link, retry, alternative)?
+- Is reassurance about what survived backed by the actual data state?
+- Does the stated next step match the available action? Flag missing recovery separately.
 - Does the tone match the stakes? (no cute language for serious failures)
 - Does the message preserve the user's sense of capability and progress?
 - If it's generic, can engineering make it specific instead?

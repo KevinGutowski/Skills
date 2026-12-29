@@ -2,7 +2,7 @@
 
 *Scope: Defines an app's writing voice, adapts tone per situation, and crafts the microcopy. Use when establishing a product's voice, dialing tone, or writing or reviewing UI microcopy. Defers naming to naming-features-and-labels, failure copy to error-messages, long-form to write-clear-prose. Triggers: voice and tone, UX writing, microcopy, copy review, empty state copy, dial up tone.*
 
-**Sources:** [ui-voice-and-tone/sources.md](ui-voice-and-tone/sources.md) — 4 Apple WWDC sessions + Writing Is Designing + Designing for Emotion.
+**Sources:** [Voice and tone](ui-voice-and-tone/sources.md) and [microcopy](sources.md#core-voice-and-microcopy).
 
 Writing is a design discipline, not decoration — when words work seamlessly with the design, you barely notice them, yet they carry every part of the experience. Every app already has a personality whether or not you chose it. This skill **defines the voice, adapts the tone per moment, and writes the microcopy** that expresses both. It owns overall voice/tone and general in-product copy; it routes naming, failure copy, and long-form prose to the skills below.
 
@@ -18,6 +18,7 @@ Sten adds the designer-process reason: writing is also a way to think before UI 
 - Write before pixels when the product is unclear
 - Compose the words in place
 - Deslop UI copy on task screens
+  - What would change the decision?
 - Scan a list by its headings
 - Simplify — four small edits with big impact (2025)
 - UI casing and terminology audit
@@ -120,9 +121,35 @@ Recheck the result in narrow and wide containers, with enlarged text and longer 
 
 ## Deslop UI copy on task screens
 
-**First, ask whether the line should exist.** Read the heading, labels and actions together. Can a first-time user tell what to enter and predict what happens next? Fix the labels first. Then restore the facts the controls cannot convey. Check the whole page for repeated facts using `copy-budget` in `frontend-design` (anti-slop-catalog), including its exceptions for supplied copy and high-stakes decisions.
+**Check the outcome (`action-outcome`).** Start with the task and the surrounding UI. Follow the existing strings, handler, request and state changes as far as the evidence allows. A screenshot can show a selection without telling you which records the server exports. Ask one focused question about a missing fact that could change the decision, or flag the gap outside the copy. For instance, “Does access end immediately or at the end of the paid period?”
 
-**Check the outcome (`action-outcome`).** For each task, read the [action label](naming-features-and-labels.md), confirmation, progress, result and [recovery](error-messages.md) together wherever they appear. Write the actual strings. Check each against what the product can confirm at that point. Keep the object and scope consistent. If only part succeeded, say what changed and what the person can still do. Skip messages that merely repeat a visible result.
+**Write the [controls](naming-features-and-labels.md#cta-and-button-grammar-mds) first.** Cover the body. With the title, current values and controls visible, what would a first-time user enter or expect to happen? Restore missing consequences beside the choice. A rename dialog with the current name selected and a clear Rename button can lose the instructions. Leave it alone if it already works. Apply `copy-budget` in `frontend-design` (anti-slop-catalog) across the page, including its exceptions for supplied copy and high-stakes decisions.
+
+Read the actual strings for the action, confirmation, progress, result and [recovery](error-messages.md) together. Keep the object and scope consistent. If only part succeeded, say what changed and what the person can still do. Skip messages that merely repeat a visible result.
+
+### What would change the decision?
+
+Use the relevant checks below (Hennigh, *Better Microcopy*, [sources.md](sources.md)). The examples assume the behavior stated.
+
+| Moment | Check before cutting |
+| --- | --- |
+| Bulk action | Which records does it affect — checked rows, this page, all matches or the whole workspace? Check what an empty filter includes. For exports verify the file format, unexpected fields, recipient, delivery method and link expiry. |
+| Invitation | Identify the account and destination. Who can see what on request, and what waits for approval? “Members see your name as soon as you request access. You can enter once an admin approves.” Check [role and cost](linear-settings-copy.md) separately. |
+| Cancellation | State what happens to renewal, access, refunds and unpaid charges, with the applicable dates and amounts. “Pro won’t renew. You keep access through May 31. There’s no refund. Your $8 usage bill is still due June 3.” An earlier cutoff changes the access sentence even if the invoice stays the same. |
+| Removal | What survives elsewhere? Distinguish removing a download from deleting the original. For Trash, say who can restore the item and until when, if known. “Until Trash is emptied” leaves open who empties it. Make permanent loss and effects on related items explicit before confirmation. |
+| Empty view | Check loading and failure first. Name the empty tab or filtered set. If filters hide existing projects, use “No projects match these filters” with “Clear filters” when available. Reserve first-use guidance for a genuinely new collection. |
+| Feedback | Distinguish queued, sent and confirmed delivery. State the verified undo window while the action works. Check when it starts and ends independently of toast duration. Keep dismissal distinct from reversal. |
+
+**Test one changed fact.** A table shows 3 checked orders among 38 matches across several pages. Change just the set the handler submits.
+
+| Handler | Title | Actions |
+| --- | --- | --- |
+| Checked IDs | Export 3 selected orders to CSV? | Cancel · Export selected orders |
+| Full filtered set | Export all 38 matching orders to CSV, including the 3 selected? | Cancel · Export all matches |
+
+“Ignores selected orders” could mean those orders are excluded. Keep the shared facts in both versions — “The CSV includes the hidden customer email column. We’ll email you a download link that expires 2 days after delivery.” Ask a reader which orders and fields will leave the app and how they’ll get the file. Compare their prediction with the handler before asking which version reads better.
+
+**Return the requested work.** For copy alone, give one version in screen order in the requested format, omitting commentary and unused optional slots. For a review, explain what can go and which misunderstanding each retained detail prevents. Keep redesign suggestions separate. For an implementation, [edit the strings in place](#localization-ready-writing-2017-global-audience-layer). Check the result against the original facts, including exceptions and recovery, before removing duplicates.
 
 ### Contact import example
 
@@ -182,6 +209,7 @@ For a consistency pass, take the word list into the product (Karasakal, [sources
 
 Extends PACE's Empathy point — write so the copy survives translation, partial or full:
 
+- **When editing in place**, preserve behavior, required wording, confirmations, shortcuts and accessible names. Keep localization keys, placeholders and plural branches intact. Omit an optional body only if the component and string format support it. Render with the app’s formatter using long names, empty values, zero, one and multiple items. Check meaning too — a perfectly formatted “Send 3 reminders” still misleads if the handler opens a preview.
 - **When near-synonyms exist, pick the term that travels.** Picture vs photo are interchangeable in English, but across languages "Photo is the clear winner for multilingual clarity" — check key terms against your target languages before they ossify into the word list.
 - **If you can't translate everything, prioritize**: headings/titles (orientation), the important information in instructions, commonly used terms — and "make sure that users can read error messages just in case something goes wrong."
 - **Slang and figures of speech aren't banned** — they add character — but offense-check them and "offer contextual clues" so someone who doesn't parse the idiom can still figure out the meaning. (Stricter than PACE's avoid-idioms default: allowed, with a safety net.)
