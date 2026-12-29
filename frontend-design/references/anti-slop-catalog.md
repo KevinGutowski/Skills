@@ -100,7 +100,7 @@ Suppose an export dialog lets a team owner filter orders and download matching r
 | Decision | What to ship |
 | --- | --- |
 | Heading and action | “Export orders” and “Download CSV” if the click downloads the file. If it queues work instead, use “Start export” and explain where the file will arrive when known. |
-| Scope | Show “38 orders” beside the filter. Drop the duplicate total card and the subtitle explaining how filters work. |
+| Scope | Show “38 orders” beside the filter. Drop the duplicate total card and the subtitle explaining how filters work. If the table also has checked rows, use the paired export example in `ux-writing` (ui-voice-and-tone) to check which count belongs here. |
 | Consequence | Keep “Includes customer email addresses” visible before download. Removing it makes the dialog shorter but leaves the owner unable to predict what they will share. |
 | Composition | On a narrow dialog, let “Includes customer email addresses” wrap beside the decision. If the buttons crowd the message, stack the actions. Keep “Download CSV” intact. |
 | Hierarchy | Use the existing dialog and one filled action. Leave Cancel secondary. Skip the sparkle, the all-caps category label and the extra bordered panel around the count. |

@@ -38,6 +38,8 @@ Before writing copy, read the reference file when the task involves:
    - Avoid marketing adjectives.
    - Avoid explaining the UI itself.
    - Say what changes, where it applies, and when it applies.
+   - Check role, sign-in status and seat cost separately. Before commitment, name the person and workspace, new rights, restrictions and verified cost, even when it’s zero. For example, “As an Editor in Studio, Lee can edit shared projects and spend team credits. Only admins can change billing. An existing paid seat covers Lee at no extra cost.” If a new seat is required, give the amount, frequency and start date.
+   - Group permissions by the event that changes them (Hennigh, [sources.md](sources.md)). “During suspension, admins can read saved drafts. After you leave, admins can manage saved drafts.” Dropping “saved” broadens the claim. Combine periods when the same rule holds throughout.
    - Use `your` for personal settings and `workspace` / `team` for shared settings.
    - Treat preferences as comfort, not apology: some choices are not failures to pick a default; they help people make the product feel at home.
 

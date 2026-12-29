@@ -111,6 +111,8 @@ Two rules from Matt D. Smith that sharpen the verb register for buttons specific
 - **A call to action must be an action**: "typically your call to action needs to be in action so like newsletter is not really an action it's a noun" — write the verb phrase ("subscribe to our newsletter"), not the noun.
 - **Name the outcome, not the mechanism**: "you're not really submitting a form you are logging in" — the label says what happens for the user (Log in, Subscribe, Save), never the plumbing (Submit).
 
+Check **which step** the handler takes (Hennigh, [sources.md](sources.md)). “Request access” sends a request. “Join workspace” grants entry. When closing leaves an invitation open, keep the close control distinct from “Decline”. In a command palette, compare “Paste as…” (opens a picker, where the host uses that convention) with “Paste as plain text” (inserts immediately). Keep the noun that distinguishes “Clear cell” from “Delete row”.
+
 ## Evaluation checklist
 
 When reviewing any proposed name:
