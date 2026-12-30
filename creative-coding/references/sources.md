@@ -1,5 +1,11 @@
 # Sources
 
+## Canvas 2D sizing
+
+Sam Rose’s [resize comparison](https://x.com/samwho/status/2138314143065129032) and [density follow-up](https://x.com/samwho/status/2138314149549785529) (2026-12-30) inform [current-api-scaffolds.md](current-api-scaffolds.md). See MDN on [bitmap resets](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/width) and [watching pixel density](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio).
+
+The [browser fixture](../scripts/canvas-resize.test.mjs) runs the documented CSS and JavaScript in Chromium, Firefox and WebKit. It samples a paused drawing during resize and simulates successive density changes and listener teardown. In a separate headless Chromium 161 check, changing just the emulated device scale via DevTools Protocol updated `devicePixelRatio` but delivered no resolution change event, leaving the bitmap at its previous size. Changing viewport height too, with the canvas CSS box held fixed, delivered the events and the bitmap followed all three density changes. Physical monitor switches and page zoom remain device checks.
+
 ## Daniel Shiffman, *The Nature of Code* (2012)
 
 Daniel Shiffman, *The Nature of Code: Simulating Natural Systems with Processing*,

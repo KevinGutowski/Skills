@@ -1,3 +1,14 @@
+# Sam Rose on interactive visual blog posts — 2026-12-30
+
+[Opening post](https://x.com/samwho/status/2138314134546440269) through the [library follow-up](https://x.com/samwho/status/2138331750061490236). The two single-post APIs returned the introduction. Via curl, FxTwitter `/2/thread/2138314134546440269` returned 24 posts in an unbroken author and reply chain. Read them and inspected 15 stills and two videos (sampled at 2 fps with ffmpeg) from the attached media URLs. No quoted posts or earlier parent. The conversation endpoint also surfaced 29 other replies, mostly thanks. The useful reminders about a readable first frame and reduced motion agree with existing guidance. Updated `x-post-reader` with the [public thread route](https://github.com/FxEmbed/FxEmbed/blob/main/docs/specs/fxtwitter-openapi.json) and its coverage limits.
+
+| Material screened | Decision |
+| --- | --- |
+| Posts 1–4, 8, 15 and 24. Read the relevant sections of both linked articles and the three linked MDN pages via HTML, listed in [web sources](../web-design/references/sources.md). Did not run the articles’ demos. | Medium. In [interactive articles](../web-design/references/interactive-articles.md), distinguish DOM transitions from simulations, weigh worker messaging costs and preserve the reader’s play choice. Keep the existing scoped Safari guidance. Skip blanket bans on libraries, canvas and frame callbacks. |
+| Posts 5–7. Resize comparison video, two grid images and MDN on context reset and density | High. Fix the [Canvas 2D scaffold](../creative-coding/references/current-api-scaffolds.md) where the example cleared the bitmap without redrawing. Verification in [creative coding sources](../creative-coding/references/sources.md). |
+| Posts 9–14. Interaction, layout and touch, checked against [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action) | High. Reader pacing, stable figure, controls below and a scroll-through check in interactive articles. Reuse the gesture and mobile references for pointer capture, axis handling and rapid taps. Chart readability stays with `data-viz` (editorial-interaction). |
+| Posts 16–23. Nine accessibility screenshots, four rendering screenshots and the paint video, compared with Chrome’s Rendering docs | Medium. Extend the testing program in web-accessibility and the diagnosis and benchmarking sections in animation-performance. Skip shortcut strings and OS menu setup that can change. |
+
 # Cloudflare Kitesurf — 2026-12-30
 
 Extend `browser-verification` where agents choose a browser and report evidence. The [source list and local comparison](../browser-verification/references/sources.md#kitesurf-comparison) separate Cloudflare’s compatibility claims from observed behavior. The book map had no engine-specific guidance.

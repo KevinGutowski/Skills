@@ -156,6 +156,8 @@ Inventory first: one row per animation in scope — element, driver, properties,
 7. Does JavaScript write `transform` every frame to an element with no layer, or one promoted only by `translateZ(0)`? Add `will-change: transform` to it, unless it is one of many elements also animating paint while the main thread is free (see Layers).
 8. A CSS or WAAPI animation still shifting or stuttering? Now try `will-change: transform` on the animating element.
 
+To locate unexpected redraws, try Chrome DevTools → Rendering → Paint flashing. With the widget idle, then changing one value, look for unrelated regions lighting up. Check raster tasks separately (see Layers). Skip flashing if sensitive to flicker.
+
 Confirm with a recording, not by feel: DevTools Performance panel for dropped frames, long tasks, and raster work, Animations panel to slow playback. Capture one recording before the fix and one after, of the identical interaction, and compare the specific cost the diagnosis blamed (Layout, Recalculate Style, Paint entries, or raster tasks per frame); a smoother feel with the named cost unchanged means the diagnosis was wrong. Profile a real mid-range phone over remote debugging — desktop CPU throttling models a slow CPU, not a weak GPU or a small memory budget. Before claiming a change is faster, read the next section.
 
 ## Benchmarking an animation change
@@ -167,7 +169,7 @@ Perry built Motion's Performance Lab (calibrated high- and low-power devices tha
 - **Run several sessions.** Back-to-back runs can agree with each other and disagree with tomorrow's session.
 - **Control device temperature, and report the choice.** Perry's phone ran 40% slower cold, so the lab warms it first. People do use cold phones: a cold run is a condition to report, not noise to drop.
 - **Use more than one physical device.** The rounded `translate3d` case flipped between his high- and low-end hardware.
-- **The measurement changes the result**, more for main-thread work than for GPU work, and can exaggerate a gap that is smaller in real use. State headed or headless and whether tracing was on.
+- **The measurement changes the result**, more for main-thread work than for GPU work, and can exaggerate a gap that is smaller in real use. State headed or headless and whether tracing was on. Rose reports that open DevTools can itself slow a DOM-heavy page. Use Rendering → Frame rendering stats to spot trouble, then repeat the interaction with DevTools closed before attributing the slowdown to the page.
 - **No winner until the difference is statistically significant, and publish every run**, including those that go against the change. A benchmark that shows only the wins is marketing.
 - **Do not tune for the stress test alone.** Check the realistic element count as well as the extreme one (see Layers: popular Framer sites rarely animate more than 11 elements at once).
 
@@ -185,12 +187,12 @@ An animation nobody can see still costs frames, battery, and sometimes memory. L
    The script counts an animation when it is running, time-based (not scroll-driven), inside its active interval, and on a rendered element; `visibility: hidden` does not exempt one, because it still ticks. A pseudo-element's animation is reported on its owner. It lists what it cannot see under `notSeen` (JavaScript loops, closed shadow roots, unreadable iframes): a clean report is "no animation objects working off screen", not "nothing running off screen". Its fixture test (`scripts/offscreen-animations.test.mjs`, Chromium) holds every case above.
 2. Sample at the top, mid-page, the footer, and one mobile viewport. A single top-of-page sample proves nothing about a long page.
 3. Inspect canvas and WebGL loops separately. A CSS count says nothing about `requestAnimationFrame`.
-4. Target: zero animations running off screen in the sections under test, with every visible animation still running or resuming on re-entry.
+4. Target: zero animations running off screen in the sections under test, with visible animations respecting their playback state on re-entry.
 
 **Fix at the smallest owner.**
 
 - Toggle a class from an `IntersectionObserver` (a threshold near zero is enough) on the section *and* on long sections' animated children, then pause with `animation-play-state: paused` on targeted selectors. Add the pseudo-element selectors explicitly where a shimmer lives on `::before` or `::after`.
-- **`animation-play-state` does not stop a JavaScript loop.** Gate `requestAnimationFrame` directly: start when the canvas intersects, cancel when it leaves, resume on re-entry.
+- **`animation-play-state` does not stop a JavaScript loop.** Gate `requestAnimationFrame` directly: run while the canvas intersects and playback is requested. Cancel when it leaves. Re-entry must respect a reader's pause.
 - **Cap the frame delta on resume.** The first frame after a pause otherwise runs one oversized simulation step. (The sketch-side loop is in `creative-coding`.)
 - Watch the selector's reach: a broad ancestor rule that pauses the visible hero is the common regression.
 - Do not make a profile pass by deleting the motion, and do not treat screenshots as performance evidence.

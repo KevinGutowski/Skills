@@ -94,7 +94,7 @@ Returns JSON like:
 ## Tips
 
 - **Quote tweets**: check `qrt`. If non-null, you have a quote tweet — read both `text` (the wrapper) and `qrt.text` (the quoted post) to understand the full meaning. Don't summarize a QT without the quoted content.
-- **Threads**: VxTwitter returns a single post, not the full thread. If the user wants a thread, fetch the root post, then walk replies via the `x-api` skill if installed (`conversation_id` search) — otherwise ask the user for each URL in the chain.
+- **Threads**: the single-post paths above can miss the rest. Try `https://api.fxtwitter.com/2/thread/{tweet_id}` (public, checked 2026-12-30). Read `thread[]` in order, including each post's `media.all` and links. The requested `status` can appear again in the array. Check IDs, `author.id` and `replying_to.status` to distinguish a continuous self-reply chain from other replies. For discussion, `/2/conversation/{tweet_id}` also returns `replies[]`, which can overlap the thread. A successful response can still be partial. If posts are missing, try the `x-api` skill if installed (`conversation_id` search), then ask for missing links or text.
 - **Replies**: if `replyingTo` is set, the post may not make sense in isolation. Fetch the parent (`replyingToID`) for context before drafting your own reply.
 - **Media**: `media_extended` has richer info (type, dimensions, video bitrates) than `mediaURLs`. For images you can `curl -O` directly; for video, pick the highest-bitrate variant from `media_extended[].variants`.
 - **Long posts**: do not trust VxTwitter for long-form posts (note tweets). On 2026-11-18 it returned only the opening line and the list's first numeral of a 655-character post (the text ended at `1.`), with no flag saying it was cut, while FxTwitter returned the whole post with every link expanded (`tweet.text`, plus `tweet.raw_text.facets` for the `t.co` → real URL map and `tweet.is_note_tweet: true`). If a post ends mid-list or mid-sentence, or reads like the start of a thread, fetch it again from `api.fxtwitter.com` before concluding the rest is in replies.
@@ -103,7 +103,7 @@ Returns JSON like:
 
 ## Browsing a user's tweets (no auth)
 
-VxTwitter and FxTwitter only do single posts and profile metadata — they do **not** expose user timelines. Use one of these three paths instead, in this order (see Path health for why).
+The single-post and thread endpoints above do not return a user timeline. Use one of these three paths instead, in this order (see Path health for why).
 
 ### Path A — Top ~100 tweets: Twitter's syndication endpoint (try first)
 
