@@ -1,3 +1,13 @@
+# Cloudflare Kitesurf — 2026-12-30
+
+Extend `browser-verification` where agents choose a browser and report evidence. The [source list and local comparison](../browser-verification/references/sources.md#kitesurf-comparison) separate Cloudflare’s compatibility claims from observed behavior. The book map had no engine-specific guidance.
+
+| Material screened | Decision |
+| --- | --- |
+| [Browser Run docs](https://developers.cloudflare.com/browser-run/kitesurf/) and [December update](https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/), read online | High. Distinguish one-shot extraction from interaction over CDP. Turn compatibility changes into checks with observable states. Leave pricing, WPT totals, WebMCP and PDF details upstream. |
+| [Open-source announcement](https://blog.cloudflare.com/kitesurf-open-source/) and [GitHub archive](https://github.com/cloudflare/kitesurf/tree/e743efc4c66237ec2305ad79e7314aa598a68e89) extracted under `/workspace/kite-eval` | High for engine identity, local trust limits and CDP. Read README, Docker entrypoint, Playwright fixture and targeted engine tests for emulated color scheme, hover and responsive images. Skip building, deploying and benchmarking. Keep the [comparison page](../browser-verification/scripts/fixtures/engine-comparison.html) for rechecks and the [remaining limits](../browser-verification/references/coverage-gaps.md) with the skill. |
+| [External showcase-ui](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7/skills/showcase-ui) from the GitHub archive, skill body and targeted capture reference, capture.mjs and lib.mjs | Medium for the handoff. An early state check leaves the real Chromium capture to the filming workflow. Skip story, audio, rendering and film evaluation. No local showcase skill or dependency added. |
+
 # Noé Chagué’s grounded-design-system — 2026-12-30
 
 [noemuch/skills at 5033e35](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7/skills/grounded-design-system) (MIT). Inventoried the GitHub tarball, verified the embedded commit and extracted to `/workspace/skills-5033e35`, excluding `showcase-ui` (separate ticket). Screened all 36 files under the requested skill. High value for testing what agents can learn from a system. Extend `design-systems`, which already owns agent context, component docs, token mapping and adoption. The book map points to Sten on keeping a system usable as the product changes.

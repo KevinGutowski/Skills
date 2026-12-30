@@ -7,7 +7,9 @@ description: "Prove web UI works in a real browser with agent-browser: look up C
 
 Code that follows a guide is a claim. A measurement from the rendered page is evidence. This skill owns the step between "I changed it" and "it works": drive a real Chrome with [agent-browser](https://agent-browser.dev) (Vercel Labs' CLI), run a check that can fail, and report what the browser returned.
 
-**Sources/gaps:** [references/sources.md](references/sources.md) maps the Vercel Labs and Chrome sources and what this library re-ran itself; [references/coverage-gaps.md](references/coverage-gaps.md) lists what is single-source, version-pinned, or untested.
+**Default to Chrome with agent-browser.** [Cloudflare Kitesurf](references/driving-the-browser.md#when-to-use-kitesurf) can screen many pages for missing content or a specific state change. Confirm user-facing findings in Chrome. Keep visual fidelity, motion, performance, focus and flow checks in the target browser.
+
+**Sources/gaps:** [references/sources.md](references/sources.md) maps the Vercel Labs, Chrome and Cloudflare sources and what this library re-ran itself; [references/coverage-gaps.md](references/coverage-gaps.md) lists what is single-source, version-pinned, or untested.
 
 **Version-matched instructions come from the CLI, not from this skill.** agent-browser serves its own usage guide for the installed version: run `agent-browser skills get core` before your first command, and `agent-browser skills get <name>` for a specialized workflow (`skills list` shows them). This skill carries the judgment that guide leaves to you: what to check, what counts as proof, and what the tools get wrong. Commands shown here were run on agent-browser 0.43.0 and modern-web-guidance 1.0.1 (2026-11-18); if one fails, trust the CLI's guide over this page.
 
@@ -25,7 +27,7 @@ Code that follows a guide is a claim. A measurement from the rendered page is ev
 1. **Name the claim and its check.** Write each rule or fix as something the browser can contradict: a layout-shift score, which properties animate under an emulated preference, what the accessibility snapshot lists, which element has focus, whether a click is blocked.
 2. **Baseline before you edit.** Run the check on the unfixed page. If the baseline does not show the defect, this run cannot see it yet: change the conditions or the check until it does, or stop and say so.
 3. **Apply the change** in the project's code, following the project's conventions.
-4. **Re-run the same check** under the same conditions (URL, viewport, build, cold or warm, readiness condition).
+4. **Re-run the same check** under the same conditions (engine, URL, viewport, build mode, cold or warm, readiness condition).
 5. **Report one row per claim** with one of four outcomes and the output quoted.
 
 ## Four outcomes, and no "pass"

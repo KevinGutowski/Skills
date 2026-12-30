@@ -10,6 +10,22 @@ Provenance map for the `browser-verification` skill. Catalog of every Vercel ski
 
 - **vercel-labs/agent-browser** (Apache-2.0), https://github.com/vercel-labs/agent-browser, read 2026-11-18 at `deda8ef`; CLI 0.43.0 installed and run. Skills read in full: the installable discovery stub (the repository's `skills/agent-browser` directory) and the CLI-served `modern-web-guidance`, `core`, and `dogfood` skills with dogfood's issue taxonomy and report template. Core references read: trust-boundaries, session-management (part), video-recording (part), commands (targeted: `vitals`, `set media`, `a11y`, React commands, console/errors). Skimmed for the routing table only: `electron`, `protected-vercel-deployments` (source directory `vercel`), `vercel-sandbox`, `agentcore`, `derive-client`, `webmcp-gen`, `slack`.
 - **Chrome, Modern Web Guidance**, https://developer.chrome.com/docs/modern-web-guidance — CLI `modern-web-guidance` 1.0.1 run 2026-11-18 (`--help`, `list` returning 209 guides, `search`). Individual guide texts were not folded into this library; the skill retrieves them at task time.
+- **Cloudflare**, [Browser Run guidance and limits](https://developers.cloudflare.com/browser-run/kitesurf/), [open-source announcement](https://blog.cloudflare.com/kitesurf-open-source/), [December 4 compatibility update](https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/) and [local engine README](https://github.com/cloudflare/kitesurf/blob/e743efc4c66237ec2305ad79e7314aa598a68e89/README.md), read 2026-12-30. Cloudflare describes a stateless engine with its own layout and painting. The December update improved CSS effects, hover, responsive images, custom element upgrades and color-scheme emulation. Importing cookies and local storage can seed a session without establishing persistence.
+
+## Kitesurf comparison
+
+On 2026-12-30 we served the [Export fixture](../scripts/fixtures/engine-comparison.html) over loopback on Linux. We ran the workerd bundle from Cloudflare’s [Kitesurf 2026.12.7 image](https://github.com/cloudflare/kitesurf/tree/4e89d1e3b3aa86f9a1eb7027da8e4f13f90327dc) locally with native evaluation enabled. Playwright 1.66.1 connected over CDP and separately launched Chromium 161.0.8219.4. Playwright reported the Kitesurf browser version as `145.0.0.0`. Record the actual engine from the launch or endpoint.
+
+Use fresh pages at 390×480 and 800×480 CSS pixels, device scale 1. Wait for the custom element to change from Loading to Ready and the image to have a positive natural width.
+
+| Check | Observed |
+| --- | --- |
+| At 390, serve a broken copy with the dark background changed from `#111` to `#fff`, then restore the original at the same URL. Emulate light then dark on each load | Both engines matched the dark preference on both versions. Dark `#card` background went from `rgb(255, 255, 255)` to `rgb(17, 17, 17)` in each engine. Light stayed white |
+| Move the pointer from outside the menu to Export and back out | Both showed `#hint` display `none → block → none` when waiting for each change. An immediate read on an earlier variant missed the hover in Kitesurf |
+| Compare `img.currentSrc` with the two candidates and read `naturalWidth` | At 390 both reported 12 px, yet Kitesurf named the 24 px fallback and Chromium named the 12 px source. At 800 both named the fallback and reported 24 px. Check the actual image in Chrome before diagnosing a source-selection bug |
+| Measure the inline title and inspect screenshots | Width 209 CSS px in Kitesurf vs 222.828125 in Chromium. The image fit on the text line in Kitesurf and wrapped in Chromium. Generic sans-serif, no attempt to match installed fonts |
+| Check `PerformanceObserver.supportedEntryTypes` for `layout-shift` and read `document.getAnimations().length` with an infinite CSS slide | Kitesurf `false`, `0`. Chromium `true`, `1`. An empty inventory cannot clear the motion or CLS claim |
+| Click Export, then Tab twice in the native modal. Repeat with agent-browser 0.43.0 on both engines, using `--cdp` for Kitesurf | Both initially focused Cancel in Playwright. After two Tabs both drivers read `opener` in Kitesurf and `BODY` in Chromium. The interactive snapshot included Export in Kitesurf and just Cancel and Confirm in Chromium. Escape left the dialog open in Kitesurf and closed it in Chromium. The Kitesurf log also flagged an unsupported CDP method, `Emulation.setFocusEmulationEnabled` |
 
 ## What this library re-ran (2026-11-18)
 
@@ -55,7 +71,7 @@ The cold-cache rule in guidance-then-verify comes from the first three rows. It 
 | scripts (`cls.js`, `cls-collector.js`, `cls-reading.sh`, `motion-probe.js`) and their tests | Written here. Window rules follow GoogleChrome/web-vitals `LayoutShiftManager` and https://web.dev/articles/cls. Tests: `test_cls.py` (scorer arithmetic and motion classification, Node), `test_cls_wrapper.py` (wrapper control flow and the no-echo rule against a fake `agent-browser`), `test_isolation.py` (neither script defines or replaces a global, Node `vm`), `test_docs_examples.py` (examples name a session and a resolved script path), `test_browser_integration.py` (fixture pages in a real browser; skipped without agent-browser). 66 tests passed here on 2026-11-23, the twenty-four browser ones on agent-browser 0.43.0 |
 | guidance-then-verify | agent-browser `modern-web-guidance` skill; `commands` reference; the re-run above |
 | exploratory-qa | agent-browser `dogfood` skill, its issue taxonomy and report template |
-| driving-the-browser | agent-browser `core` skill; trust-boundaries and session-management references; the discovery stub |
+| driving-the-browser | agent-browser `core` skill, trust-boundaries and session-management references, the discovery stub, the Kitesurf comparison above and the external [showcase-ui capture plan](https://github.com/noemuch/skills/blob/5033e35e7b499b2d309eb037d698990671a09ab7/skills/showcase-ui/references/capture.md) |
 
 ## Local neighbors checked for overlap
 
