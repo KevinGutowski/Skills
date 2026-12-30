@@ -4,6 +4,7 @@ Use this file for design-system standards that are plausible but not yet support
 
 ## Candidate gaps
 
+- **Agent readiness:** Chagué’s [audit and decision test](agent-readiness.md) are one practitioner’s method. Check them against real contributor and consumer decisions before adopting a required scoring scheme. Leave time cutoffs, consumer-count tiers, banned words and a fixed rollout calendar with the source.
 - **Agent context pack exemplars:** Need accepted examples of a token/component/recipe pack that actually improved generated UI without dumping the whole design system.
 - **Deterministic DS checks:** Candidate lint rules include off-token colors, unapproved radii, one-off shadows, missing focus states, unsupported component props, and undocumented variants. Add only when a repo exposes stable token/component metadata.
 - **Product judgment boundary:** The DS can expose allowed substrate; it should not decide product-specific UX, copy, onboarding, or AI behavior unless those rules live in the owning skill.

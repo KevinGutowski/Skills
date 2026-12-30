@@ -1,6 +1,6 @@
 ---
 name: design-systems
-description: "Build, govern, and scale a design system — tokens, theming, component API contracts, governance, DS-as-AI-context, icon systems — and run the hands-on work: extract a system from shipped UI, audit token use, document a component, migrate screens. Apple platform → apple-design; React code → react; brand marks → logo-design; one screen → interface-review. Triggers: design system, design tokens, hardcoded colors, theming, Code Connect, icon set."
+description: "Build and govern a design system. Extract it from shipped UI, audit hardcoded colors and design tokens, document components, migrate screens. Make a component library AI-ready with a catalog, CI enforcement, gap logging and agent readiness tests. Covers theming, component API contracts, Code Connect and icon sets. Apple platform → apple-design, React code → react, brand marks → logo-design, one screen → interface-review."
 ---
 
 # Design Systems
@@ -18,7 +18,7 @@ These rules have a dial, not a switch — read Counter-positions (below) before 
 
 ## Hands-on runs in a codebase
 
-To *do* system work in a repo that already ships UI, read the matching reference first (design.how, 2026; single source):
+Read the matching reference first. The four design.how runs cover shipped UI. Noé Chagué’s workflow checks what agents can learn from the system.
 
 | The ask | Reference |
 | --- | --- |
@@ -26,8 +26,9 @@ To *do* system work in a repo that already ships UI, read the matching reference
 | "Are we using our tokens?", a token audit — report only | [token-mapping.md](references/token-mapping.md) |
 | Document one component from its code and call sites | [component-docs.md](references/component-docs.md) |
 | Move the app onto an existing system, a rollout, an adoption audit | [migration.md](references/migration.md) |
+| Make the design system AI-ready, audit or set up agent guidance and enforcement, log a gap, test a decision | [agent-readiness.md](references/agent-readiness.md) |
 
-Across all four: the app's own look is the source; "fix it" is never clearance to migrate; map tokens by purpose before value; a system gap is a row for its owner, not a workaround; a check counts once seen failing; the writer never grades its own work.
+In the design.how runs, preserve the app’s look and get explicit scope before migrating. Map tokens by purpose before value. Report gaps to the owner. Verify checks against a known failure and have a separate reviewer grade the work.
 
 ## Opinions are the product
 
