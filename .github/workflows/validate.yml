@@ -49,6 +49,7 @@ jobs:
       - run: node --test faux-ui/scripts/contact-sheet.test.mjs faux-ui/scripts/examples.test.mjs web-design/scripts/offscreen-animations.test.mjs
       # Reference fixtures: each reads its recipe from the Markdown and fails closed. Naming the engines
       # makes each one required, so an engine that fails to launch fails the job instead of being skipped.
+      - run: node --test creative-coding/scripts/canvas-resize.test.mjs
       - run: node web-design/examples/scroll-check/check.mjs --engine=chromium,firefox,webkit
       - run: node web-design/examples/svg-css-check/check.mjs --engine=chromium,firefox,webkit
 

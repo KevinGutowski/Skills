@@ -149,34 +149,52 @@ The add-ons are a migration bridge for existing sketches. New sketches use the 2
 
 A canvas has two sizes: its CSS size and its backing-store size (`canvas.width` / `canvas.height`). If they match on a 2x display, the browser upscales and the sketch is blurry.
 
+Size the drawing area independently of the bitmap in CSS, e.g. `canvas { display: block; width: 100%; aspect-ratio: 2 / 1; }`. Keep borders, padding and transforms on a wrapper so the measured rectangle is the drawing area.
+
+**Redraw in the resize callback, even when paused.** Assigning either bitmap dimension clears the pixels and resets the context, even if the value is unchanged. Waiting for the next animation frame can show a blank canvas during resize (Rose), and a paused sketch may have no next frame. Pass a `draw(ctx, width, height)` function that restores styles and paints the current state in CSS pixels without advancing time, consuming randomness or starting another loop.
+
 ```js
-const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d');
+function observeCanvas(canvas, draw) {
+  const ctx = canvas.getContext('2d');
+  let resolution;
 
-function resize() {
-  const dpr = window.devicePixelRatio || 1;
-  const { width, height } = canvas.getBoundingClientRect(); // CSS pixels
-  canvas.width = Math.max(1, Math.round(width * dpr));       // device pixels
-  canvas.height = Math.max(1, Math.round(height * dpr));
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // draw in CSS pixels from here on
-  return { width, height, dpr };
+  function resize() {
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(1, Math.round(width * dpr));
+    const h = Math.max(1, Math.round(height * dpr));
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    ctx.setTransform(w / width, 0, 0, h / height, 0, 0);
+    draw(ctx, width, height);
+  }
+
+  function watchDensity() {
+    resolution = matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    resolution.addEventListener('change', watchDensity, { once: true });
+    resize();
+  }
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  watchDensity();
+  return () => {
+    observer.disconnect();
+    resolution.removeEventListener('change', watchDensity);
+  };
 }
-
-let view = resize();
-new ResizeObserver(() => { view = resize(); }).observe(canvas);
 ```
 
-- Size the element with CSS (`width: 100%`, a fixed size, or an aspect ratio); the script sets only the backing store.
-- Use `setTransform`, not `scale`: it sets the transform outright, so calling `resize()` twice cannot compound the scale.
-- Setting `canvas.width` or `canvas.height` clears the canvas and resets context state (fill, stroke, transform). Reapply state after every resize and redraw.
-- The ratio changes when the window moves between displays; a ResizeObserver does not fire for that. Watch it with `matchMedia('(resolution: ' + dpr + 'dppx)')` and call `resize()` on change when it matters.
+- Call `const stop = observeCanvas(canvas, draw)` once after initializing the scene. Call `stop()` on teardown. Make `draw` clear or fully cover the previous frame and balance `save()` / `restore()` since the initial measurement and observer can both draw.
+- A CSS size observer can miss a density change when moving between monitors or zooming the page. Rebuild the resolution query around the **new** ratio after each change. A query for 1x can stay false through a move from 2x to 3x.
 - Fractional ratios round. `devicePixelContentBoxSize` on the ResizeObserver entry reports exact device pixels, but it is not available in every major browser; use it when present and keep the rounding path as the fallback.
 - Cap the ratio for heavy sketches (`Math.min(devicePixelRatio, 2)`): a 3x display has nine times the pixels of a 1x one, for little visible gain over 2x. Say so when you do it.
 - For export at a fixed size, skip the ratio: set the backing store to the target pixel size and draw in those units.
 
 ## Canvas 2D — fixed-timestep loop
 
-`requestAnimationFrame` fires at the display's refresh rate, which is not always 60 Hz. Advancing the simulation once per callback makes it run twice as fast on a 120 Hz display and breaks seeded replay. Step the simulation in fixed slices and render once per callback.
+For a running simulation, `requestAnimationFrame` cadence can vary with display refresh rate and browser limits. Advancing once per callback makes the simulation run twice as fast at 120 callbacks per second as at 60 and breaks seeded replay. Step the simulation in fixed slices and render once per callback.
 
 ```js
 const STEP = 1 / 60;        // simulation seconds per update
