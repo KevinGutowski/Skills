@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Export</title>
+<style>
+  body { margin: 16px; font: 16px sans-serif }
+  #card { background: white; width: 280px; padding: 12px }
+  @media (prefers-color-scheme: dark) {
+    #card { background: #111; color: white }
+  }
+  #menu { width: 130px; height: 60px }
+  #hint { display: none }
+  #menu:hover #hint { display: block }
+  #title { white-space: nowrap; display: inline-block }
+  #moving { width: 12px; height: 12px; background: blue; animation: slide 2s infinite alternate }
+  @keyframes slide { to { transform: translateX(140px) } }
+</style>
+<div id="card">
+  <div id="menu"><button id="opener">Export</button><span id="hint">Export to PDF</span></div>
+  <span id="title">Quarterly report, December</span>
+  <export-status>Loading</export-status>
+  <picture>
+    <source media="(max-width: 500px)" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAKCAYAAACALL/6AAAAI0lEQVR4AZXBAQEAAAiAIPN41+uCMPsIJJJIIokkkkgiiSQ63J0CEPwM72MAAAAASUVORK5CYII=">
+    <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAKCAYAAACuaZ5oAAAAJUlEQVR4AbXBAQEAAAiAIPN41+uEMPsISUxiEpOYxCQmMYlJ7ACp+QIQcEImVgAAAABJRU5ErkJggg==">
+  </picture>
+  <div id="moving"></div>
+</div>
+<dialog aria-label="Export"><button id="cancel" autofocus>Cancel</button><button>Confirm</button></dialog>
+<script>
+  customElements.define('export-status', class extends HTMLElement {
+    connectedCallback() { this.textContent = 'Ready' }
+  })
+  document.querySelector('#opener').onclick = () => document.querySelector('dialog').showModal()
+</script>
+</html>

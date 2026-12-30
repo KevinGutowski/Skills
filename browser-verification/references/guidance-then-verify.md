@@ -231,7 +231,7 @@ Three reads a model can write unaided. What is worth keeping is where each one m
 
 ## Report and cleanup
 
-One row per rule, in the outcome vocabulary above, with the command output quoted and screenshot or recording paths. State the build measured (dev or production), viewport, tool versions, and for every clean result the conditions it was observed under. Screen-reader announcements, real devices, field performance, and perceived smoothness have no check here: report them as unverified with what a person would need to do.
+One row per rule, in the outcome vocabulary above, with the command output quoted and screenshot or recording paths. State the browser engine, build measured (dev or production), viewport, tool versions, and for every clean result the conditions it was observed under. Screen-reader announcements, real devices, field performance, and perceived smoothness have no check here: report them as unverified with what a person would need to do.
 
 ```bash
 agent-browser --session "$S" set media      # reset both preferences

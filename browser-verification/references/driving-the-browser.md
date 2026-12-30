@@ -1,12 +1,13 @@
 # Driving the Browser
 
-*Scope: the operating rules for running agent-browser safely and reliably: setup, sessions, the snapshot-and-ref loop, waits, credentials, trust boundaries, and where to load upstream's version-matched detail. Read before the first command of a session. Distilled from agent-browser's `core` skill and its references (read 2026-11-18, v0.43.0).*
+*Scope: the operating rules for running agent-browser safely and reliably: setup, sessions, the snapshot-and-ref loop, waits, credentials, trust boundaries, and where to load upstream's version-matched detail. Read before the first command of a session. The Chrome workflow comes from agent-browser’s `core` skill and its references (read 2026-11-18, v0.43.0).*
 
 ## Contents
 
 - [Setup and the upstream guide](#setup-and-the-upstream-guide)
 - [Sessions](#sessions)
 - [The loop](#the-loop)
+- [When to use Kitesurf](#when-to-use-kitesurf)
 - [Waiting](#waiting)
 - [Credentials and protected pages](#credentials-and-protected-pages)
 - [Trust boundaries](#trust-boundaries)
@@ -59,6 +60,28 @@ agent-browser --session "$S" close              # when the pass is done
 - **Reading text:** `agent-browser read <url>` fetches documentation-style pages as text over HTTP without launching Chrome; `get text @e1`, `get attr @e1 href`, `get url` read from the live page.
 - **Scripts with quotes** go through `eval --stdin` with a quoted heredoc; inline `eval "…"` is for simple expressions. Wrap anything longer than an expression in `(() => { … })()`: top-level `function` and `var` declarations in an `eval` become globals on the page and can replace the app's own.
 - **`type` vs `fill`:** `fill` clears and sets the value; `type` sends keystrokes. Use `type` in recordings and when a custom input ignores `fill`.
+
+## When to use Kitesurf
+
+Start with Chrome and agent-browser for a single fix or a QA pass. [Cloudflare Kitesurf](https://developers.cloudflare.com/browser-run/kitesurf/) is a separate engine that speaks the Chrome DevTools Protocol (CDP). Use it when Kitesurf itself is the target, or as an optional first look across many routes or variants. Its low resource use suits independent, short checks. A single page can still take longer than in warm Chromium.
+
+| Question | Evidence to collect |
+| --- | --- |
+| Did the expected content render? | Over CDP, including locally, wait for the loaded state and read the element’s text or take a full snapshot. In the [comparison fixture](../scripts/fixtures/engine-comparison.html), `snapshot` showed the custom element’s Ready text while `snapshot -i` omitted it. On managed Browser Run, a Quick Action can also return rendered HTML or a rough screenshot. Markup alone cannot establish visibility. |
+| Did a state change? | In one CDP session, move the pointer onto and off a menu and wait for its hint to show and hide. For dark mode, check both `matchMedia` and the background of the surface in each scheme. A preference can change while the card stays white. |
+| Did the responsive image switch? | Compare a loaded image’s `currentSrc` and natural dimensions on either side of the breakpoint. If they disagree, inspect the rendered asset in Chrome before changing the page. |
+| Will users see and operate it correctly? | Use Chrome for layout, font metrics, clipping, contrast, keyboard and dialog behavior, accessibility snapshots, CLS and reduced motion. Keep video, WebGL, bot challenges and persistent signed-in flows there too. |
+| Preparing a [`showcase-ui`](https://github.com/noemuch/skills/blob/5033e35e7b499b2d309eb037d698990671a09ab7/skills/showcase-ui/references/capture.md) film? | Kitesurf can help identify candidate states. Replay each interaction on the running component with the kit’s Playwright/Chromium capture step to collect markup, styles, fonts and reference images. |
+
+**Choose a safe connection.** For managed Browser Run, use an approved, remotely reachable URL and the project's configured credentials. Select `browser=kitesurf` on the Quick Action or CDP endpoint. Browser Run defaults to Chromium. Keep private previews, cookies, saved login state and capture files local. Never publish a dev server or paste private data into the playground to make a check possible.
+
+For a [local open-source instance](https://github.com/cloudflare/kitesurf#run-with-docker), use trusted pages only. Cloudflare warns that local workerd lacks a hardened sandbox. Keep its unauthenticated port private. For a dedicated instance on the default port, set `$S` as in [Sessions](#sessions) and `$URL` to a page reachable from the engine. In Docker, localhost refers to the container.
+
+```bash
+agent-browser --session "$S" --cdp ws://127.0.0.1:8787/devtools/browser open "$URL"
+```
+
+**Report by engine.** Record engine, version or service and date, viewport, state, readiness and actual output. Identify the engine by its launch or endpoint, since Kitesurf can report a Chrome-like user agent. For a Chrome claim, reproduce the defect in Chrome **before editing**, then repeat there after the change. Never combine different engines into a **Fixed** result. If Chrome cannot run, its claim stays **Unverified**. If Kitesurf cannot load the content or supply the measurement, mark that reading **Unverified** and continue in Chrome. Report disagreements separately. In our [comparison](sources.md#kitesurf-comparison), Tab reached a background button in Kitesurf while the same dialog kept it out of the tab order in Chromium.
 
 ## Waiting
 
@@ -121,4 +144,4 @@ Related, from a different repository: Next.js ships a `next-dev-loop` workflow s
 
 ## If agent-browser is not available
 
-The evidence loop does not depend on this tool. With another browser driver (Playwright, Chrome DevTools MCP, a harness's built-in browser), keep the same checks: emulate `prefers-reduced-motion` and `prefers-color-scheme`, read computed styles and `document.activeElement`, read the accessibility tree, and record layout shift with a `PerformanceObserver` for `layout-shift` entries on a cold load. If no browser can be run at all, do the static work and report every rendered-behavior claim as unverified.
+Keep the target engine when changing drivers. With another driver for Chrome (Playwright, Chrome DevTools MCP, a harness's built-in browser), emulate `prefers-reduced-motion` and `prefers-color-scheme`, read computed styles and `document.activeElement`, read the accessibility tree, and record layout shift with a `PerformanceObserver` for `layout-shift` entries on a cold load. If no browser can be run at all, do the static work and report every rendered-behavior claim as unverified.
