@@ -2,6 +2,8 @@
 
 *Scope: the real product's screen shown on hardware: a device-framed screenshot or live mockup, a photographic render of a screen in a room, or a short product film of a site or app made of moving shots and hard cuts. Use when the brief says product photo, device mockup, device frame, launch film, hero loop "that looks filmed", or App Store-style visual. A drawn miniature of the product is the rest of this skill; this file starts from a capture of the real screen. Triggers: device frame, phone mockup, laptop shot, product photo of a website, depth of field, launch video, product film, shot list.*
 
+For a close-up video of a running component without the device, use `showcase-ui`. Its interaction cues and cut timing belong to that workflow.
+
 **Source:** Julien Thibeaut's (ibelick) `device-frames`, `photographing-software`, and `filming-software` skills (MIT, `ibelick/skills` at `aa3806d`), paraphrased. Single source: every number below is the author's working default, not a measurement made here. See [sources.md](sources.md) and [coverage-gaps.md](coverage-gaps.md).
 
 ## Contents

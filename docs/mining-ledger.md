@@ -1,3 +1,14 @@
+# Noé Chagué’s showcase-ui — 2026-12-30
+
+[noemuch/skills at 5033e35](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7). Inventoried the Git checkout at `/workspace/noemuch`. Compared the installer extraction at `/workspace/staged/showcase-ui` against it. High value as a named, executable tool for filming one running component. No corresponding book chapter surfaced. Keep the author's choices local to this workflow.
+
+| Material | Decision |
+| --- | --- |
+| Collection README, changelog, plugin metadata, license, skill README, credits, router and four actions | Combine the actions into a local router and runnable example. Skip plugin setup and contributor instructions. The other skill and its readiness command belong to the [follow-up](https://www.superconductor.com/tickets/cRGQwgT7P6gg). |
+| Seven references, two templates and command-menu fixture with Geist | Keep the stage API and worked film together. Route hardware-framed films and simulated demos to `faux-ui`. The methods differ on cuts, camera and sound. |
+| Capture, build, stills, render, sound, check and shared library | Reviewed the Node scripts, adapted file handling and checks. Preserve the licensed runtime because the requested actions depend on it. See `showcase-ui` (sources) for verification. |
+| Stage, styles, kit and bundled ruido | Screened browser code and inspected timeline checks. Used the pinned bundle with its notices. Skipped the npm rebuild script after review. No independent audit of minified code or font outlines. |
+
 # Riley Hennigh’s Better Microcopy — 2026-12-29
 
 [Upstream snapshot](https://github.com/rileycx/better-microcopy/tree/f9b2acd00367720aee73ebc77cc2619f1fd75f0e) (0BSD). Inventoried 105 files via the GitHub tree API and extracted the pinned tarball to `/workspace/micro`. High value for checking what survives a cut. The library already teaches cutting. Extend `ux-writing`, keep the copy budget in `frontend-design` and selection mechanics in `web-design`. The book map points back to Metts/Welfle and the Apple writing sessions.

@@ -106,3 +106,7 @@ The two smoke rows were not judged on their own. A fresh descriptions-only judge
 ## 2026-11-18 Follow-up: full smoke run after two description edits
 
 After `write-clear-prose` and `design-systems` descriptions were edited, a fresh descriptions-only judge ran all 44 smoke prompts in one blind packet with the other probe sets. Result: pass, 44/44 first-skill matches, including S43 (`react`) and S44 (`browser-verification`), which had not been judged directly before. Other sets and the one pre-existing drift (V9): `docs/vercel-skills-source-mining-2026-11.md` ("Routing probes after the follow-up").
+
+## 2026-12-30 — showcase-ui
+
+A fresh judge used the descriptions and prompts alone. All 49 first choices matched the smoke fixture. The seven [video routing probes](showcase-ui-routing-probes-2026-12.md) also matched, including hardware films and simulated cursor demos staying with `faux-ui`.
