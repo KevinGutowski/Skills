@@ -17,7 +17,7 @@ Extend `browser-verification` where agents choose a browser and report evidence.
 | --- | --- |
 | [Browser Run docs](https://developers.cloudflare.com/browser-run/kitesurf/) and [December update](https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/), read online | High. Distinguish one-shot extraction from interaction over CDP. Turn compatibility changes into checks with observable states. Leave pricing, WPT totals, WebMCP and PDF details upstream. |
 | [Open-source announcement](https://blog.cloudflare.com/kitesurf-open-source/) and [GitHub archive](https://github.com/cloudflare/kitesurf/tree/e743efc4c66237ec2305ad79e7314aa598a68e89) extracted under `/workspace/kite-eval` | High for engine identity, local trust limits and CDP. Read README, Docker entrypoint, Playwright fixture and targeted engine tests for emulated color scheme, hover and responsive images. Skip building, deploying and benchmarking. Keep the [comparison page](../browser-verification/scripts/fixtures/engine-comparison.html) for rechecks and the [remaining limits](../browser-verification/references/coverage-gaps.md) with the skill. |
-| [External showcase-ui](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7/skills/showcase-ui) from the GitHub archive, skill body and targeted capture reference, capture.mjs and lib.mjs | Medium for the handoff. An early state check leaves the real Chromium capture to the filming workflow. Skip story, audio, rendering and film evaluation. No local showcase skill or dependency added. |
+| [External showcase-ui](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7/skills/showcase-ui) from the GitHub archive, skill body and targeted capture reference, capture.mjs and lib.mjs | Medium for the handoff. An early state check leaves the real Chromium capture to the filming workflow. Skip story, audio, rendering and film evaluation. The Kitesurf work added no dependency on the separately packaged `showcase-ui` skill. |
 
 # Noé Chagué’s grounded-design-system — 2026-12-30
 
@@ -33,6 +33,17 @@ Extend `browser-verification` where agents choose a browser and report evidence.
 | Scripts for stack detection, hardcoded values and component usage plus shared library | Medium. Screened implementation and exercised probes on a small scratch app. Keep the inventory method and [observed limits](../design-systems/references/sources.md#agent-readiness). No imported tools, permission hooks or team thresholds. |
 
 The revised `design-systems` description names the catalog, CI enforcement, gap logging and agent readiness tests. A blind judge matched all [seven new probes](design-systems-routing-probes-2026-12.md) and 29 of 31 [Vercel probes](vercel-routing-probes-2026-06.md) on first choice. V9 (settings copy rules) went to `working-with-ai` instead of `ux-writing`. V22 (laggy mobile checkout) went to `browser-verification` instead of `interface-review`.
+
+# Noé Chagué’s showcase-ui — 2026-12-30
+
+[noemuch/skills at 5033e35](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7). Inventoried the Git checkout at `/workspace/noemuch`. Compared the installer extraction at `/workspace/staged/showcase-ui` against it. High value as a named, executable tool for filming one running component. No corresponding book chapter surfaced. Keep the author's choices local to this workflow.
+
+| Material | Decision |
+| --- | --- |
+| Collection README, changelog, plugin metadata, license, skill README, credits, router and four actions | Combine the actions into a local router and runnable example. Skip plugin setup and contributor instructions. The other skill and its readiness command belong to the [follow-up](https://www.superconductor.com/tickets/cRGQwgT7P6gg). |
+| Seven references, two templates and command-menu fixture with Geist | Keep the stage API and worked film together. Route hardware-framed films and simulated demos to `faux-ui`. The methods differ on cuts, camera and sound. |
+| Capture, build, stills, render, sound, check and shared library | Reviewed the Node scripts, adapted file handling and checks. Preserve the licensed runtime because the requested actions depend on it. See `showcase-ui` (sources) for verification. |
+| Stage, styles, kit and bundled ruido | Screened browser code and inspected timeline checks. Used the pinned bundle with its notices. Skipped the npm rebuild script after review. No independent audit of minified code or font outlines. |
 
 # Riley Hennigh’s Better Microcopy — 2026-12-29
 

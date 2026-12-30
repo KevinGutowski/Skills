@@ -80,6 +80,7 @@ Check these before handing over. Each has its rule in the named reference.
 
 ## Boundaries
 
+- **Filming interactions on a running component** in close shots with timed sound and a checked MP4 → `showcase-ui`. A film showing the screen on hardware stays here.
 - **The real product screen** (layout, states, accessibility of a working UI) → `frontend-design`; polish of real components → `design-craft`. This skill deliberately breaks product rules: placeholder bars, cropped windows, a title that is a `div` rather than a heading.
 - **Animation values for a working product** → `web-design` (web-animation-design). The slow storytelling curves here are for a demo's travel and arrivals only; inside the demo, press and hover feedback stays as quick as the real product. Never carry the demo curves back into product UI.
 - **The landing page around the demo** (copy, section order, conversion) → `devtools` (developer-tool-gtm) or `frontend-design`. Bento tile copy is page type and belongs to the page.

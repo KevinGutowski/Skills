@@ -107,8 +107,12 @@ else
 fi
 
 if command -v node >/dev/null 2>&1; then
+  # test_check_sh.py requires each tracked */check.mjs to appear directly in a gate.
+  # Check syntax here. The browser job exercises this CLI on a real MP4 via pipeline.test.mjs.
+  run "showcase-ui: film checker syntax" node --check showcase-ui/scripts/check.mjs
   run "node tests: taste-canvas preflight" node --test taste-canvas/scripts/preflight.test.mjs
 else
+  missing "showcase-ui: film checker syntax" "node is not installed"
   missing "node tests: taste-canvas preflight" "node is not installed"
 fi
 

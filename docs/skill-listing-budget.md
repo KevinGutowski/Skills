@@ -63,3 +63,7 @@ After merging main (which added `ui-fx`, `react`, and `browser-verification`) in
 ## 2026-12-04 check
 
 After adding `taste-canvas` (444-character description) and rewording `faux-ui` (446), the library is 48 skills and about 20,330 description characters. `/doctor` and `/skill-doctor` were not run (they need a local Claude Code session).
+
+## 2026-12-30 check
+
+Adding `showcase-ui` (401-character description) brings the library to 49 skills and 20,738 description characters. `/doctor` and `/skill-doctor` were not run.
