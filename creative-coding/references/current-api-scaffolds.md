@@ -221,6 +221,7 @@ function update(dt) { /* forces -> acceleration -> velocity -> position; clear a
 function render(alpha) { /* clear, then draw from current state */ }
 ```
 
+- To combine the two examples, start with `let lastAlpha = 0`. In the `observeCanvas` callback, cache the context and CSS dimensions and call `draw(ctx, width, height, lastAlpha)`. Have `render(alpha)` save `lastAlpha = alpha` and call the same `draw` with the cached values. A resize can then repaint the last interpolated frame while paused.
 - This is the body's "separate update from render" rule made concrete: with a fixed `STEP` and a seeded generator, frame N is the same on every machine.
 - The clamp matters. Callbacks pause in background tabs; without it the first frame back runs hundreds of catch-up updates.
 - For frame export, drop the clock entirely: call `update(STEP)` then `render(0)` once per exported frame.
@@ -251,6 +252,7 @@ function resize() {
   renderer.setSize(w, h, false);   // false: leave CSS size alone
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  renderer.render(scene, camera);  // repaint immediately, even if the loop is paused
 }
 resize();
 new ResizeObserver(resize).observe(canvas);
