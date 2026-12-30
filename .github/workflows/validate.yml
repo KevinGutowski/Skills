@@ -48,7 +48,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: sudo apt-get install -y ffmpeg
       - run: node --test showcase-ui/scripts/pipeline.test.mjs
-      - run: node --test faux-ui/scripts/contact-sheet.test.mjs faux-ui/scripts/examples.test.mjs web-design/scripts/offscreen-animations.test.mjs
+      - run: node --test faux-ui/scripts/contact-sheet.test.mjs faux-ui/scripts/examples.test.mjs web-design/scripts/offscreen-animations.test.mjs creative-coding/scripts/canvas-resize.test.mjs
       # Reference fixtures: each reads its recipe from the Markdown and fails closed. Naming the engines
       # makes each one required, so an engine that fails to launch fails the job instead of being skipped.
       - run: node web-design/examples/scroll-check/check.mjs --engine=chromium,firefox,webkit

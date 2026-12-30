@@ -130,9 +130,11 @@ When a stack conceals queued messages (Karasakal), start a message's timer when 
 ## 9. The testing program (layered, in order)
 
 1. **Heuristic walkthroughs** — earliest and cheapest: heuristic evaluations against WCAG/your policy; cognitive walkthroughs of real tasks, optionally emulating an AT setup.
+   - For a visual explanation, try Chrome DevTools → Rendering → Emulate vision deficiencies. Check whether two states still differ under colour vision changes, blurred vision and reduced contrast. Reset emulation between checks. Add a label or shape where the distinction disappears. Simulation can flag trouble but cannot establish contrast compliance.
 2. **Code review** — catches structure problems users never see directly.
 3. **Automated tests in CI** — run near production-readiness, but wired into the build: at Twitter, "if a developer's code breaks the accessibility of the product, the automated test will fail and the developer is unable to deploy" — and every failure was a teaching moment (Todd Kloots). Automated checks can't verify most experience-level criteria — necessary, never sufficient.
 4. **Device/browser/AT matrix** — Anne Gibson's method: "**a testing matrix with a list of outputs along the top and inputs along the side**," filling each cell. Test screen reader output and keyboard input **together and separately**. Justify every device/AT choice from research, not what was lying around.
+   - Inspect the accessibility tree for reading order, control names and values. Then operate a control with a screen reader such as VoiceOver and listen for the result. A value present in the tree can still go unheard when it changes away from focus.
 5. **Usability tests with disabled participants** — the closest to truth. Recruit people **skilled with their own AT** (else you test their comfort, not your product), never project insiders; include disabled participants in every round, not a special one. Full method, recruiting, facilitation → `user-research`.
 
 Then keep testing after launch (feedback channel, regression suite) — "Accessibility isn't about passing a test or ticking a box; **it's about making great experiences**."

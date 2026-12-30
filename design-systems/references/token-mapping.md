@@ -11,6 +11,15 @@ How to answer "are we using our tokens here?", "which hardcoded colors map to wh
 
 Tolerance is applied only after purpose fits and never turns a wrong-purpose token into a match.
 
+## Inventory before counting
+
+For a repository scan, follow the chain from authored definitions through generated files to actual reads. For Chagué’s [agent readiness audit](agent-readiness.md), use the same source boundaries for component and token counts.
+
+- For CSS or Tailwind, trace the active theme definitions and configuration to the variables a utility reads. Inspect small files too. For Sass or Less, distinguish maps and interpolated names from emitted CSS.
+- For CSS-in-JS, inspect theme objects and providers, including re-exports. If you use a scanner that matches lengths by unit, check unitless sizes in object styles by hand. See [upstream scripts and observed limits](sources.md#agent-readiness).
+- For Figma variables exported through DTCG or Style Dictionary, check both handoffs separately. Does the export preserve modes, aliases and usage descriptions? Do generated platform names and values agree with that export? Rebuilding from committed JSON cannot establish that it matches the current design source.
+- Separate token definitions, local constants, generated or vendored output and actual uses, even when they share a file. Review other targets such as email separately. Check matches in context. An anchor like `href="#add"` is unrelated to color. A runtime measurement from a primitive can look like an arbitrary design value.
+
 ## Steps
 
 1. **Find the list.** Token files, theme entries, custom properties on `:root`, a component library's variable pairs. A framework's default theme is not the team's list, and neither is a public system's. Record its name, location, and how it was read. If the read fails, say so and stop — never fill a token list from memory.
@@ -38,7 +47,7 @@ Not mapped, only counted: a role token with alpha applied over it, and graphic v
 
 ## Details that change the answer
 
-- A semantic token wins over the primitive it aliases. Map to a primitive only when no semantic token covers the job, and say so.
+- A semantic token wins over the primitive it aliases. If no semantic token covers the job, show a primitive as a value candidate. Where the system requires semantic use, record the missing role as a gap. A mapping report grants no permission to bypass that policy.
 - A palette class (`text-gray-500`) names a value and no job. It gets a row, counted apart from raw values.
 - Anything inferred rather than read — a job taken from a class name — is marked inferred.
 - Counts carry their unit: occurrences, lines, or mapping rows.

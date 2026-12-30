@@ -1,3 +1,39 @@
+# Sam Rose on interactive visual blog posts — 2026-12-30
+
+[Opening post](https://x.com/samwho/status/2138314134546440269) through the [library follow-up](https://x.com/samwho/status/2138331750061490236). The two single-post APIs returned the introduction. Via curl, FxTwitter `/2/thread/2138314134546440269` returned 24 posts in an unbroken author and reply chain. Read them and inspected 15 stills and two videos (sampled at 2 fps with ffmpeg) from the attached media URLs. No quoted posts or earlier parent. The conversation endpoint also surfaced 29 other replies, mostly thanks. The useful reminders about a readable first frame and reduced motion agree with existing guidance. Updated `x-post-reader` with the [public thread route](https://github.com/FxEmbed/FxEmbed/blob/main/docs/specs/fxtwitter-openapi.json) and its coverage limits.
+
+| Material screened | Decision |
+| --- | --- |
+| Posts 1–4, 8, 15 and 24. Read the relevant sections of both linked articles and the three linked MDN pages via HTML, listed in [web sources](../web-design/references/sources.md). Did not run the articles’ demos. | Medium. In [interactive articles](../web-design/references/interactive-articles.md), distinguish DOM transitions from simulations, weigh worker messaging costs and preserve the reader’s play choice. Keep the existing scoped Safari guidance. Skip blanket bans on libraries, canvas and frame callbacks. |
+| Posts 5–7. Resize comparison video, two grid images and MDN on context reset and density | High. Fix the [Canvas 2D scaffold](../creative-coding/references/current-api-scaffolds.md) where the example cleared the bitmap without redrawing. Verification in [creative coding sources](../creative-coding/references/sources.md). |
+| Posts 9–14. Interaction, layout and touch, checked against [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action) | High. Reader pacing, stable figure, controls below and a scroll-through check in interactive articles. Reuse the gesture and mobile references for pointer capture, axis handling and rapid taps. Chart readability stays with `data-viz` (editorial-interaction). |
+| Posts 16–23. Nine accessibility screenshots, four rendering screenshots and the paint video, compared with Chrome’s Rendering docs | Medium. Extend the testing program in web-accessibility and the diagnosis and benchmarking sections in animation-performance. Skip shortcut strings and OS menu setup that can change. |
+
+# Cloudflare Kitesurf — 2026-12-30
+
+Extend `browser-verification` where agents choose a browser and report evidence. The [source list and local comparison](../browser-verification/references/sources.md#kitesurf-comparison) separate Cloudflare’s compatibility claims from observed behavior. The book map had no engine-specific guidance.
+
+| Material screened | Decision |
+| --- | --- |
+| [Browser Run docs](https://developers.cloudflare.com/browser-run/kitesurf/) and [December update](https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/), read online | High. Distinguish one-shot extraction from interaction over CDP. Turn compatibility changes into checks with observable states. Leave pricing, WPT totals, WebMCP and PDF details upstream. |
+| [Open-source announcement](https://blog.cloudflare.com/kitesurf-open-source/) and [GitHub archive](https://github.com/cloudflare/kitesurf/tree/e743efc4c66237ec2305ad79e7314aa598a68e89) extracted under `/workspace/kite-eval` | High for engine identity, local trust limits and CDP. Read README, Docker entrypoint, Playwright fixture and targeted engine tests for emulated color scheme, hover and responsive images. Skip building, deploying and benchmarking. Keep the [comparison page](../browser-verification/scripts/fixtures/engine-comparison.html) for rechecks and the [remaining limits](../browser-verification/references/coverage-gaps.md) with the skill. |
+| [External showcase-ui](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7/skills/showcase-ui) from the GitHub archive, skill body and targeted capture reference, capture.mjs and lib.mjs | Medium for the handoff. An early state check leaves the real Chromium capture to the filming workflow. Skip story, audio, rendering and film evaluation. The Kitesurf work added no dependency on the separately packaged `showcase-ui` skill. |
+
+# Noé Chagué’s grounded-design-system — 2026-12-30
+
+[noemuch/skills at 5033e35](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7/skills/grounded-design-system) (MIT). Inventoried the GitHub tarball, verified the embedded commit and extracted to `/workspace/skills-5033e35`, excluding `showcase-ui` (separate ticket). Screened all 36 files under the requested skill. High value for testing what agents can learn from a system. Extend `design-systems`, which already owns agent context, component docs, token mapping and adoption. The book map points to Sten on keeping a system usable as the product changes.
+
+| Material screened | Decision |
+| --- | --- |
+| Root README, license, changelog, agent files, plugin manifests and skill README | Low except the 0.2.0 corrections on published libraries and generated output. Skip packaging, ignore rules and slash commands. |
+| [Companion article](https://noechague.com/writing/make-your-design-system-ai-ready), retrieved as HTML, read text and inline examples | High. A missed existing component exposes a catalog defect. Start small. Keep Eno’s raw-element review distinct from a proposed CI check. Same practitioner, no independent benchmark. Skip launch statistics and presentation media. |
+| SKILL, four actions, readiness-check command, doctrine, readiness-tests | High. Agent readiness reference covers audit by audience, staged setup, deduplicated gap records and a blind decision with checked citations. The command repeats the test. Leave generic agent operations with `working-with-ai`. No automatic issue posts or changes to agent permissions. |
+| Agent-files, catalog, tokens, enforcement, change-types and nine stack notes | High. Route metadata to component-docs, inventory boundaries to token-mapping and evidence for system changes to agent readiness. Keep the existing DESIGN.md schema and migration rules. Use stack clues to find sources, skip version-specific setup. |
+| Templates for agent files, design, rules, gaps, metadata, lint, token contracts, CI and both hook files | Medium. Keep decisions and failure cases. Skip config and code. Matching an alias spelling cannot establish that its target exists. The sample CI checks for headings without validating the attached evidence. |
+| Scripts for stack detection, hardcoded values and component usage plus shared library | Medium. Screened implementation and exercised probes on a small scratch app. Keep the inventory method and [observed limits](../design-systems/references/sources.md#agent-readiness). No imported tools, permission hooks or team thresholds. |
+
+The revised `design-systems` description names the catalog, CI enforcement, gap logging and agent readiness tests. A blind judge matched all [seven new probes](design-systems-routing-probes-2026-12.md) and 29 of 31 [Vercel probes](vercel-routing-probes-2026-06.md) on first choice. V9 (settings copy rules) went to `working-with-ai` instead of `ux-writing`. V22 (laggy mobile checkout) went to `browser-verification` instead of `interface-review`.
+
 # Noé Chagué’s showcase-ui — 2026-12-30
 
 [noemuch/skills at 5033e35](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7). Inventoried the Git checkout at `/workspace/noemuch`. Compared the installer extraction at `/workspace/staged/showcase-ui` against it. High value as a named, executable tool for filming one running component. No corresponding book chapter surfaced. Keep the author's choices local to this workflow.
