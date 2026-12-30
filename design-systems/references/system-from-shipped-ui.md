@@ -23,6 +23,7 @@ Use this when the app already ships UI and the complaint is drift: hardcoded col
 | --- | --- |
 | Build the system, or one phase of it (extract tokens, add states to Button, replace hardcoded values) | this file |
 | "Are we using our tokens here", which raw values map where — a report, no edits | [token-mapping.md](token-mapping.md) |
+| Audit guidance for agents or log a missing capability | [agent-readiness.md](agent-readiness.md) |
 | Document one component | [component-docs.md](component-docs.md) |
 | Move every screen onto a system that already exists, a rollout, an adoption audit | [migration.md](migration.md) |
 | Review one named screen or flow before shipping | `interface-review` |
@@ -50,8 +51,8 @@ One meaning per word across the whole run; the repo's own glossary wins where it
 - **Surface** — one route, the shared layout, or a smaller part such as a modal. Briefs, captures, commits, and verdicts each name exactly one.
 - **Decision** — a choice a reversible change settles; the run makes it and records the evidence (merges inside tolerance, adds-only accessibility changes, announced fixes to broken behavior).
 - **Gate** — a product or brand choice a person could answer either way. It carries a default, the run applies the default on its own branch, and the person reverses it at merge. *A gate never holds the run.*
-- **Gap** — something the system lacks that a surface needs. It is a row in the gap list and a request to the system's owner, never a workaround inside a surface. A prop the system has that the caller never passed is not a gap.
-- **Identical-value swap** — a raw literal replaced by a token holding exactly its value. Needs no clearance; a pixel diff at tolerance 0 proves it.
+- **Gap** — something the system lacks that a surface needs. It is a row in the gap list and a request to the system's owner, never a workaround inside a surface. Check for an unused existing prop before [logging a gap](agent-readiness.md#log-a-gap).
+- **Identical-value swap** — a raw literal replaced by a token with the same purpose and value in the affected modes. Confirm the role from usage first. A pixel diff at tolerance 0 checks the visible result.
 - **Baseline** — how a surface looked and behaved before the first edit, captured in the environment CI uses.
 - **Verdict** — `verified`, `issues`, or `blocked`, followed by what was not exercised. Only a browser run at the commit in question is `verified`; a code read or a type check is an input. On a host that cannot start a second agent, the writer's own check is `self-verified`.
 - **Counts carry units.** A line with three hex values is one line and three occurrences. Never subtract one unit's count from another's.
@@ -118,7 +119,7 @@ Variant/prop API design at the Figma layer stays in this skill's body (Component
 
 - **A rule counts only once it has been seen failing.** Plant one violation in a scanned folder, run the check on it, see the failing exit naming the rule, delete the plant. A check never seen failing is not reported as a check.
 - **A ban ships with its check rule in the same change.** A ban that exists only as a sentence is listed as unenforced.
-- **The allowlist and the ratchet only shrink.** The ratchet is a committed per-file count of legacy uses that may fall and never rise.
+- **The allowlist and the ratchet only shrink.** The ratchet is a committed per-file count of legacy uses that may fall and never rise. Record the reason and scope of each exception and flag entries whose original use has disappeared.
 - **Copy rules ship with element-scoped exemptions** for text that must stay verbatim (quotes, legal terms, version strings) and for *payload strings* a person or machine pastes elsewhere (a prompt, an API example, a clipboard value) — rewriting those changes what someone else receives.
 - **A fix that recurs twice becomes a check rule or a script,** not another sentence of guidance.
 - **Never edit a baseline to make a diff pass.** A check that flags correct code is fixed in the check, with a planted case proving the fix — never by bending the code.

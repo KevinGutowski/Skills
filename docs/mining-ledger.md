@@ -1,3 +1,18 @@
+# Noé Chagué’s grounded-design-system — 2026-12-30
+
+[noemuch/skills at 5033e35](https://github.com/noemuch/skills/tree/5033e35e7b499b2d309eb037d698990671a09ab7/skills/grounded-design-system) (MIT). Inventoried the GitHub tarball, verified the embedded commit and extracted to `/workspace/skills-5033e35`, excluding `showcase-ui` (separate ticket). Screened all 36 files under the requested skill. High value for testing what agents can learn from a system. Extend `design-systems`, which already owns agent context, component docs, token mapping and adoption. The book map points to Sten on keeping a system usable as the product changes.
+
+| Material screened | Decision |
+| --- | --- |
+| Root README, license, changelog, agent files, plugin manifests and skill README | Low except the 0.2.0 corrections on published libraries and generated output. Skip packaging, ignore rules and slash commands. |
+| [Companion article](https://noechague.com/writing/make-your-design-system-ai-ready), retrieved as HTML, read text and inline examples | High. A missed existing component exposes a catalog defect. Start small. Keep Eno’s raw-element review distinct from a proposed CI check. Same practitioner, no independent benchmark. Skip launch statistics and presentation media. |
+| SKILL, four actions, readiness-check command, doctrine, readiness-tests | High. Agent readiness reference covers audit by audience, staged setup, deduplicated gap records and a blind decision with checked citations. The command repeats the test. Leave generic agent operations with `working-with-ai`. No automatic issue posts or changes to agent permissions. |
+| Agent-files, catalog, tokens, enforcement, change-types and nine stack notes | High. Route metadata to component-docs, inventory boundaries to token-mapping and evidence for system changes to agent readiness. Keep the existing DESIGN.md schema and migration rules. Use stack clues to find sources, skip version-specific setup. |
+| Templates for agent files, design, rules, gaps, metadata, lint, token contracts, CI and both hook files | Medium. Keep decisions and failure cases. Skip config and code. Matching an alias spelling cannot establish that its target exists. The sample CI checks for headings without validating the attached evidence. |
+| Scripts for stack detection, hardcoded values and component usage plus shared library | Medium. Screened implementation and exercised probes on a small scratch app. Keep the inventory method and [observed limits](../design-systems/references/sources.md#agent-readiness). No imported tools, permission hooks or team thresholds. |
+
+The revised `design-systems` description names the catalog, CI enforcement, gap logging and agent readiness tests. A blind judge matched all [seven new probes](design-systems-routing-probes-2026-12.md) and 29 of 31 [Vercel probes](vercel-routing-probes-2026-06.md) on first choice. V9 (settings copy rules) went to `working-with-ai` instead of `ux-writing`. V22 (laggy mobile checkout) went to `browser-verification` instead of `interface-review`.
+
 # Riley Hennigh’s Better Microcopy — 2026-12-29
 
 [Upstream snapshot](https://github.com/rileycx/better-microcopy/tree/f9b2acd00367720aee73ebc77cc2619f1fd75f0e) (0BSD). Inventoried 105 files via the GitHub tree API and extracted the pinned tarball to `/workspace/micro`. High value for checking what survives a cut. The library already teaches cutting. Extend `ux-writing`, keep the copy budget in `frontend-design` and selection mechanics in `web-design`. The book map points back to Metts/Welfle and the Apple writing sessions.

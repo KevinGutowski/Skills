@@ -26,6 +26,7 @@ DEFAULT_FIXTURES = [
     ROOT / "docs" / "gridlines-routing-probes-2026-11.md",
     ROOT / "docs" / "vercel-skills-routing-probes-2026-11.md",
     ROOT / "docs" / "taste-canvas-routing-probes-2026-12.md",
+    ROOT / "docs" / "design-systems-routing-probes-2026-12.md",
 ]
 
 ROW_RE = re.compile(r"^\| ([A-Z]+)(\d+) \|")

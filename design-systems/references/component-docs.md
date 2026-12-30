@@ -37,6 +37,19 @@ The order follows a Geist-style component page: the job and copyable examples fi
 
 A section with nothing sourced reads `Not applicable: <reason>`.
 
+## Make the entry queryable
+
+For an [agent catalog](agent-readiness.md), let a search by task return the choice a person would make from the page. Extend the existing registry, Storybook story or module map. If none exists, keep metadata beside the source or working example. Check that the query actually returns the metadata. A generated props list alone cannot tell an agent when to use a component.
+
+| Name | Kind | Usage and nearest alternative | Status |
+| --- | --- | --- | --- |
+| MonthPicker | Component | Choose a whole billing month. For a specific day use DatePicker. | stable |
+| Cross-period filter | Pattern | — | missing, tracked in #82 |
+
+For a `missing` entry like the second example, show a placeholder linked to the request wherever the catalog feeds the docs. Exclude it from import suggestions and defer the full nine-section entry until there is code. For shipped entries include what they do and link the change that introduced the current behavior. Render the example and show its source from the same file.
+
+Use the team’s statuses. Chagué suggests starting with `stable` and `missing`. In his fuller catalog, `experimental` warns of API churn, `needs-review` flags use for review, `needs-rework` links a known defect and `deprecated` directs new callers to a named replacement. Validate status and required links. Import counts alone cannot establish which component to retire.
+
 ## Usage-rule shape
 
 ```
